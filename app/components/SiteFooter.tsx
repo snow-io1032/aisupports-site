@@ -31,6 +31,10 @@ export default function SiteFooter() {
               <Link href="/retail-profit-analytics">売上・粗利・PL分析</Link>
               <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">補助金申請AIサポート</a>
             </nav>
+            <nav aria-labelledby="ft-tools">
+              <h2 id="ft-tools">無料ツール</h2>
+              <a href="/tools/meishi-bg">名刺背景メーカー</a>
+            </nav>
             <nav aria-labelledby="ft-company">
               <h2 id="ft-company">AISupports</h2>
               <Link href="/case-studies">導入事例</Link>

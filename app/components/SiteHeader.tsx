@@ -95,6 +95,10 @@ export default function SiteHeader() {
                 <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">
                   補助金申請AIサポート<small>hojyokins.jp ↗</small>
                 </a>
+                <span className="grp">無料ツール</span>
+                <a href="/tools/meishi-bg">
+                  名刺背景メーカー<small>Web会議用の名刺入り背景を作成</small>
+                </a>
               </div>
             </div>
             <Link href="/#results">実績</Link>
@@ -132,6 +136,8 @@ export default function SiteHeader() {
         <Link className="sub" href="/retail-profit-analytics" onClick={close}>売上・粗利・PL分析</Link>
         <Link className="sub" href="/real-estate" onClick={close}>不動産向け提案</Link>
         <a className="sub" href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>補助金申請AIサポート ↗</a>
+        <span className="grp">無料ツール</span>
+        <a className="sub" href="/tools/meishi-bg" onClick={close}>名刺背景メーカー</a>
         <Link href="/#results" onClick={close}>実績</Link>
         <Link href="/#process" onClick={close}>進め方</Link>
         <Link href="/magazine" onClick={close}>AI実践マガジン</Link>

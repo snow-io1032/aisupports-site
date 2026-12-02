@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 入力内容をどこにも送れないようにするための設定（CSP）。
+     connect-src 'none' / form-action 'none' で、このページからの送信・通信をブラウザが拒否する。
+     読み込むのはこのサイト自身のファイルだけ。外部のフォントやライブラリ、アクセス解析は入れない。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>名刺背景メーカー｜Web会議用の名刺入りバーチャル背景を無料で作成 | AISupports</title>
 <meta name="description" content="会社名・部署・役職・氏名とQRコードを入れた、Web会議用のバーチャル背景（1920×1080）を無料で作れます。Google Meet・Zoom・Teamsに対応。名刺画像はサーバーに送られません。">
 <link rel="canonical" href="https://aisupports.cc/tools/meishi-bg">
@@ -14,22 +18,19 @@
 <meta property="og:url" content="https://aisupports.cc/tools/meishi-bg">
 <meta property="og:image" content="https://aisupports.cc/tools/meishi-bg/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 落ち着いた道具。説明は短く、手を動かす場所を広く
    IDEA: 会議に出る前に整える「楽屋の鏡」— プレビューが主役
    PICTURE: 1920×1080 の背景そのもの＋人のシルエット
-   COLOUR and TYPE: plum-black地、白、rose、dusk / Inter Tight + Inter + Noto Sans JP
+   COLOUR and TYPE: plum-black地、白、rose、dusk / 端末内蔵の和文ゴシック（外部フォントは読み込まない）
    LAYOUT: 広い画面は左にプレビュー（追従）、右に4ステップ。狭い画面はプレビュー→操作 */
-:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6eef4;--mute:#b9a9bd;--rose:#ff8fa3;--dusk:#8f7aa8;--panel:#241629;--line:rgba(255,255,255,.12);--field:#120a15}
+:root{color-scheme:dark;--f:system-ui,-apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans JP","Noto Sans CJK JP",sans-serif;--bg:#1a0f1f;--ink:#f6eef4;--mute:#b9a9bd;--rose:#ff8fa3;--dusk:#8f7aa8;--panel:#241629;--line:rgba(255,255,255,.12);--field:#120a15}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter","Noto Sans JP",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 header.band{padding-bottom:12px;max-width:1440px;margin:0 auto}
-h1{font:600 clamp(30px,4vw,46px)/1.08 "Inter Tight","Noto Sans JP",sans-serif;margin:0 0 10px;text-wrap:balance;word-break:auto-phrase;letter-spacing:-.01em}
+h1{font:600 clamp(30px,4vw,46px)/1.08 var(--f);margin:0 0 10px;text-wrap:balance;word-break:auto-phrase;letter-spacing:-.01em}
 .lead{margin:0;color:var(--mute);max-width:68ch}
 main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);max-width:1440px;margin:0 auto;padding-top:20px}
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
@@ -41,7 +42,7 @@ main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp
 .tog{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mute);cursor:pointer}
 .tog input{width:20px;height:20px;accent-color:var(--rose)}
 .exp{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-button,.btn{font:600 16px/1 "Inter","Noto Sans JP",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button,.btn{font:600 16px/1 var(--f);min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--dusk)}
 button:focus-visible,input:focus-visible,.drop:focus-within{outline:3px solid var(--rose);outline-offset:2px}
 .primary{background:var(--rose);color:#2a0d16;border-color:var(--rose)}
@@ -52,10 +53,10 @@ button:focus-visible,input:focus-visible,.drop:focus-within{outline:3px solid va
 #out{margin-top:14px}#out img{width:100%;border-radius:10px;display:block}
 .steps{display:grid;gap:14px}
 fieldset{border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;margin:0;background:var(--panel)}
-legend{font:600 18px/1.2 "Inter Tight","Noto Sans JP",sans-serif;padding:0 6px}
+legend{font:600 18px/1.2 var(--f);padding:0 6px}
 legend span{color:var(--rose);margin-right:8px}
 label.f{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
-input[type=text],input[type=url]{width:100%;font:16px/1.4 "Inter","Noto Sans JP",sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px}
+input[type=text],input[type=url]{width:100%;font:16px/1.4 var(--f);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
 @media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
@@ -76,19 +77,20 @@ input[type=text],input[type=url]{width:100%;font:16px/1.4 "Inter","Noto Sans JP"
 .logo input{position:absolute;inset:0;opacity:0;cursor:pointer}
 #logoname{font-size:14px;color:var(--mute)}
 .guide{max-width:1440px;margin:0 auto}
-.guide h2{font:600 26px/1.15 "Inter Tight","Noto Sans JP",sans-serif;margin:0 0 14px}
+.guide h2{font:600 26px/1.15 var(--f);margin:0 0 14px}
 .gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 @media(max-width:860px){.gg{grid-template-columns:minmax(0,1fr)}}
 .gg div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .gg h3{margin:0 0 8px;font-size:17px}
 .gg ol{margin:0;padding-left:1.3em;color:var(--mute)}
+.gg .plain{margin:0;list-style:none;padding-left:0;display:grid;gap:6px}
 .gg p{margin:10px 0 0;font-size:14px;color:#ffd27a}
 .sample{font-size:13px;color:var(--dusk);margin:6px 0 0}
-.home{display:inline-block;font:600 15px/1 "Inter Tight",sans-serif;color:var(--mute);text-decoration:none;margin-bottom:18px;padding:10px 0}
+.home{display:inline-block;font:600 15px/1 var(--f);color:var(--mute);text-decoration:none;margin-bottom:18px;padding:10px 0}
 .home:hover{color:var(--ink)}
 .cta{max-width:1440px;margin:0 auto}
 .cta .box{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
-.cta h2{font:600 clamp(22px,2.6vw,28px)/1.25 "Inter Tight","Noto Sans JP",sans-serif;margin:0 0 6px;word-break:auto-phrase}
+.cta h2{font:600 clamp(22px,2.6vw,28px)/1.25 var(--f);margin:0 0 6px;word-break:auto-phrase}
 .cta p{margin:0;color:var(--mute);max-width:60ch}
 .cta a.primary{display:inline-flex;align-items:center;text-decoration:none;border-radius:10px;padding:0 22px;min-height:48px;font-weight:600}
 footer{max-width:1440px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mute)}
@@ -189,6 +191,15 @@ footer a{color:var(--mute)}
  </div>
 </section>
 
+<section class="band guide" aria-labelledby="ph">
+ <h2 id="ph">入力した情報について</h2>
+ <div class="gg">
+  <div><h3>どこにも送られません</h3><ul class="plain"><li>名刺画像・氏名などの入力内容は、お使いのブラウザの中だけで処理されます。</li><li>保存も登録もしないので、運営者（AISupports）も内容を見ることはできません。</li></ul></div>
+  <div><h3>仕組みで止めています</h3><ul class="plain"><li>このページは、ブラウザに「外部へのデータ送信を一切許可しない」設定（CSP）を指定しています。</li><li>アクセス解析や外部のフォント・広告も読み込んでいません。</li></ul></div>
+  <div><h3>確かめる方法</h3><ul class="plain"><li>ページを開いたあとに通信を切っても、そのまま最後まで使えます。</li><li>ブラウザの開発者ツール（ネットワーク）で、入力中に通信が起きないことを確認できます。</li></ul></div>
+ </div>
+</section>
+
 <section class="band cta" aria-labelledby="ch">
  <div class="box">
   <div>
@@ -199,16 +210,16 @@ footer a{color:var(--mute)}
  </div>
 </section>
 
-<footer>このツールは <a href="/">AISupports</a> が無料で提供しています。入力内容と名刺画像はお使いのブラウザの中だけで処理され、サーバーには送られません。</footer>
+<footer>このツールは <a href="/">AISupports</a> が無料で提供しています。入力内容と名刺画像はお使いのブラウザの中だけで処理され、運営者を含めて誰にも送られません。</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="/tools/meishi-bg/qrcode.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),octx=ov.getContext('2d');
 const W=1920,H=1080,M=96,T=84;
-const JP='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
-const LAT='"Inter","Noto Sans JP",sans-serif';
+const JP=getComputedStyle(document.documentElement).getPropertyValue('--f').trim()||'sans-serif';
+const LAT=JP;
 const S={layout:'tl',qr:'m',style:'grad',color:'#2f5d8a',logo:null,ghost:true};
 const QS={s:170,m:220,l:280};
 const SW=['#2f5d8a','#1f7a5c','#b3261e','#e07a1f','#6b4fa0','#3a3f47'];
@@ -348,8 +359,6 @@ $('xjpg').addEventListener('click',()=>exp('image/jpeg','jpg'));
 $('xpng').addEventListener('click',()=>exp('image/png','png'));
 
 draw();ghost();
-const fl=['900 84px "Noto Sans JP"','700 46px "Noto Sans JP"','400 30px "Noto Sans JP"','600 28px "Inter"','600 26px "Noto Sans JP"'];
-Promise.all(fl.map(f=>document.fonts.load(f,'あ山A'))).then(()=>{draw();ghost()}).catch(()=>{});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{draw();ghost()});
 }
 </script>

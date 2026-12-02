@@ -179,7 +179,7 @@ footer a{color:var(--mute)}
   </div>
   <label class="f">背景のスタイル</label>
   <div class="seg" data-k="style">
-   <button data-v="grad" aria-pressed="true">ブランド色</button><button data-v="light" aria-pressed="false">明るい</button><button data-v="dark" aria-pressed="false">暗い</button>
+   <button data-v="grad" aria-pressed="false">ブランド色</button><button data-v="light" aria-pressed="true">明るい</button><button data-v="dark" aria-pressed="false">暗い</button>
   </div>
   <label class="f" for="color">ブランドカラー</label>
   <div class="sw" id="sw"></div>
@@ -225,7 +225,7 @@ const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),octx=ov.getContext('2d');
 const W=1920,H=1080,M=96,T=84;
 const JP=getComputedStyle(document.documentElement).getPropertyValue('--f').trim()||'sans-serif';
 const LAT=JP;
-const S={layout:'tl',qr:'m',style:'grad',color:'#2f5d8a',logo:null,ghost:true};
+const S={layout:'tl',qr:'m',style:'light',color:'#2f5d8a',logo:null,ghost:true};
 const QS={s:170,m:220,l:280};
 const SW=['#2f5d8a','#1f7a5c','#b3261e','#e07a1f','#6b4fa0','#3a3f47'];
 const val=k=>$(k).value.trim();

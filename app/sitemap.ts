@@ -21,6 +21,7 @@ const pages: { path: string; priority: number; changeFrequency: Freq }[] = [
   { path: "/overseas-accounts", priority: 0.8, changeFrequency: "monthly" },
   { path: "/en",           priority: 0.6, changeFrequency: "monthly" },
   { path: "/meo",          priority: 0.8, changeFrequency: "monthly" },
+  { path: "/tools/meishi-bg", priority: 0.6, changeFrequency: "monthly" },
   { path: "/company",      priority: 0.5, changeFrequency: "yearly" },
   { path: "/tokushoho",    priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy",      priority: 0.2, changeFrequency: "yearly" },

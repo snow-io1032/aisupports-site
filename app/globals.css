@@ -82,7 +82,7 @@ body.menu-open{overflow:hidden}
 
 /* ── footer ── */
 .site-footer{border-top:1px solid var(--line);padding:56px 0 100px}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:24px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px;font-size:14px}
 .fgrid h2{margin:0 0 10px;font-size:13px;font-weight:500;color:var(--mute)}
 .fgrid a{display:block;color:var(--sub);text-decoration:none;padding:3px 0}
 .fgrid a:hover{color:var(--ink)}

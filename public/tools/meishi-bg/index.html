@@ -69,6 +69,7 @@ input[type=text],input[type=url]{width:100%;font:16px/1.4 var(--f);color:var(--i
 .drop.on{border-color:var(--rose)}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .drop b{color:var(--ink);display:block}
+.note b{color:var(--ink);font-weight:700}
 #cardwrap{margin-top:12px}#cardwrap img{width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#0c070e}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .seg button{font-weight:500;padding:0 14px}
@@ -137,11 +138,16 @@ footer a{color:var(--mute)}
    <div><b>名刺の画像をここにドロップ</b>またはクリックして選ぶ（スマホは撮影も可）</div>
   </div>
   <div id="cardwrap" hidden><img id="cardimg" alt="取り込んだ名刺"></div>
-  <p class="note">今の版では、名刺を見ながら下の欄に入力します。文字の自動読み取りは次の段階で追加します。</p>
+  <label class="f">背景に入れるもの</label>
+  <div class="seg" data-k="mode">
+   <button data-v="text" aria-pressed="true">白地に文字（下の欄から作る）</button><button data-v="card" aria-pressed="false">名刺画像をそのまま</button>
+  </div>
+  <p class="note" id="modenote"></p>
  </fieldset>
 
  <fieldset>
   <legend><span>2</span>表示する内容</legend>
+  <p class="note" id="textoff" hidden><b>「名刺画像をそのまま」を選んでいる間は、この欄は使いません。</b></p>
   <label class="f" for="co">会社名</label><input type="text" id="co" value="サンプル株式会社">
   <div class="row2">
    <div><label class="f" for="dept">部署</label><input type="text" id="dept" value="営業本部 ソリューション営業部"></div>
@@ -225,7 +231,7 @@ const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),octx=ov.getContext('2d');
 const W=1920,H=1080,M=96,T=84;
 const JP=getComputedStyle(document.documentElement).getPropertyValue('--f').trim()||'sans-serif';
 const LAT=JP;
-const S={layout:'tl',qr:'m',style:'light',color:'#2f5d8a',logo:null,ghost:true};
+const S={mode:'text',layout:'tl',qr:'m',style:'light',color:'#2f5d8a',logo:null,card:null,ghost:true};
 const QS={s:170,m:220,l:280};
 const SW=['#2f5d8a','#1f7a5c','#b3261e','#e07a1f','#6b4fa0','#3a3f47'];
 const val=k=>$(k).value.trim();
@@ -236,7 +242,7 @@ const mix=(h,t,k)=>{const a=rgb(h),b=rgb(t);return hex(a.map((v,i)=>v+(b[i]-v)*k
 
 function theme(){
  const c=S.color;
- if(S.style==='light')return{bg:['#f5f6f8','#e3e6eb'],ink:'#14161b',sub:'#4a505c',acc:c,panel:'rgba(255,255,255,.88)',band:'rgba(255,255,255,.92)'};
+ if(S.style==='light')return{bg:['#ffffff','#ffffff'],flat:true,ink:'#14161b',sub:'#4a505c',acc:c,panel:null,band:'#ffffff'};
  if(S.style==='dark')return{bg:['#121418','#22252c'],ink:'#ffffff',sub:'#b9bec8',acc:mix(c,'#ffffff',.3),panel:null,band:'rgba(255,255,255,.06)'};
  return{bg:[mix(c,'#000000',.62),mix(c,'#000000',.1)],ink:'#ffffff',sub:'rgba(255,255,255,.8)',acc:mix(c,'#ffffff',.6),panel:null,band:'rgba(0,0,0,.28)'};
 }
@@ -262,12 +268,13 @@ function drawQR(x,y,size){
  return true;
 }
 function bgDraw(th){
+ // 明るい: 白一色（グラデーション・光沢・床の帯は入れない）
+ if(th.flat){ctx.fillStyle=th.bg[0];ctx.fillRect(0,0,W,H);return}
  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const r=ctx.createRadialGradient(W*.8,H*.1,0,W*.8,H*.1,W*.6);
- r.addColorStop(0,S.style==='light'?'rgba(255,255,255,.75)':'rgba(255,255,255,.10)');r.addColorStop(1,'rgba(255,255,255,0)');
+ r.addColorStop(0,'rgba(255,255,255,.10)');r.addColorStop(1,'rgba(255,255,255,0)');
  ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
- ctx.fillStyle=S.style==='light'?'rgba(0,0,0,.035)':'rgba(255,255,255,.035)';ctx.fillRect(0,H*.72,W,H*.28);
 }
 function blockItems(th,maxW){
  const it=[];
@@ -291,9 +298,7 @@ function corner(th,right){
  const xl=right?W-M-maxW:M,xr=right?W-M:M+maxW;
  if(th.panel&&items.length){const px=right?xr-cw-56:xl-56;ctx.save();ctx.shadowColor='rgba(15,20,30,.10)';ctx.shadowBlur=48;ctx.shadowOffsetY=14;ctx.fillStyle=th.panel;rr(ctx,px,T-52,cw+112,h+104,22);ctx.fill();ctx.restore()}
  let y=T;for(const i of items){i.d(xl,xr,y,right?'right':'left');y+=i.h+i.gap}
- const q=QS[S.qr];
- if(q){const qx=right?M:W-M-q;
-  if(drawQR(qx,T,q)){ctx.font=`400 20px ${JP}`;ctx.fillStyle=th.sub;ctx.textBaseline='top';put('会社サイト',qx+q/2,T+q+16,2,'center')}}
+ cornerQR(th,right);
  return T+h;
 }
 function band(th){
@@ -311,10 +316,29 @@ function band(th){
  if(dt){const f=fitS(dt,TS.bdt,lw);ctx.fillStyle=th.sub;put(dt,x,cy+40,f.k,'left')}
  return bh;
 }
+// QRコードを本文と反対側の上の角に置く
+function cornerQR(th,right){
+ const q=QS[S.qr];if(!q)return;
+ const qx=right?M:W-M-q;
+ if(drawQR(qx,T,q)){ctx.font=`400 20px ${JP}`;ctx.fillStyle=th.sub;ctx.textBaseline='top';put('会社サイト',qx+q/2,T+q+16,2,'center')}
+}
+// 名刺画像をそのまま置く（左上・右上。「上部の帯」のときは少し小さく左上）
+function cardDraw(th){
+ const right=S.layout==='tr',small=S.layout==='band';
+ cornerQR(th,right);
+ if(!S.card)return T;
+ const img=S.card,maxW=small?520:640,maxH=small?300:400;
+ const r=Math.min(maxW/img.width,maxH/img.height),w=img.width*r,h=img.height*r;
+ const x=right?W-M-w:M,y=T;
+ ctx.save();rr(ctx,x,y,w,h,14);ctx.clip();ctx.drawImage(img,x,y,w,h);ctx.restore();
+ ctx.save();ctx.strokeStyle=S.style==='light'?'rgba(0,0,0,.14)':'rgba(255,255,255,.25)';ctx.lineWidth=2;rr(ctx,x,y,w,h,14);ctx.stroke();ctx.restore();
+ return y+h;
+}
 function draw(){
  const th=theme();ctx.clearRect(0,0,W,H);bgDraw(th);
- const bottom=S.layout==='band'?band(th):corner(th,S.layout==='tr');
- $('warn').textContent=bottom>600?'文字が画面の下の方まで伸びています。体で隠れる可能性があるので、項目を減らすか「上部の帯」を試してください。':'';
+ const bottom=S.mode==='card'?cardDraw(th):S.layout==='band'?band(th):corner(th,S.layout==='tr');
+ syncMode();
+ $('warn').textContent=S.mode==='card'&&!S.card?'「名刺画像をそのまま」を選んでいます。上の枠に名刺の画像を取り込むと、背景に入ります。':bottom>600?'文字が画面の下の方まで伸びています。体で隠れる可能性があるので、項目を減らすか「上部の帯」を試してください。':'';
  $('qrnote').textContent=S.qr!=='off'&&val('url')&&typeof qrcode!=='function'?'QRコードの部品を読み込めなかったため、QRなしで表示しています。':'';
 }
 function ghost(){
@@ -342,7 +366,13 @@ $('ghost').addEventListener('change',e=>{S.ghost=e.target.checked;ghost()});
 $('mirror').addEventListener('change',e=>{$('stage').style.transform=e.target.checked?'scaleX(-1)':''});
 
 const drop=$('drop');
-function loadCard(f){if(!f||!/^image\//.test(f.type))return;$('cardimg').src=URL.createObjectURL(f);$('cardwrap').hidden=false}
+function setMode(m){S.mode=m;for(const x of document.querySelectorAll('.seg[data-k=mode] button'))x.setAttribute('aria-pressed',x.dataset.v===m?'true':'false');redraw()}
+function syncMode(){
+ $('modenote').textContent=S.mode==='card'?'取り込んだ名刺画像を、そのまま背景に入れます。四隅の余白を切り取った画像（スキャンやトリミング済み）がきれいに仕上がります。':'下の「表示する内容」に入力した文字で背景を作ります。名刺画像は入力の見本として表示するだけです。';
+ $('textoff').hidden=S.mode!=='card';
+}
+function loadCard(f){if(!f||!/^image\//.test(f.type))return;const u=URL.createObjectURL(f);$('cardimg').src=u;$('cardwrap').hidden=false;
+ const img=new Image();img.onload=()=>{if(!img.width){msg('この画像は読み込めませんでした。JPEGかPNGをお試しください。');return}S.card=img;setMode('card')};img.onerror=()=>msg('この画像は読み込めませんでした。JPEGかPNGをお試しください。');img.src=u}
 $('card').addEventListener('change',e=>loadCard(e.target.files[0]));
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));

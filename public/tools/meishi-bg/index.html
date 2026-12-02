@@ -118,7 +118,7 @@ footer a{color:var(--mute)}
  </div>
  <div class="bar">
   <label class="tog"><input type="checkbox" id="ghost" checked> 人のシルエットを重ねる</label>
-  <label class="tog"><input type="checkbox" id="mirror"> 自分の画面での見え方（左右反転）</label>
+  <label class="tog"><input type="checkbox" id="mirror"> 会議の自分の画面での見え方（左右反転。相手には正しく見えます）</label>
  </div>
  <p id="warn"></p>
  <div class="exp">
@@ -190,7 +190,7 @@ footer a{color:var(--mute)}
 <section class="band guide" aria-labelledby="gh">
  <h2 id="gh">会議ツールへの設定方法</h2>
  <div class="gg">
-  <div><h3>Google Meet</h3><ol><li>会議画面の「その他のオプション（︙）」を開く</li><li>「背景」または「ビジュアル エフェクト」を選ぶ</li><li>「＋」から保存した画像を追加する</li></ol><p>会社のアカウントでは、管理者が「自分の画像を背景にする」を許可していないと追加できません。</p></div>
+  <div><h3>Google Meet</h3><ol><li>会議画面の「その他のオプション（︙）」を開く</li><li>「背景」または「ビジュアル エフェクト」を選ぶ</li><li>「＋」から保存した画像を追加する</li></ol><p>自分の画面では文字が左右反転して見えますが、相手には正しく見えています。画像を反転させる必要はありません。</p><p>会社のアカウントでは、管理者が「自分の画像を背景にする」を許可していないと追加できません。</p></div>
   <div><h3>Zoom</h3><ol><li>設定 →「背景とエフェクト」を開く</li><li>「バーチャル背景」の「＋」→「画像を追加」</li><li>保存した画像を選ぶ</li></ol><p>自分の画面では文字が左右反転して見えることがありますが、相手には正しく見えています。</p></div>
   <div><h3>Microsoft Teams</h3><ol><li>会議の参加前画面、または会議中の「ビデオ効果」を開く</li><li>「背景」で「新規追加」を選ぶ</li><li>保存した画像を選ぶ</li></ol><p>メニューの名前はアプリのバージョンによって少し違います。</p></div>
  </div>
@@ -365,7 +365,7 @@ async function exp(type,ext){
  lastUrl=URL.createObjectURL(blob);
  const a=document.createElement('a');a.href=lastUrl;a.download=fname(ext);document.body.appendChild(a);a.click();a.remove();
  $('outimg').src=lastUrl;$('out').hidden=false;
- msg('ダウンロードしました。始まらない場合は、下の画像を右クリック（スマホは長押し）して保存してください。');
+ msg('ダウンロードしました。会議の自分の画面では文字が左右反転して見えますが、相手には正しく見えています。ダウンロードが始まらない場合は、下の画像を右クリック（スマホは長押し）して保存してください。');
 }
 $('xjpg').addEventListener('click',()=>exp('image/jpeg','jpg'));
 $('xpng').addEventListener('click',()=>exp('image/png','png'));

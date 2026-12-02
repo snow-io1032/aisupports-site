@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名刺背景メーカー｜Web会議用の名刺入りバーチャル背景を無料で作成 | AISupports</title>
+<meta name="description" content="会社名・部署・役職・氏名とQRコードを入れた、Web会議用のバーチャル背景（1920×1080）を無料で作れます。Google Meet・Zoom・Teamsに対応。名刺画像はサーバーに送られません。">
+<link rel="canonical" href="https://aisupports.cc/tools/meishi-bg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AISupports">
+<meta property="og:title" content="名刺背景メーカー｜Web会議用の名刺入りバーチャル背景">
+<meta property="og:description" content="会社名・部署・氏名とQRコードを入れたWeb会議の背景を無料で作成。Meet・Zoom・Teams対応。">
+<meta property="og:url" content="https://aisupports.cc/tools/meishi-bg">
+<meta property="og:image" content="https://aisupports.cc/tools/meishi-bg/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@300;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 落ち着いた道具。説明は短く、手を動かす場所を広く
+   IDEA: 会議に出る前に整える「楽屋の鏡」— プレビューが主役
+   PICTURE: 1920×1080 の背景そのもの＋人のシルエット
+   COLOUR and TYPE: plum-black地、白、rose、dusk / Inter Tight + Inter + Noto Sans JP
+   LAYOUT: 広い画面は左にプレビュー（追従）、右に4ステップ。狭い画面はプレビュー→操作 */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6eef4;--mute:#b9a9bd;--rose:#ff8fa3;--dusk:#8f7aa8;--panel:#241629;--line:rgba(255,255,255,.12);--field:#120a15}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter","Noto Sans JP",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+header.band{padding-bottom:12px;max-width:1440px;margin:0 auto}
+h1{font:600 clamp(30px,4vw,46px)/1.08 "Inter Tight","Noto Sans JP",sans-serif;margin:0 0 10px;text-wrap:balance;word-break:auto-phrase;letter-spacing:-.01em}
+.lead{margin:0;color:var(--mute);max-width:68ch}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);max-width:1440px;margin:0 auto;padding-top:20px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
+.view{position:sticky;top:16px;align-self:start}
+@media(max-width:960px){.view{position:static}}
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 0 1px var(--line);transition:transform .35s ease}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:14px}
+.tog{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--mute);cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--rose)}
+.exp{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button,.btn{font:600 16px/1 "Inter","Noto Sans JP",sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--dusk)}
+button:focus-visible,input:focus-visible,.drop:focus-within{outline:3px solid var(--rose);outline-offset:2px}
+.primary{background:var(--rose);color:#2a0d16;border-color:var(--rose)}
+.primary:hover{background:#ffa6b6}
+#msg{min-height:1.6em;margin:10px 0 0;color:var(--rose)}
+#warn{margin:8px 0 0;color:#ffd27a}
+#warn:empty,#msg:empty{display:none}
+#out{margin-top:14px}#out img{width:100%;border-radius:10px;display:block}
+.steps{display:grid;gap:14px}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;margin:0;background:var(--panel)}
+legend{font:600 18px/1.2 "Inter Tight","Noto Sans JP",sans-serif;padding:0 6px}
+legend span{color:var(--rose);margin-right:8px}
+label.f{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input[type=text],input[type=url]{width:100%;font:16px/1.4 "Inter","Noto Sans JP",sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-height:44px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+@media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.drop{position:relative;display:grid;place-items:center;text-align:center;min-height:120px;border:2px dashed var(--line);border-radius:12px;padding:16px;color:var(--mute);cursor:pointer;transition:border-color .2s}
+.drop.on{border-color:var(--rose)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop b{color:var(--ink);display:block}
+#cardwrap{margin-top:12px}#cardwrap img{width:100%;max-height:260px;object-fit:contain;border-radius:10px;background:#0c070e}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.seg button{font-weight:500;padding:0 14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.sw button{width:44px;padding:0;border-radius:50%;border:2px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.sw input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:4px;cursor:pointer}
+.logo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.logo label.btn{display:inline-flex;align-items:center;position:relative}
+.logo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#logoname{font-size:14px;color:var(--mute)}
+.guide{max-width:1440px;margin:0 auto}
+.guide h2{font:600 26px/1.15 "Inter Tight","Noto Sans JP",sans-serif;margin:0 0 14px}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.gg{grid-template-columns:minmax(0,1fr)}}
+.gg div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.gg h3{margin:0 0 8px;font-size:17px}
+.gg ol{margin:0;padding-left:1.3em;color:var(--mute)}
+.gg p{margin:10px 0 0;font-size:14px;color:#ffd27a}
+.sample{font-size:13px;color:var(--dusk);margin:6px 0 0}
+.home{display:inline-block;font:600 15px/1 "Inter Tight",sans-serif;color:var(--mute);text-decoration:none;margin-bottom:18px;padding:10px 0}
+.home:hover{color:var(--ink)}
+.cta{max-width:1440px;margin:0 auto}
+.cta .box{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+.cta h2{font:600 clamp(22px,2.6vw,28px)/1.25 "Inter Tight","Noto Sans JP",sans-serif;margin:0 0 6px;word-break:auto-phrase}
+.cta p{margin:0;color:var(--mute);max-width:60ch}
+.cta a.primary{display:inline-flex;align-items:center;text-decoration:none;border-radius:10px;padding:0 22px;min-height:48px;font-weight:600}
+footer{max-width:1440px;margin:0 auto;padding:0 max(5vw,16px) 40px;font-size:13px;color:var(--mute)}
+footer a{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.stage{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+<a class="home" href="/">AISupports</a>
+<h1>Web会議用 名刺背景メーカー</h1>
+<p class="lead">名刺の内容を入れると、Google Meet・Zoom・Teamsで使える背景画像（1920×1080）ができます。名刺画像はこの画面の外には送られません。</p>
+</header>
+
+<main class="band">
+<section class="view" aria-label="プレビュー">
+ <div class="stage" id="stage">
+  <canvas id="cv" width="1920" height="1080" role="img" aria-label="背景画像のプレビュー"></canvas>
+  <canvas id="ov" width="1920" height="1080" aria-hidden="true"></canvas>
+ </div>
+ <div class="bar">
+  <label class="tog"><input type="checkbox" id="ghost" checked> 人のシルエットを重ねる</label>
+  <label class="tog"><input type="checkbox" id="mirror"> 自分の画面での見え方（左右反転）</label>
+ </div>
+ <p id="warn"></p>
+ <div class="exp">
+  <button class="primary" id="xjpg">JPEGで保存（Meet推奨）</button>
+  <button id="xpng">PNGで保存</button>
+ </div>
+ <p id="msg" role="status"></p>
+ <div id="out" hidden><img id="outimg" alt="書き出した背景画像"></div>
+</section>
+
+<div class="steps">
+ <fieldset>
+  <legend><span>1</span>名刺を取り込む</legend>
+  <div class="drop" id="drop">
+   <input type="file" id="card" accept="image/*" aria-label="名刺画像を選ぶ">
+   <div><b>名刺の画像をここにドロップ</b>またはクリックして選ぶ（スマホは撮影も可）</div>
+  </div>
+  <div id="cardwrap" hidden><img id="cardimg" alt="取り込んだ名刺"></div>
+  <p class="note">今の版では、名刺を見ながら下の欄に入力します。文字の自動読み取りは次の段階で追加します。</p>
+ </fieldset>
+
+ <fieldset>
+  <legend><span>2</span>表示する内容</legend>
+  <label class="f" for="co">会社名</label><input type="text" id="co" value="サンプル株式会社">
+  <div class="row2">
+   <div><label class="f" for="dept">部署</label><input type="text" id="dept" value="営業本部 ソリューション営業部"></div>
+   <div><label class="f" for="ttl">役職</label><input type="text" id="ttl" value="課長"></div>
+  </div>
+  <div class="row2">
+   <div><label class="f" for="nm">氏名</label><input type="text" id="nm" value="山田 太郎"></div>
+   <div><label class="f" for="rm">ローマ字・読み（任意）</label><input type="text" id="rm" value="Taro Yamada"></div>
+  </div>
+  <p class="sample">入力済みの内容はサンプルです。</p>
+ </fieldset>
+
+ <fieldset>
+  <legend><span>3</span>会社サイトとロゴ</legend>
+  <label class="f" for="url">会社サイトのURL（QRコードになります）</label>
+  <input type="url" id="url" value="https://example.com" inputmode="url">
+  <label class="f">ロゴ画像（任意・PNG/SVG推奨）</label>
+  <div class="logo">
+   <label class="btn">ロゴを選ぶ<input type="file" id="logo" accept="image/*"></label>
+   <button id="logox" hidden>ロゴを外す</button>
+   <span id="logoname"></span>
+  </div>
+  <p class="note" id="qrnote"></p>
+ </fieldset>
+
+ <fieldset>
+  <legend><span>4</span>デザインと配置</legend>
+  <label class="f">配置</label>
+  <div class="seg" data-k="layout">
+   <button data-v="tl" aria-pressed="true">左上</button><button data-v="tr" aria-pressed="false">右上</button><button data-v="band" aria-pressed="false">上部の帯</button>
+  </div>
+  <label class="f">QRコードの大きさ</label>
+  <div class="seg" data-k="qr">
+   <button data-v="s" aria-pressed="false">小</button><button data-v="m" aria-pressed="true">中</button><button data-v="l" aria-pressed="false">大</button><button data-v="off" aria-pressed="false">なし</button>
+  </div>
+  <label class="f">背景のスタイル</label>
+  <div class="seg" data-k="style">
+   <button data-v="grad" aria-pressed="true">ブランド色</button><button data-v="light" aria-pressed="false">明るい</button><button data-v="dark" aria-pressed="false">暗い</button>
+  </div>
+  <label class="f" for="color">ブランドカラー</label>
+  <div class="sw" id="sw"></div>
+ </fieldset>
+</div>
+</main>
+
+<section class="band guide" aria-labelledby="gh">
+ <h2 id="gh">会議ツールへの設定方法</h2>
+ <div class="gg">
+  <div><h3>Google Meet</h3><ol><li>会議画面の「その他のオプション（︙）」を開く</li><li>「背景」または「ビジュアル エフェクト」を選ぶ</li><li>「＋」から保存した画像を追加する</li></ol><p>会社のアカウントでは、管理者が「自分の画像を背景にする」を許可していないと追加できません。</p></div>
+  <div><h3>Zoom</h3><ol><li>設定 →「背景とエフェクト」を開く</li><li>「バーチャル背景」の「＋」→「画像を追加」</li><li>保存した画像を選ぶ</li></ol><p>自分の画面では文字が左右反転して見えることがありますが、相手には正しく見えています。</p></div>
+  <div><h3>Microsoft Teams</h3><ol><li>会議の参加前画面、または会議中の「ビデオ効果」を開く</li><li>「背景」で「新規追加」を選ぶ</li><li>保存した画像を選ぶ</li></ol><p>メニューの名前はアプリのバージョンによって少し違います。</p></div>
+ </div>
+</section>
+
+<section class="band cta" aria-labelledby="ch">
+ <div class="box">
+  <div>
+   <h2 id="ch">問い合わせ対応や電話受付も、AIで軽くしませんか</h2>
+   <p>AISupportsは、AI電話受付・Googleマップ対策（MEO）・業務の自動化を、地域の中小企業向けに設計・導入しています。</p>
+  </div>
+  <a class="primary" href="/#contact">無料で相談する</a>
+ </div>
+</section>
+
+<footer>このツールは <a href="/">AISupports</a> が無料で提供しています。入力内容と名刺画像はお使いのブラウザの中だけで処理され、サーバーには送られません。</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),octx=ov.getContext('2d');
+const W=1920,H=1080,M=96,T=84;
+const JP='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+const LAT='"Inter","Noto Sans JP",sans-serif';
+const S={layout:'tl',qr:'m',style:'grad',color:'#2f5d8a',logo:null,ghost:true};
+const QS={s:170,m:220,l:280};
+const SW=['#2f5d8a','#1f7a5c','#b3261e','#e07a1f','#6b4fa0','#3a3f47'];
+const val=k=>$(k).value.trim();
+
+const rgb=h=>{const n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]};
+const hex=a=>'#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
+const mix=(h,t,k)=>{const a=rgb(h),b=rgb(t);return hex(a.map((v,i)=>v+(b[i]-v)*k))};
+
+function theme(){
+ const c=S.color;
+ if(S.style==='light')return{bg:['#f5f6f8','#e3e6eb'],ink:'#14161b',sub:'#4a505c',acc:c,panel:'rgba(255,255,255,.88)',band:'rgba(255,255,255,.92)'};
+ if(S.style==='dark')return{bg:['#121418','#22252c'],ink:'#ffffff',sub:'#b9bec8',acc:mix(c,'#ffffff',.3),panel:null,band:'rgba(255,255,255,.06)'};
+ return{bg:[mix(c,'#000000',.62),mix(c,'#000000',.1)],ink:'#ffffff',sub:'rgba(255,255,255,.8)',acc:mix(c,'#ffffff',.6),panel:null,band:'rgba(0,0,0,.28)'};
+}
+function fit(t,size,wt,max,fam){let s=size;for(;s>14;s-=2){ctx.font=`${wt} ${s}px ${fam}`;if(ctx.measureText(t).width<=max)break}ctx.font=`${wt} ${s}px ${fam}`;return s}
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+const urlText=()=>val('url').replace(/^https?:\/\//,'').replace(/\/$/,'');
+function qrData(){
+ const u=val('url');if(!u||typeof qrcode!=='function')return null;
+ try{const q=qrcode(0,'M');q.addData(/^https?:\/\//.test(u)?u:'https://'+u);q.make();return q}catch(e){return null}
+}
+function drawQR(x,y,size){
+ const q=qrData();if(!q)return false;
+ const n=q.getModuleCount(),pad=Math.round(size*.07),cell=(size-pad*2)/n;
+ ctx.fillStyle='#ffffff';rr(ctx,x,y,size,size,14);ctx.fill();
+ ctx.fillStyle='#111111';
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))ctx.fillRect(x+pad+c*cell,y+pad+r*cell,Math.ceil(cell),Math.ceil(cell));
+ return true;
+}
+function bgDraw(th){
+ const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const r=ctx.createRadialGradient(W*.8,H*.1,0,W*.8,H*.1,W*.6);
+ r.addColorStop(0,S.style==='light'?'rgba(255,255,255,.75)':'rgba(255,255,255,.10)');r.addColorStop(1,'rgba(255,255,255,0)');
+ ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=S.style==='light'?'rgba(0,0,0,.035)':'rgba(255,255,255,.035)';ctx.fillRect(0,H*.72,W,H*.28);
+}
+function blockItems(th,maxW){
+ const it=[];
+ if(S.logo){const r=Math.min(320/S.logo.width,96/S.logo.height),w=S.logo.width*r,h=S.logo.height*r;
+  it.push({h,gap:30,d:(xl,xr,y,al)=>ctx.drawImage(S.logo,al==='right'?xr-w:xl,y,w,h)})}
+ const tx=(t,size,wt,fam,col,gap)=>{if(!t)return;const s=fit(t,size,wt,maxW,fam);
+  it.push({h:s*1.22,gap,d:(xl,xr,y,al)=>{ctx.font=`${wt} ${s}px ${fam}`;ctx.fillStyle=col;ctx.textAlign=al;ctx.textBaseline='top';ctx.fillText(t,al==='right'?xr:xl,y)}})};
+ tx(val('co'),46,700,JP,th.ink,14);
+ tx([val('dept'),val('ttl')].filter(Boolean).join('　'),30,400,JP,th.sub,26);
+ tx(val('nm'),84,900,JP,th.ink,6);
+ tx(val('rm'),28,600,LAT,th.sub,22);
+ tx(urlText(),24,500,LAT,th.acc,0);
+ return it;
+}
+function corner(th,right){
+ const maxW=680,items=blockItems(th,maxW);
+ const h=items.reduce((a,i)=>a+i.h+i.gap,0)-(items.length?items[items.length-1].gap:0);
+ const xl=right?W-M-maxW:M,xr=right?W-M:M+maxW;
+ if(th.panel&&items.length){ctx.save();ctx.shadowColor='rgba(0,0,0,.12)';ctx.shadowBlur=40;ctx.shadowOffsetY=12;ctx.fillStyle=th.panel;rr(ctx,right?xl-48:xl-52,T-40,maxW+100,h+80,24);ctx.fill();ctx.restore()}
+ if(items.length){ctx.fillStyle=th.acc;ctx.fillRect(right?xr+22:xl-28,T,6,h)}
+ let y=T;for(const i of items){i.d(xl,xr,y,right?'right':'left');y+=i.h+i.gap}
+ const q=QS[S.qr];
+ if(q){const qx=right?M:W-M-q;
+  if(drawQR(qx,T,q)){ctx.font=`600 22px ${JP}`;ctx.fillStyle=th.sub;ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('会社サイト',qx+q/2,T+q+14)}}
+ return T+h;
+}
+function band(th){
+ const q=QS[S.qr]?Math.min(QS[S.qr],180):0,bh=Math.max(210,q+60),cy=bh/2;
+ ctx.fillStyle=th.band;ctx.fillRect(0,0,W,bh);ctx.fillStyle=th.acc;ctx.fillRect(0,bh-6,W,6);
+ let x=M,qx=W-M;
+ if(S.logo){const r=Math.min(260/S.logo.width,90/S.logo.height),w=S.logo.width*r,h=S.logo.height*r;ctx.drawImage(S.logo,x,cy-h/2,w,h);x+=w+36}
+ if(q&&drawQR(W-M-q,cy-q/2,q))qx=W-M-q-48;
+ const nm=val('nm'),rm=val('rm'),nameW=620;
+ ctx.textAlign='right';ctx.textBaseline='alphabetic';
+ if(nm){const s=fit(nm,72,900,nameW,JP);ctx.fillStyle=th.ink;ctx.fillText(nm,qx,rm?cy+14:cy+s*.36)}
+ if(rm){fit(rm,26,600,nameW,LAT);ctx.fillStyle=th.sub;ctx.fillText(rm,qx,cy+56)}
+ const lw=Math.max(280,qx-nameW-60-x),co=val('co'),dt=[val('dept'),val('ttl')].filter(Boolean).join('　');
+ ctx.textAlign='left';
+ if(co){const s=fit(co,42,700,lw,JP);ctx.fillStyle=th.ink;ctx.fillText(co,x,dt?cy-6:cy+s*.36)}
+ if(dt){fit(dt,28,400,lw,JP);ctx.fillStyle=th.sub;ctx.fillText(dt,x,cy+40)}
+ return bh;
+}
+function draw(){
+ const th=theme();ctx.clearRect(0,0,W,H);bgDraw(th);
+ const bottom=S.layout==='band'?band(th):corner(th,S.layout==='tr');
+ $('warn').textContent=bottom>600?'文字が画面の下の方まで伸びています。体で隠れる可能性があるので、項目を減らすか「上部の帯」を試してください。':'';
+ $('qrnote').textContent=S.qr!=='off'&&val('url')&&typeof qrcode!=='function'?'QRコードの部品を読み込めなかったため、QRなしで表示しています。':'';
+}
+function ghost(){
+ octx.clearRect(0,0,W,H);ov.style.display=S.ghost?'block':'none';if(!S.ghost)return;
+ octx.fillStyle='rgba(255,143,163,.30)';octx.strokeStyle='rgba(255,143,163,.95)';octx.lineWidth=4;
+ octx.beginPath();octx.ellipse(960,575,165,205,0,0,Math.PI*2);octx.fill();octx.stroke();
+ octx.beginPath();octx.moveTo(470,H);octx.bezierCurveTo(520,870,700,815,960,815);octx.bezierCurveTo(1220,815,1400,870,1450,H);octx.closePath();octx.fill();octx.stroke();
+ octx.fillStyle='rgba(0,0,0,.62)';rr(octx,28,H-86,430,58,8);octx.fill();
+ octx.fillStyle='#ffffff';octx.font=`600 26px ${JP}`;octx.textBaseline='middle';octx.textAlign='left';octx.fillText('会議ツールの名前表示',50,H-57);
+}
+let raf=0;const redraw=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)};
+
+for(const id of ['co','dept','ttl','nm','rm','url'])$(id).addEventListener('input',redraw);
+for(const g of document.querySelectorAll('.seg')){
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  S[g.dataset.k]=b.dataset.v;for(const x of g.children)x.setAttribute('aria-pressed',x===b?'true':'false');redraw()});
+}
+const sw=$('sw');
+sw.innerHTML=SW.map(c=>`<button data-c="${c}" style="background:${c}" aria-label="色 ${c}" aria-pressed="${c===S.color}"></button>`).join('')+`<input type="color" id="color" value="${S.color}" aria-label="色を自由に選ぶ">`;
+const setColor=c=>{S.color=c;$('color').value=c;for(const b of sw.querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.c===c?'true':'false');redraw()};
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setColor(b.dataset.c)});
+$('color').addEventListener('input',e=>setColor(e.target.value));
+
+$('ghost').addEventListener('change',e=>{S.ghost=e.target.checked;ghost()});
+$('mirror').addEventListener('change',e=>{$('stage').style.transform=e.target.checked?'scaleX(-1)':''});
+
+const drop=$('drop');
+function loadCard(f){if(!f||!/^image\//.test(f.type))return;$('cardimg').src=URL.createObjectURL(f);$('cardwrap').hidden=false}
+$('card').addEventListener('change',e=>loadCard(e.target.files[0]));
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));
+drop.addEventListener('drop',e=>{e.preventDefault();loadCard(e.dataTransfer.files[0])});
+
+$('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const img=new Image();
+ img.onload=()=>{if(!img.width||!img.height){msg('このロゴ画像は読み込めませんでした。PNGをお試しください。');return}S.logo=img;$('logox').hidden=false;$('logoname').textContent=f.name;redraw()};
+ img.onerror=()=>msg('このロゴ画像は読み込めませんでした。PNGをお試しください。');
+ img.src=URL.createObjectURL(f);e.target.value=''});
+$('logox').addEventListener('click',()=>{S.logo=null;$('logox').hidden=true;$('logoname').textContent='';redraw()});
+
+const msg=t=>{$('msg').textContent=t};
+const fname=ext=>`名刺背景_${val('nm').replace(/[\s\\/:*?"<>|]+/g,'')||'meeting'}.${ext}`;
+let lastUrl='';
+async function exp(type,ext){
+ draw();
+ const blob=await new Promise(r=>cv.toBlob(r,type,.92));
+ if(!blob){msg('画像を作れませんでした。もう一度お試しください。');return}
+ if(lastUrl)URL.revokeObjectURL(lastUrl);
+ lastUrl=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=lastUrl;a.download=fname(ext);document.body.appendChild(a);a.click();a.remove();
+ $('outimg').src=lastUrl;$('out').hidden=false;
+ msg('ダウンロードしました。始まらない場合は、下の画像を右クリック（スマホは長押し）して保存してください。');
+}
+$('xjpg').addEventListener('click',()=>exp('image/jpeg','jpg'));
+$('xpng').addEventListener('click',()=>exp('image/png','png'));
+
+draw();ghost();
+const fl=['900 84px "Noto Sans JP"','700 46px "Noto Sans JP"','400 30px "Noto Sans JP"','600 28px "Inter"','600 26px "Noto Sans JP"'];
+Promise.all(fl.map(f=>document.fonts.load(f,'あ山A'))).then(()=>{draw();ghost()}).catch(()=>{});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{draw();ghost()});
+}
+</script>
+</body>
+</html>

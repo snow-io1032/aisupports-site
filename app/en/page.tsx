@@ -48,7 +48,7 @@ export default function EnglishPage() {
         </header>
       </div>
 
-      <section className="sec">
+      <section className="sec" id="services">
         <div className="wrap">
           <p className="kicker" data-head>
             What we do
@@ -153,7 +153,7 @@ export default function EnglishPage() {
         </div>
       </section>
 
-      <section className="sec" style={{ paddingTop: 0 }}>
+      <section className="sec" id="results" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <p className="kicker" data-head>
             Track record
@@ -197,7 +197,7 @@ export default function EnglishPage() {
         </div>
       </section>
 
-      <section className="sec" style={{ paddingTop: 0 }}>
+      <section className="sec" id="contact" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div data-r>
             <div className="cta-box">

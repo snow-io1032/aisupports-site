@@ -59,52 +59,123 @@ export default function SiteHeader() {
   const close = () => setMenuOpen(false);
   const isEn = pathname?.startsWith("/en") ?? false;
 
+  // /en 配下ではヘッダーのラベルと主要リンク先を英語ページ用にする
+  const t = isEn
+    ? {
+        brandAria: "AISupports home",
+        navAria: "Main menu",
+        services: "Services",
+        core: "Core services",
+        specialist: "Specialist services",
+        freeTools: "Free tools",
+        aiAgent: "AI Agents & Business Automation",
+        aiAgentSub: "Automating inquiries and estimates",
+        aiSearch: "AI Search & Customer-Acquisition Websites",
+        aiSearchSub: "Be found in the age of AI search",
+        meo: "MEO Local Marketing",
+        meoSub: "Turn map searches into sales",
+        pl: "Sales, Gross Profit & PL Analytics",
+        plSub: "A management dashboard for retailers",
+        realEstate: "For Real Estate",
+        realEstateSub: "Auto-generated SUUMO landing pages and tours",
+        subsidy: "Subsidy Application AI Support",
+        meishi: "Business Card Background Maker",
+        meishiSub: "Branded backgrounds for video calls",
+        results: "Track record",
+        process: "How we work",
+        magazine: "Magazine",
+        contact: "Contact",
+        freeConsult: "Free consultation",
+        bookConsult: "Book a free consultation",
+        openMenu: "Open menu",
+        closeMenu: "Close menu",
+        hrefAiAgent: "/en#services",
+        hrefServices: "/en#services",
+        hrefResults: "/en#results",
+        hrefProcess: "/en#results",
+        hrefContact: "/en#contact",
+      }
+    : {
+        brandAria: "AISupports トップページ",
+        navAria: "メインメニュー",
+        services: "サービス",
+        core: "2本柱",
+        specialist: "専門サービス",
+        freeTools: "無料ツール",
+        aiAgent: "AIエージェント・業務自動化",
+        aiAgentSub: "問い合わせ・見積もりの自動化",
+        aiSearch: "AI検索・集客サイト構築",
+        aiSearchSub: "生成AI時代に見つけてもらえる店へ",
+        meo: "MEOローカル集客",
+        meoSub: "地図検索を、売上に変える",
+        pl: "売上・粗利・PL分析",
+        plSub: "小売店の経営ダッシュボード",
+        realEstate: "不動産向け提案",
+        realEstateSub: "SUUMO LP自動生成・ツアー化",
+        subsidy: "補助金申請AIサポート",
+        meishi: "名刺背景メーカー",
+        meishiSub: "Web会議用の名刺入り背景を作成",
+        results: "実績",
+        process: "進め方",
+        magazine: "AI実践マガジン",
+        contact: "お問い合わせ",
+        freeConsult: "無料相談",
+        bookConsult: "無料で相談する",
+        openMenu: "メニューを開く",
+        closeMenu: "メニューを閉じる",
+        hrefAiAgent: "/#ai-agent",
+        hrefServices: "/#services",
+        hrefResults: "/#results",
+        hrefProcess: "/#process",
+        hrefContact: "/#contact",
+      };
+
   return (
     <>
       <header className={`hdr${solid || menuOpen ? " solid" : ""}`}>
         <div className="hdr-in">
-          <Link href="/" className="brand" aria-label="AISupports トップページ">
+          <Link href="/" className="brand" aria-label={t.brandAria}>
             <BrandMark />
             <span className="brand-name">AISupports</span>
           </Link>
 
-          <nav className="gnav" aria-label="メインメニュー">
+          <nav className="gnav" aria-label={t.navAria}>
             <div className="dd" ref={ddRef}>
               <button className="dd-btn" type="button" aria-expanded={ddOpen} aria-controls="dd-services"
                 onClick={() => setDdOpen((v) => !v)}>
-                サービス<span className="car" aria-hidden="true" />
+                {t.services}<span className="car" aria-hidden="true" />
               </button>
               <div className="dd-menu" id="dd-services" hidden={!ddOpen}>
-                <span className="grp">2本柱</span>
-                <Link href="/#ai-agent" onClick={() => setDdOpen(false)}>
-                  AIエージェント・業務自動化<small>問い合わせ・見積もりの自動化</small>
+                <span className="grp">{t.core}</span>
+                <Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>
+                  {t.aiAgent}<small>{t.aiAgentSub}</small>
                 </Link>
-                <Link href="/#services" onClick={() => setDdOpen(false)}>
-                  AI検索・集客サイト構築<small>生成AI時代に見つけてもらえる店へ</small>
+                <Link href={t.hrefServices} onClick={() => setDdOpen(false)}>
+                  {t.aiSearch}<small>{t.aiSearchSub}</small>
                 </Link>
-                <span className="grp">専門サービス</span>
+                <span className="grp">{t.specialist}</span>
                 <a href="https://aisupports.cc/meo">
-                  MEOローカル集客<small>地図検索を、売上に変える</small>
+                  {t.meo}<small>{t.meoSub}</small>
                 </a>
                 <Link href="/retail-profit-analytics" onClick={() => setDdOpen(false)}>
-                  売上・粗利・PL分析<small>小売店の経営ダッシュボード</small>
+                  {t.pl}<small>{t.plSub}</small>
                 </Link>
                 <Link href="/real-estate" onClick={() => setDdOpen(false)}>
-                  不動産向け提案<small>SUUMO LP自動生成・ツアー化</small>
+                  {t.realEstate}<small>{t.realEstateSub}</small>
                 </Link>
                 <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">
-                  補助金申請AIサポート<small>hojyokins.jp ↗</small>
+                  {t.subsidy}<small>hojyokins.jp ↗</small>
                 </a>
-                <span className="grp">無料ツール</span>
+                <span className="grp">{t.freeTools}</span>
                 <a href="/tools/meishi-bg">
-                  名刺背景メーカー<small>Web会議用の名刺入り背景を作成</small>
+                  {t.meishi}<small>{t.meishiSub}</small>
                 </a>
               </div>
             </div>
-            <Link href="/#results">実績</Link>
-            <Link href="/#process">進め方</Link>
-            <Link href="/magazine">AI実践マガジン</Link>
-            <Link href="/#contact">お問い合わせ</Link>
+            <Link href={t.hrefResults}>{t.results}</Link>
+            <Link href={t.hrefProcess}>{t.process}</Link>
+            <Link href="/magazine">{t.magazine}</Link>
+            <Link href={t.hrefContact}>{t.contact}</Link>
           </nav>
 
           <div className="lang-sw" role="group" aria-label="Language / 言語">
@@ -116,9 +187,9 @@ export default function SiteHeader() {
             </Link>
           </div>
 
-          <Link className="btn btn-ink" href="/#contact">無料相談</Link>
+          <Link className="btn btn-ink" href={t.hrefContact}>{t.freeConsult}</Link>
           <button ref={menuBtnRef} className="menu-btn" type="button"
-            aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-controls="site-mobile-menu" aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}>
             <i /><i />
@@ -127,22 +198,22 @@ export default function SiteHeader() {
       </header>
 
       <div id="site-mobile-menu" className="menu-panel" hidden={!menuOpen}>
-        <Link href="/#services" onClick={close}>サービス</Link>
-        <span className="grp">2本柱</span>
-        <Link className="sub" href="/#ai-agent" onClick={close}>AIエージェント・業務自動化</Link>
-        <Link className="sub" href="/#services" onClick={close}>AI検索・集客サイト構築</Link>
-        <span className="grp">専門サービス</span>
-        <a className="sub" href="https://aisupports.cc/meo" onClick={close}>MEOローカル集客</a>
-        <Link className="sub" href="/retail-profit-analytics" onClick={close}>売上・粗利・PL分析</Link>
-        <Link className="sub" href="/real-estate" onClick={close}>不動産向け提案</Link>
-        <a className="sub" href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>補助金申請AIサポート ↗</a>
-        <span className="grp">無料ツール</span>
-        <a className="sub" href="/tools/meishi-bg" onClick={close}>名刺背景メーカー</a>
-        <Link href="/#results" onClick={close}>実績</Link>
-        <Link href="/#process" onClick={close}>進め方</Link>
-        <Link href="/magazine" onClick={close}>AI実践マガジン</Link>
-        <Link href="/#contact" onClick={close}>お問い合わせ</Link>
-        <Link className="btn btn-ink" href="/#contact" onClick={close}>無料で相談する</Link>
+        <Link href={t.hrefServices} onClick={close}>{t.services}</Link>
+        <span className="grp">{t.core}</span>
+        <Link className="sub" href={t.hrefAiAgent} onClick={close}>{t.aiAgent}</Link>
+        <Link className="sub" href={t.hrefServices} onClick={close}>{t.aiSearch}</Link>
+        <span className="grp">{t.specialist}</span>
+        <a className="sub" href="https://aisupports.cc/meo" onClick={close}>{t.meo}</a>
+        <Link className="sub" href="/retail-profit-analytics" onClick={close}>{t.pl}</Link>
+        <Link className="sub" href="/real-estate" onClick={close}>{t.realEstate}</Link>
+        <a className="sub" href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>{t.subsidy} ↗</a>
+        <span className="grp">{t.freeTools}</span>
+        <a className="sub" href="/tools/meishi-bg" onClick={close}>{t.meishi}</a>
+        <Link href={t.hrefResults} onClick={close}>{t.results}</Link>
+        <Link href={t.hrefProcess} onClick={close}>{t.process}</Link>
+        <Link href="/magazine" onClick={close}>{t.magazine}</Link>
+        <Link href={t.hrefContact} onClick={close}>{t.contact}</Link>
+        <Link className="btn btn-ink" href={t.hrefContact} onClick={close}>{t.bookConsult}</Link>
       </div>
       <div className="hdr-spacer" aria-hidden="true" />
     </>

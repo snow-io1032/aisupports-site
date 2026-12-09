@@ -6,6 +6,7 @@ import MagazineEdition from "../MagazineEdition";
 import Magazine20261107 from "../Magazine20261107";
 import Magazine20261125 from "../Magazine20261125";
 import Magazine20261128 from "../Magazine20261128";
+import "../magazine.css";
 
 export const dynamicParams = false;
 export function generateStaticParams() {

@@ -1,0 +1,271 @@
+/* AI実践マガジン専用の編集レイアウト（白・黒基調／明朝見出し／細い罫線）。
+   サイト共通の globals.css には手を入れず、マガジン配下でのみ読み込む。 */
+
+.magx {
+  --mag-ink: #161616;
+  --mag-mute: #595959;
+  --mag-line: #dcdcdc;
+  --mag-serif: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+  background: #ffffff;
+  color: var(--mag-ink);
+}
+.magx-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- マガジントップ：誌名ブロック ---- */
+.magx-masthead {
+  padding: 44px 0 0;
+  border-bottom: 4px double var(--mag-ink);
+}
+.magx-kicker {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+.magx-title {
+  font-family: var(--mag-serif);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  margin: 0 0 16px;
+}
+.magx-standfirst {
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--mag-mute);
+  max-width: 720px;
+  margin: 0 0 18px;
+}
+.magx-dataline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  border-top: 1px solid var(--mag-line);
+  padding: 10px 0 12px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--mag-mute);
+}
+
+/* ---- 最新号（特集） ---- */
+.magx-feature {
+  padding: 40px 0 44px;
+  border-bottom: 1px solid var(--mag-ink);
+}
+.magx-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  border: 1px solid var(--mag-ink);
+  padding: 4px 10px;
+  margin: 0 0 18px;
+}
+.magx-feature h2 {
+  font-family: var(--mag-serif);
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+  max-width: 900px;
+}
+.magx-feature h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.magx-feature h2 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.magx-dek {
+  font-size: 15.5px;
+  line-height: 1.95;
+  color: #2b2b2b;
+  max-width: 760px;
+  margin: 0 0 20px;
+}
+.magx-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 12px;
+  color: var(--mag-mute);
+  letter-spacing: 0.04em;
+  margin: 0 0 22px;
+}
+.magx-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--mag-ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--mag-ink);
+  padding-bottom: 4px;
+}
+.magx-read:hover {
+  opacity: 0.65;
+}
+
+/* ---- バックナンバー ---- */
+.magx-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 34px 0 6px;
+}
+.magx-section-head h2 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  margin: 0;
+}
+.magx-section-head span {
+  font-size: 11px;
+  color: var(--mag-mute);
+  letter-spacing: 0.08em;
+}
+.magx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.magx-item {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 8px 36px;
+  padding: 26px 0 28px;
+  border-top: 1px solid var(--mag-line);
+}
+.magx-item:last-child {
+  border-bottom: 1px solid var(--mag-ink);
+}
+.magx-item-date {
+  font-family: var(--mag-serif);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  padding-top: 5px;
+}
+.magx-item-date small {
+  display: block;
+  font-family: inherit;
+  font-size: 11px;
+  color: var(--mag-mute);
+  letter-spacing: 0.1em;
+  margin-top: 6px;
+}
+.magx-item h3 {
+  font-family: var(--mag-serif);
+  font-size: clamp(20px, 2.6vw, 25px);
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 10px;
+}
+.magx-item h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.magx-item h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+.magx-item p {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #2b2b2b;
+  margin: 0 0 10px;
+  max-width: 780px;
+}
+.magx-item .magx-meta {
+  margin: 0;
+}
+
+/* ---- 読むときの約束／関連リンク ---- */
+.magx-policy {
+  border: 1px solid var(--mag-line);
+  border-top: 2px solid var(--mag-ink);
+  padding: 22px 26px;
+  margin: 40px 0 0;
+}
+.magx-policy h2 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin: 0 0 10px;
+}
+.magx-policy p {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #2b2b2b;
+  margin: 0;
+}
+.magx-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 40px;
+  padding: 30px 0 clamp(72px, 9vw, 110px);
+}
+.magx-more a {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--mag-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--mag-ink);
+  padding-bottom: 3px;
+}
+.magx-more a:hover {
+  opacity: 0.65;
+}
+
+@media (max-width: 720px) {
+  .magx-masthead {
+    padding-top: 30px;
+  }
+  .magx-item {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 22px 0 24px;
+  }
+  .magx-item-date {
+    padding-top: 0;
+  }
+  .magx-item-date small {
+    display: inline;
+    margin: 0 0 0 10px;
+  }
+  .magx-feature {
+    padding: 30px 0 34px;
+  }
+}
+
+/* ---- 各号ページの前後バー（globals の .issue-bar 等への上書き） ---- */
+.issue-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #161616;
+}
+.issue-end {
+  background: #ffffff;
+  border-top: 4px double #161616;
+}
+.issue-nav {
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+}
+.issue-nav a {
+  font-weight: 700;
+}
+.issue-nav span {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", "Noto Serif JP", Georgia, serif;
+  color: #595959;
+}

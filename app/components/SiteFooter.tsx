@@ -22,6 +22,7 @@ export default function SiteFooter() {
         meishi: "Business Card Background Maker (Free)",
         cases: "Case Studies",
         process: "How We Work",
+        flow: "How to Start (3 Steps)",
         magazine: "Magazine",
         contact: "Contact",
         legal: "Legal",
@@ -42,6 +43,7 @@ export default function SiteFooter() {
         meishi: "名刺背景メーカー（無料）",
         cases: "導入事例",
         process: "進め方",
+        flow: "始め方（3ステップ）",
         magazine: "AI実践マガジン",
         contact: "お問い合わせ",
         legal: "規約",
@@ -82,6 +84,7 @@ export default function SiteFooter() {
               <h2 id="ft-company">AISupports</h2>
               <Link href="/case-studies">{t.cases}</Link>
               <Link href="/#process">{t.process}</Link>
+              <Link href="/#flow">{t.flow}</Link>
               <Link href="/magazine">{t.magazine}</Link>
               <Link href="/#contact">{t.contact}</Link>
             </nav>

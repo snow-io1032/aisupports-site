@@ -132,7 +132,20 @@ function ContactForm() {
 /* ══════════════════════════════════════════════════════════════
    Data
    ══════════════════════════════════════════════════════════════ */
-const results = [
+type ResultItem = {
+  company: string;
+  tag: string;
+  impact: string;
+  impactLabel: string;
+  desc: string;
+  tools: string[];
+  caseHref?: string;
+  caseLabel?: string;
+  /** JISSEKI側で実績が公開されたら、その実績ページのURLを入れる（リンクが表示される） */
+  jissekiUrl?: string;
+};
+
+const results: ResultItem[] = [
   { company: "北海道の金融機関", tag: "金融機関", impact: "80h+", impactLabel: "月間業務削減",
     desc: "VBAを活用したExcelワークフローの大幅見直しと社内業務効率化ツールを設計・実装。取引先DX推進と地域AIセミナー講師も担当。",
     tools: ["VBA", "Excel自動化", "業務効率化"] },
@@ -365,6 +378,11 @@ export default function HomePage() {
                 <div className="tags">{r.tools.map((t) => <span key={t}>{t}</span>)}</div>
                 <div className="res"><b>{r.impact}</b><span>{r.impactLabel}</span></div>
                 {r.caseHref && <Link className="tlink" href={r.caseHref}>{r.caseLabel} <span aria-hidden="true">→</span></Link>}
+                {r.jissekiUrl && (
+                  <a className="tlink" href={r.jissekiUrl} target="_blank" rel="noopener noreferrer">
+                    JISSEKI（企業確認済み）で実績を見る <span aria-hidden="true">→</span>
+                  </a>
+                )}
               </article>
             ))}
           </div>
@@ -425,6 +443,34 @@ export default function HomePage() {
           </div>
           <h3 className="sr-only">活用するツール・技術</h3>
           <ul className="stack" data-r aria-label="活用するツール・技術">{tools.map((t) => <li key={t}>{t}</li>)}</ul>
+        </div>
+      </section>
+
+      {/* ── 営業ファネル（札幌企業向けの進め方） ── */}
+      <section className="sec" id="flow" aria-labelledby="flow-h" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <p className="kicker" data-r>How to start</p>
+          <h2 className="h2" id="flow-h" data-lines><span className="ln">始め方は、</span><span className="ln">3ステップです。</span></h2>
+          <p className="p-lead" data-r>札幌の企業向けに、AI化の進め方を明記します。いきなり大きな契約はしません。まず1つの業務で、効果を確かめてください。</p>
+          <div className="pgrid">
+            <div className="ps" data-r>
+              <span className="n">01</span>
+              <h3>まず1つ、無料で自動化</h3>
+              <p>業務を一つ選んで、無料で自動化します。条件は1つだけ。解決実績を、企業確認済みの実績プラットフォーム「JISSEKI」に掲載させてください（会社名は非公開でかまいません）。小さく始めて、効果を数字で確かめてから、次を決められます。</p>
+              <p style={{ marginTop: 12 }}><a className="tlink" href="https://jisseki.io" target="_blank" rel="noopener noreferrer">JISSEKI（jisseki.io）を見る <span aria-hidden="true">→</span></a></p>
+            </div>
+            <div className="ps" data-r>
+              <span className="n">02</span>
+              <h3>月単位の契約で、本格導入へ</h3>
+              <p>ゴールを決めて、月単位で伴走します。人手不足の企業には、業務委託という形も可能です。目指すのは、企業が自力でAI活用を続けられる形です。競争力を獲得してもらい、AI化の「次の」会社のデザインを一緒に考えます。</p>
+            </div>
+            <div className="ps" data-r>
+              <span className="n">03</span>
+              <h3>解決策の横展開</h3>
+              <p>解決したソリューションの、同業他社への横展開やグローバル化も支援します。自社の課題解決が、ニッチなマーケットでも利益になる。「課題を利益に」が合言葉です。</p>
+            </div>
+          </div>
+          <div data-r style={{ marginTop: 36 }}><a className="tlink" href="#contact">ステップ1の無料自動化を相談する <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 

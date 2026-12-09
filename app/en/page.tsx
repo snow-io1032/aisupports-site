@@ -54,7 +54,7 @@ export default function EnglishPage() {
             What we do
           </p>
           <h2 className="h2" data-head>
-            Four services, one operator
+            Two core services, one operator
           </h2>
           <div className="svc-list" data-list>
             <div className="svc">
@@ -75,6 +75,7 @@ export default function EnglishPage() {
                   <li>AI chatbots and LINE integrations (Dify, Apps Script)</li>
                   <li>Workflow automation for small and mid-sized companies</li>
                   <li>Content production, semi-automated and human-checked</li>
+                  <li>AI agent team setup and ongoing operations, reported in hours saved</li>
                 </ul>
               </div>
             </div>
@@ -99,8 +100,26 @@ export default function EnglishPage() {
                 </ul>
               </div>
             </div>
-            <div className="svc">
-              <span className="n">03</span>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <p className="kicker" data-head>
+            For teams outside Japan
+          </p>
+          <h2 className="h2" data-head>
+            Japanese Localization &amp; Native Check
+          </h2>
+          <p className="p-lead" data-head>
+            The two services above are what we do for Japanese businesses.
+            For teams selling into Japan, we also offer localization as a
+            standalone service — this is the door most overseas clients
+            start with.
+          </p>
+          <div className="svc-list" data-list>
+<div className="svc">
               <h3>
                 Japanese Localization &amp; Native Check
                 <small>For course creators, SaaS and digital products</small>
@@ -122,36 +141,9 @@ export default function EnglishPage() {
                 </ul>
               </div>
             </div>
-            <div className="svc">
-              <span className="n">04</span>
-              <h3>
-                AI Team Setup &amp; Operations
-                <small>Always-on AI agents, introduced and run for you</small>
-              </h3>
-              <div>
-                <p>
-                  We introduce always-on AI agent platforms — preconfigured
-                  teammates with roles such as chief of staff, researcher and
-                  content writer, running around the clock in the cloud
-                  (platforms such as MyClaw 3.0 are one example of an
-                  execution base) — and support everything from initial setup
-                  to day-to-day operation. On the cost side, this cuts the
-                  hours spent on research, drafting and routine work; on the
-                  sales side, it keeps content production and prospect
-                  research moving.
-                </p>
-                <ul className="svc-points">
-                  <li>Role selection matched to your workflows</li>
-                  <li>Account setup and connections to the chat and email tools you already use</li>
-                  <li>Instruction templates, so work can be delegated consistently</li>
-                  <li>Your first three automations, set up and running: scheduled competitor and market research reports, drafted articles and social posts, summarized meeting notes, monitoring of industry news and subsidy programs</li>
-                  <li>Three-part pricing: a one-time setup fee from ¥55,000 (excl. tax), monthly operations at ¥33,000 (excl. tax, six-month minimum, including scheduled reports, draft production, monitoring and a monthly report of hours saved), plus individually agreed success fees for referrals and closed deals. Third-party tool fees are billed at cost under your own accounts — start with one role and expand once the results are visible</li>
-                </ul>
-              </div>
-            </div>
           </div>
         </div>
-      </section>
+</section>
 
       <section className="sec" id="results" style={{ paddingTop: 0 }}>
         <div className="wrap">

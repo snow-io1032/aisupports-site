@@ -28,6 +28,12 @@ export type CaseStudy = {
   /** 同じ課題を持つ読者に向けた一文 */
   forReaders: string;
   ctaLabel: string;
+  /**
+   * JISSEKI（企業確認済みの実績プラットフォーム）側の該当実績ページURL。
+   * JISSEKI側で公開されたら、その実績ページのURLをここに入れるだけで
+   * 詳細ページにリンクが表示される。未公開の間は省略する。
+   */
+  jissekiUrl?: string;
   /** 公開日（YYYY-MM-DD） */
   publishedAt: string;
   /** 更新日（YYYY-MM-DD） */

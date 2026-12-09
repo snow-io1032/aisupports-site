@@ -150,6 +150,19 @@ export default async function CaseStudyPage({ params }: Props) {
                 <h2 id="cs-readers" data-r><span>05</span>同じような課題をお持ちの方へ</h2>
                 <p data-r>{cs.forReaders}</p>
               </section>
+              {cs.jissekiUrl && (
+                <section aria-labelledby="cs-jisseki">
+                  <h2 id="cs-jisseki" data-r><span>06</span>企業確認済みの実績として公開</h2>
+                  <p data-r>
+                    この実績は、企業による確認を受けた実績だけを掲載するプラットフォーム「JISSEKI」にも公開しています。
+                  </p>
+                  <p data-r>
+                    <a className="tlink" href={cs.jissekiUrl} target="_blank" rel="noopener noreferrer">
+                      JISSEKIでこの実績を見る <span aria-hidden="true">→</span>
+                    </a>
+                  </p>
+                </section>
+              )}
 
               <aside className="cta-box" data-r>
                 <p>

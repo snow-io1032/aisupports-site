@@ -77,6 +77,9 @@ input[type=text],input[type=url]{width:100%;font:16px/1.4 var(--f);color:var(--i
 .sw button{width:44px;padding:0;border-radius:50%;border:2px solid transparent}
 .sw button[aria-pressed=true]{border-color:var(--ink)}
 .sw input[type=color]{width:52px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--field);padding:4px;cursor:pointer}
+.adj{margin-top:12px}
+.adj label{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:2px}
+input[type=range]{width:100%;accent-color:var(--rose);min-height:32px;cursor:pointer}
 .logo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
 .logo label.btn{display:inline-flex;align-items:center;position:relative}
 .logo input{position:absolute;inset:0;opacity:0;cursor:pointer}
@@ -137,10 +140,21 @@ footer a{color:var(--mute)}
    <div><b>名刺の画像をここにドロップ</b>またはクリックして選ぶ（スマホは撮影も可）</div>
   </div>
   <div id="cardwrap" hidden><img id="cardimg" alt="取り込んだ名刺"></div>
-  <p class="note">今の版では、名刺を見ながら下の欄に入力します。文字の自動読み取りは次の段階で追加します。</p>
+  <label class="f">作り方</label>
+  <div class="seg" data-k="mode" id="modeseg">
+   <button data-v="text" aria-pressed="true">文字入力で作る</button><button data-v="image" aria-pressed="false">名刺画像をそのまま使う</button>
+  </div>
+  <div id="imgctl" hidden>
+   <div class="adj"><label for="zoom">画像の大きさ <span id="zv">100%</span></label><input type="range" id="zoom" min="100" max="300" step="5" value="100"></div>
+   <div class="adj"><label for="panx">横の位置</label><input type="range" id="panx" min="-100" max="100" step="1" value="0"></div>
+   <div class="adj"><label for="pany">縦の位置</label><input type="range" id="pany" min="-100" max="100" step="1" value="0"></div>
+   <p class="note">枠の中で画像を拡大・移動して、見せたい範囲に合わせてください。はみ出た部分は切り取られます。</p>
+   <button id="imgreset" type="button">位置と大きさをリセット</button>
+  </div>
+  <p class="note">名刺画像をそのまま背景に入れることも、画像を見ながら文字入力で作ることもできます。画像はこの画面の外には送られません。</p>
  </fieldset>
 
- <fieldset>
+ <fieldset id="step2">
   <legend><span>2</span>表示する内容</legend>
   <label class="f" for="co">会社名</label><input type="text" id="co" value="サンプル株式会社">
   <div class="row2">
@@ -225,7 +239,7 @@ const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),octx=ov.getContext('2d');
 const W=1920,H=1080,M=96,T=84;
 const JP=getComputedStyle(document.documentElement).getPropertyValue('--f').trim()||'sans-serif';
 const LAT=JP;
-const S={layout:'tl',qr:'m',style:'light',color:'#2f5d8a',logo:null,ghost:true};
+const S={layout:'tl',qr:'m',style:'light',color:'#2f5d8a',logo:null,ghost:true,mode:'text',card:null,cardZoom:1,cardPanX:0,cardPanY:0};
 const QS={s:170,m:220,l:280};
 const SW=['#2f5d8a','#1f7a5c','#b3261e','#e07a1f','#6b4fa0','#3a3f47'];
 const val=k=>$(k).value.trim();
@@ -262,12 +276,13 @@ function drawQR(x,y,size){
  return true;
 }
 function bgDraw(th){
+ // 明るい背景は一色で塗る（グラデーション＋下部の帯を重ねると、白が二段のトーンに分かれて見えるため）
+ if(S.style==='light'){ctx.fillStyle=th.bg[0];ctx.fillRect(0,0,W,H);return}
  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,th.bg[0]);g.addColorStop(1,th.bg[1]);
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const r=ctx.createRadialGradient(W*.8,H*.1,0,W*.8,H*.1,W*.6);
- r.addColorStop(0,S.style==='light'?'rgba(255,255,255,.75)':'rgba(255,255,255,.10)');r.addColorStop(1,'rgba(255,255,255,0)');
+ r.addColorStop(0,'rgba(255,255,255,.10)');r.addColorStop(1,'rgba(255,255,255,0)');
  ctx.fillStyle=r;ctx.fillRect(0,0,W,H);
- ctx.fillStyle=S.style==='light'?'rgba(0,0,0,.035)':'rgba(255,255,255,.035)';ctx.fillRect(0,H*.72,W,H*.28);
 }
 function blockItems(th,maxW){
  const it=[];
@@ -311,10 +326,36 @@ function band(th){
  if(dt){const f=fitS(dt,TS.bdt,lw);ctx.fillStyle=th.sub;put(dt,x,cy+40,f.k,'left')}
  return bh;
 }
+function drawCardImage(th){
+ const bandMode=S.layout==='band';
+ const fw=860,fh=bandMode?470:530;
+ const fx=S.layout==='tr'?W-M-fw:M,fy=bandMode?32:T;
+ if(bandMode){const bh=fy*2+fh;ctx.fillStyle=th.band;ctx.fillRect(0,0,W,bh);ctx.fillStyle=th.acc;ctx.fillRect(0,bh-3,W,3)}
+ ctx.save();ctx.shadowColor='rgba(15,20,30,.18)';ctx.shadowBlur=48;ctx.shadowOffsetY=14;
+ ctx.fillStyle='#ffffff';rr(ctx,fx,fy,fw,fh,18);ctx.fill();ctx.restore();
+ if(S.card){
+  const img=S.card,s0=Math.min(fw/img.width,fh/img.height),z=S.cardZoom;
+  const dw=img.width*s0*z,dh=img.height*s0*z,ox=dw-fw,oy=dh-fh;
+  const dx=fx-ox*(0.5+S.cardPanX/200),dy=fy-oy*(0.5+S.cardPanY/200);
+  ctx.save();rr(ctx,fx,fy,fw,fh,18);ctx.clip();ctx.drawImage(img,dx,dy,dw,dh);ctx.restore();
+ }else{
+  ctx.save();rr(ctx,fx,fy,fw,fh,18);ctx.clip();ctx.fillStyle='#f2f2f4';ctx.fillRect(fx,fy,fw,fh);ctx.restore();
+  ctx.fillStyle='#5a5f6a';ctx.font=`400 30px ${JP}`;ctx.textBaseline='middle';ctx.textAlign='center';
+  ctx.fillText('名刺画像を選ぶと、ここに入ります',fx+fw/2,fy+fh/2);ctx.textAlign='left';
+ }
+ const q=QS[S.qr];
+ if(q){
+  if(bandMode){drawQR(W-M-q,fy+(fh-q)/2,q)}
+  else{const qx=S.layout==='tr'?M:W-M-q;
+   if(drawQR(qx,T,q)){ctx.font=`400 20px ${JP}`;ctx.fillStyle=th.sub;ctx.textBaseline='top';put('会社サイト',qx+q/2,T+q+16,2,'center')}}
+ }
+ return fy+fh;
+}
 function draw(){
  const th=theme();ctx.clearRect(0,0,W,H);bgDraw(th);
- const bottom=S.layout==='band'?band(th):corner(th,S.layout==='tr');
- $('warn').textContent=bottom>600?'文字が画面の下の方まで伸びています。体で隠れる可能性があるので、項目を減らすか「上部の帯」を試してください。':'';
+ if(S.mode==='image'){drawCardImage(th);$('warn').textContent=''}
+ else{const bottom=S.layout==='band'?band(th):corner(th,S.layout==='tr');
+  $('warn').textContent=bottom>600?'文字が画面の下の方まで伸びています。体で隠れる可能性があるので、項目を減らすか「上部の帯」を試してください。':''}
  $('qrnote').textContent=S.qr!=='off'&&val('url')&&typeof qrcode!=='function'?'QRコードの部品を読み込めなかったため、QRなしで表示しています。':'';
 }
 function ghost(){
@@ -342,7 +383,22 @@ $('ghost').addEventListener('change',e=>{S.ghost=e.target.checked;ghost()});
 $('mirror').addEventListener('change',e=>{$('stage').style.transform=e.target.checked?'scaleX(-1)':''});
 
 const drop=$('drop');
-function loadCard(f){if(!f||!/^image\//.test(f.type))return;$('cardimg').src=URL.createObjectURL(f);$('cardwrap').hidden=false}
+function applyMode(){
+ const img=S.mode==='image';
+ $('imgctl').hidden=!img;
+ $('step2').style.display=img?'none':'';
+}
+function setMode(m){S.mode=m;for(const b of $('modeseg').children)b.setAttribute('aria-pressed',b.dataset.v===m?'true':'false');applyMode();redraw()}
+function loadCard(f){if(!f||!/^image\//.test(f.type))return;const u=URL.createObjectURL(f);$('cardimg').src=u;$('cardwrap').hidden=false;
+ const img=new Image();
+ img.onload=()=>{S.card=img;setMode('image')};
+ img.onerror=()=>msg('この名刺画像は読み込めませんでした。別の画像をお試しください。');
+ img.src=u}
+$('modeseg').addEventListener('click',()=>applyMode());
+$('zoom').addEventListener('input',e=>{S.cardZoom=e.target.value/100;$('zv').textContent=e.target.value+'%';redraw()});
+$('panx').addEventListener('input',e=>{S.cardPanX=+e.target.value;redraw()});
+$('pany').addEventListener('input',e=>{S.cardPanY=+e.target.value;redraw()});
+$('imgreset').addEventListener('click',()=>{S.cardZoom=1;S.cardPanX=0;S.cardPanY=0;$('zoom').value=100;$('zv').textContent='100%';$('panx').value=0;$('pany').value=0;redraw()});
 $('card').addEventListener('change',e=>loadCard(e.target.files[0]));
 ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
 ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('on')));
@@ -355,7 +411,7 @@ $('logo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;c
 $('logox').addEventListener('click',()=>{S.logo=null;$('logox').hidden=true;$('logoname').textContent='';redraw()});
 
 const msg=t=>{$('msg').textContent=t};
-const fname=ext=>`名刺背景_${val('nm').replace(/[\s\\/:*?"<>|]+/g,'')||'meeting'}.${ext}`;
+const fname=ext=>`名刺背景_${S.mode==='image'?'meishi':(val('nm').replace(/[\s\\/:*?"<>|]+/g,'')||'meeting')}.${ext}`;
 let lastUrl='';
 async function exp(type,ext){
  draw();

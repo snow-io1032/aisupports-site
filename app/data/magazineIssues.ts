@@ -8,6 +8,12 @@ export type MagazineIssue = {
 // Add only reviewed, publication-approved editions. New entries require a rebuild.
 export const magazineIssues: MagazineIssue[] = [
   {
+    date: "2026-12-10",
+    title: "惣菜の廃棄を減らすAI活用。地域スーパーは何から始める？",
+    description: "バロー20店舗の公表実証をもとに、食品廃棄、欠品、粗利、作業時間を一緒に確かめる方法を紹介します。",
+    verifiedAt: "2026-12-10",
+  },
+  {
     date: "2026-11-28",
     title: "札幌の中小企業が、AIエージェントで業務を回す形。",
     description:

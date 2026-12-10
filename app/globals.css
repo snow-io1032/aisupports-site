@@ -66,6 +66,14 @@ html.motion [data-r], html.motion [data-head], html.motion [data-lines] .ln, htm
 @media (max-width:1240px){.dd-menu{position:fixed;left:12px;right:12px;top:calc(var(--hdr) + 8px);width:auto;max-height:calc(100dvh - var(--hdr) - 24px);overflow-y:auto}}
 .dd-menu .grp{display:block;font-family:var(--sans);font-size:11px;font-weight:500;color:var(--mute);letter-spacing:.06em;padding:10px 12px 4px}
 .dd-menu .grp:not(:first-child){margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
+.dd-menu.mega{width:min(680px,calc(100vw - 24px));padding:6px 16px}
+.dd-menu .mrow{display:flex;align-items:baseline;gap:18px;padding:10px 0}
+.dd-menu .mrow + .mrow{border-top:1px solid var(--line)}
+.dd-menu .mcat{flex:0 0 104px;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.05em;white-space:nowrap}
+.dd-menu .mlinks{display:flex;flex-wrap:wrap;gap:2px 22px}
+.dd-menu .mlinks a{display:inline-block;padding:4px 0;border-radius:0;white-space:nowrap}
+.dd-menu .mlinks a:hover{background:none;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:560px){.dd-menu .mrow{flex-direction:column;gap:4px}.dd-menu .mcat{flex:none}}
 .hdr .btn{min-height:40px;padding:8px 18px;font-size:14px}
 .menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;position:relative}
 .menu-btn i{position:absolute;left:13px;right:13px;height:1.5px;background:var(--ink);transition:transform .3s ease, top .3s ease}
@@ -78,6 +86,10 @@ html.motion [data-r], html.motion [data-head], html.motion [data-lines] .ln, htm
 .menu-panel a.sub{font-size:16px;padding-left:16px;color:var(--sub)}
 .menu-panel .grp{display:block;font-family:var(--sans);font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.06em;padding:18px 0 2px}
 .menu-panel .btn{margin-top:24px;border:0;font-size:16px;color:#fff}
+.menu-panel .mrow{padding:14px 0 8px;border-bottom:1px solid var(--line)}
+.menu-panel .mcat{display:block;font-size:12px;font-weight:500;color:var(--mute);letter-spacing:.06em;margin-bottom:2px}
+.menu-panel .mlinks{display:flex;flex-wrap:wrap;gap:0 22px}
+.menu-panel .mlinks a{font-size:16px;font-weight:500;border-bottom:0;padding:7px 0;color:var(--ink)}
 body.menu-open{overflow:hidden}
 @media (max-width:1180px){.gnav,.hdr .btn{display:none}.menu-btn{display:block}}
 

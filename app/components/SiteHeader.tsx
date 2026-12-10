@@ -65,9 +65,16 @@ export default function SiteHeader() {
         brandAria: "AISupports home",
         navAria: "Main menu",
         services: "Services",
-        core: "Core services",
+        core: "AI Agents",
         specialist: "Specialist services",
         freeTools: "Free tools",
+        aiAgentShort: "Business AI Agents",
+        aiSearchShort: "AI Search & Customer Acquisition",
+        meoShort: "MEO Local Marketing",
+        plShort: "Sales, Gross Profit & PL Analytics",
+        realEstateShort: "For Real Estate",
+        subsidyShort: "Subsidy Application AI Support",
+        meishiShort: "Business Card Background Maker",
         aiAgent: "AI Agents & Business Automation",
         aiAgentSub: "Automating inquiries and estimates",
         aiSearch: "AI Search & Customer-Acquisition Websites",
@@ -99,9 +106,16 @@ export default function SiteHeader() {
         brandAria: "AISupports トップページ",
         navAria: "メインメニュー",
         services: "サービス",
-        core: "2本柱",
+        core: "AIエージェント",
         specialist: "専門サービス",
         freeTools: "無料ツール",
+        aiAgentShort: "業務AIエージェント",
+        aiSearchShort: "AI検索・集客",
+        meoShort: "MEOローカル集客",
+        plShort: "売上・粗利・PL分析",
+        realEstateShort: "不動産向け提案",
+        subsidyShort: "補助金申請AIサポート",
+        meishiShort: "名刺背景メーカー",
         aiAgent: "AIエージェント・業務自動化",
         aiAgentSub: "問い合わせ・見積もりの自動化",
         aiSearch: "AI検索・集客サイト構築",
@@ -145,31 +159,29 @@ export default function SiteHeader() {
                 onClick={() => setDdOpen((v) => !v)}>
                 {t.services}<span className="car" aria-hidden="true" />
               </button>
-              <div className="dd-menu" id="dd-services" hidden={!ddOpen}>
-                <span className="grp">{t.core}</span>
-                <Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>
-                  {t.aiAgent}<small>{t.aiAgentSub}</small>
-                </Link>
-                <Link href={t.hrefServices} onClick={() => setDdOpen(false)}>
-                  {t.aiSearch}<small>{t.aiSearchSub}</small>
-                </Link>
-                <span className="grp">{t.specialist}</span>
-                <a href="https://aisupports.cc/meo">
-                  {t.meo}<small>{t.meoSub}</small>
-                </a>
-                <Link href="/retail-profit-analytics" onClick={() => setDdOpen(false)}>
-                  {t.pl}<small>{t.plSub}</small>
-                </Link>
-                <Link href="/real-estate" onClick={() => setDdOpen(false)}>
-                  {t.realEstate}<small>{t.realEstateSub}</small>
-                </Link>
-                <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">
-                  {t.subsidy}<small>hojyokins.jp ↗</small>
-                </a>
-                <span className="grp">{t.freeTools}</span>
-                <a href="/tools/meishi-bg">
-                  {t.meishi}<small>{t.meishiSub}</small>
-                </a>
+              <div className="dd-menu mega" id="dd-services" hidden={!ddOpen}>
+                <div className="mrow">
+                  <span className="mcat">{t.core}</span>
+                  <div className="mlinks">
+                    <Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</Link>
+                    <Link href={t.hrefServices} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</Link>
+                  </div>
+                </div>
+                <div className="mrow">
+                  <span className="mcat">{t.specialist}</span>
+                  <div className="mlinks">
+                    <a href="https://aisupports.cc/meo">{t.meoShort}</a>
+                    <Link href="/retail-profit-analytics" onClick={() => setDdOpen(false)}>{t.plShort}</Link>
+                    <Link href="/real-estate" onClick={() => setDdOpen(false)}>{t.realEstateShort}</Link>
+                    <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">{t.subsidyShort} ↗</a>
+                  </div>
+                </div>
+                <div className="mrow">
+                  <span className="mcat">{t.freeTools}</span>
+                  <div className="mlinks">
+                    <a href="/tools/meishi-bg">{t.meishiShort}</a>
+                  </div>
+                </div>
               </div>
             </div>
             <Link href={t.hrefResults}>{t.results}</Link>
@@ -199,16 +211,28 @@ export default function SiteHeader() {
 
       <div id="site-mobile-menu" className="menu-panel" hidden={!menuOpen}>
         <Link href={t.hrefServices} onClick={close}>{t.services}</Link>
-        <span className="grp">{t.core}</span>
-        <Link className="sub" href={t.hrefAiAgent} onClick={close}>{t.aiAgent}</Link>
-        <Link className="sub" href={t.hrefServices} onClick={close}>{t.aiSearch}</Link>
-        <span className="grp">{t.specialist}</span>
-        <a className="sub" href="https://aisupports.cc/meo" onClick={close}>{t.meo}</a>
-        <Link className="sub" href="/retail-profit-analytics" onClick={close}>{t.pl}</Link>
-        <Link className="sub" href="/real-estate" onClick={close}>{t.realEstate}</Link>
-        <a className="sub" href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>{t.subsidy} ↗</a>
-        <span className="grp">{t.freeTools}</span>
-        <a className="sub" href="/tools/meishi-bg" onClick={close}>{t.meishi}</a>
+        <div className="mrow">
+          <span className="mcat">{t.core}</span>
+          <div className="mlinks">
+            <Link href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</Link>
+            <Link href={t.hrefServices} onClick={close}>{t.aiSearchShort}</Link>
+          </div>
+        </div>
+        <div className="mrow">
+          <span className="mcat">{t.specialist}</span>
+          <div className="mlinks">
+            <a href="https://aisupports.cc/meo" onClick={close}>{t.meoShort}</a>
+            <Link href="/retail-profit-analytics" onClick={close}>{t.plShort}</Link>
+            <Link href="/real-estate" onClick={close}>{t.realEstateShort}</Link>
+            <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>{t.subsidyShort} ↗</a>
+          </div>
+        </div>
+        <div className="mrow">
+          <span className="mcat">{t.freeTools}</span>
+          <div className="mlinks">
+            <a href="/tools/meishi-bg" onClick={close}>{t.meishiShort}</a>
+          </div>
+        </div>
         <Link href={t.hrefResults} onClick={close}>{t.results}</Link>
         <Link href={t.hrefProcess} onClick={close}>{t.process}</Link>
         <Link href="/magazine" onClick={close}>{t.magazine}</Link>

@@ -18,6 +18,7 @@ export function BrandMark() {
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [ddOpen, setDdOpen] = useState(false);
+  const [catOpen, setCatOpen] = useState<string | null>(null);
   const [solid, setSolid] = useState(false);
   const ddRef = useRef<HTMLDivElement>(null);
   const menuBtnRef = useRef<HTMLButtonElement>(null);
@@ -30,6 +31,8 @@ export default function SiteHeader() {
     setMenuOpen(false);
     setDdOpen(false);
   }
+
+  useEffect(() => { if (!ddOpen) setCatOpen(null); }, [ddOpen]);
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 20);
@@ -159,26 +162,38 @@ export default function SiteHeader() {
                 onClick={() => setDdOpen((v) => !v)}>
                 {t.services}<span className="car" aria-hidden="true" />
               </button>
-              <div className="dd-menu mega" id="dd-services" hidden={!ddOpen}>
-                <div className="mrow">
-                  <span className="mcat">{t.core}</span>
-                  <div className="mlinks">
+              <div className={`dd-menu mega${catOpen ? " has-open" : ""}`} id="dd-services" hidden={!ddOpen}>
+                <div className={`catrow${catOpen === "ai" ? " open" : ""}`}>
+                  <button type="button" className="catbtn" aria-expanded={catOpen === "ai"}
+                    onMouseEnter={() => setCatOpen("ai")}
+                    onClick={() => setCatOpen(catOpen === "ai" ? null : "ai")}>
+                    {t.core}<span className="car-r" aria-hidden="true" />
+                  </button>
+                  <div className="sub">
                     <Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</Link>
                     <Link href={t.hrefServices} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</Link>
                   </div>
                 </div>
-                <div className="mrow">
-                  <span className="mcat">{t.specialist}</span>
-                  <div className="mlinks">
+                <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>
+                  <button type="button" className="catbtn" aria-expanded={catOpen === "sp"}
+                    onMouseEnter={() => setCatOpen("sp")}
+                    onClick={() => setCatOpen(catOpen === "sp" ? null : "sp")}>
+                    {t.specialist}<span className="car-r" aria-hidden="true" />
+                  </button>
+                  <div className="sub">
                     <a href="https://aisupports.cc/meo">{t.meoShort}</a>
                     <Link href="/retail-profit-analytics" onClick={() => setDdOpen(false)}>{t.plShort}</Link>
                     <Link href="/real-estate" onClick={() => setDdOpen(false)}>{t.realEstateShort}</Link>
                     <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">{t.subsidyShort} ↗</a>
                   </div>
                 </div>
-                <div className="mrow">
-                  <span className="mcat">{t.freeTools}</span>
-                  <div className="mlinks">
+                <div className={`catrow${catOpen === "ft" ? " open" : ""}`}>
+                  <button type="button" className="catbtn" aria-expanded={catOpen === "ft"}
+                    onMouseEnter={() => setCatOpen("ft")}
+                    onClick={() => setCatOpen(catOpen === "ft" ? null : "ft")}>
+                    {t.freeTools}<span className="car-r" aria-hidden="true" />
+                  </button>
+                  <div className="sub">
                     <a href="/tools/meishi-bg">{t.meishiShort}</a>
                   </div>
                 </div>
@@ -211,25 +226,34 @@ export default function SiteHeader() {
 
       <div id="site-mobile-menu" className="menu-panel" hidden={!menuOpen}>
         <Link href={t.hrefServices} onClick={close}>{t.services}</Link>
-        <div className="mrow">
-          <span className="mcat">{t.core}</span>
-          <div className="mlinks">
+        <div className={`catrow${catOpen === "ai" ? " open" : ""}`}>
+          <button type="button" className="catbtn" aria-expanded={catOpen === "ai"}
+            onClick={() => setCatOpen(catOpen === "ai" ? null : "ai")}>
+            {t.core}<span className="car-r" aria-hidden="true" />
+          </button>
+          <div className="sub">
             <Link href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</Link>
             <Link href={t.hrefServices} onClick={close}>{t.aiSearchShort}</Link>
           </div>
         </div>
-        <div className="mrow">
-          <span className="mcat">{t.specialist}</span>
-          <div className="mlinks">
+        <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>
+          <button type="button" className="catbtn" aria-expanded={catOpen === "sp"}
+            onClick={() => setCatOpen(catOpen === "sp" ? null : "sp")}>
+            {t.specialist}<span className="car-r" aria-hidden="true" />
+          </button>
+          <div className="sub">
             <a href="https://aisupports.cc/meo" onClick={close}>{t.meoShort}</a>
             <Link href="/retail-profit-analytics" onClick={close}>{t.plShort}</Link>
             <Link href="/real-estate" onClick={close}>{t.realEstateShort}</Link>
             <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>{t.subsidyShort} ↗</a>
           </div>
         </div>
-        <div className="mrow">
-          <span className="mcat">{t.freeTools}</span>
-          <div className="mlinks">
+        <div className={`catrow${catOpen === "ft" ? " open" : ""}`}>
+          <button type="button" className="catbtn" aria-expanded={catOpen === "ft"}
+            onClick={() => setCatOpen(catOpen === "ft" ? null : "ft")}>
+            {t.freeTools}<span className="car-r" aria-hidden="true" />
+          </button>
+          <div className="sub">
             <a href="/tools/meishi-bg" onClick={close}>{t.meishiShort}</a>
           </div>
         </div>

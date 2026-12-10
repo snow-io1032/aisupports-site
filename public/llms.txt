@@ -1,0 +1,69 @@
+# AISupports
+
+> AISupports（MLMAgency）は、北海道札幌市を拠点に、中小企業・地域企業向けにAI導入支援を行う事業者です。既存の業務ツール（LINE・Gmail・Excel・CRM等）をそのまま使い、業務を自動で回す「AIエージェント」の設計・構築と、生成AI検索（ChatGPT・Claude・Gemini等）に引用される土台を整える「AI検索・集客サイト構築」の2つを柱に支援します。合言葉は「課題を利益に」。
+
+## 会社情報
+
+- 名称: AISupports（MLMAgency）
+- 代表: 林 毅（Hayashi Tsuyoshi）
+- 所在地: 〒060-0001 北海道札幌市中央区北1条西5丁目1番4 アーバンネット札幌 リンクタワー
+- 対応エリア: 北海道全域（全国対応可）
+- 対象: 中小企業・地域企業（小売、建設、食品、畜産、不動産、金融機関 等）
+- 連絡先: ウェブサイトの問い合わせフォーム、またはメール hello@aisupports.cc（電話番号は公開していません）
+- 公式サイト: https://aisupports.cc
+
+## 主なサービス
+
+### AIエージェント・業務自動化
+
+御社の業務に合わせてAIエージェントを設計・構築します。いまのLINE・Gmail・Excel・CRMのまま、問い合わせ対応や見積もり作成などを自動で回します。新しいシステムへの乗り換えは不要です。
+
+- 料金目安: 導入費 55,000円〜（税別・初回のみ。役割の選定、初期設定、指示テンプレートの整備、最初の自動化3本のセットアップまで）／月額運用費 33,000円（税別・最低利用期間6か月。定期レポート、月次レポート等を含む）／送客・成約など成果に連動する課金を組み合わせる場合があります
+- 詳細: https://aisupports.cc/#ai-agent
+
+### AI検索・集客サイト構築（AIO/GEO対応）
+
+生成AIの回答に自社の情報が引用される土台を整えるサービスです。店舗・企業の情報を日英で整備し、計測リンク経由の送客を数字で報告します。生成AIへの引用そのものを保証するサービスではなく、引用されやすい情報の土台を整えるサービスです。
+
+- 詳細: https://aisupports.cc/#services
+- 英語ページ: https://aisupports.cc/en
+
+### 専門サービス
+
+- MEOローカル集客: https://aisupports.cc/meo
+- 売上・粗利・PL分析（地域スーパー・小売向け経営ダッシュボード）: https://aisupports.cc/retail-profit-analytics
+- 不動産向け提案: https://aisupports.cc/real-estate
+- 建設業向けExcel業務DX: https://aisupports.cc/construction-excel-dx
+- 補助金申請AIサポート: https://www.hojyokins.jp/
+
+## 小さく始める進め方（3ステップ）
+
+いきなり大きな契約はしません。まず1つの業務で効果を確かめる進め方です。
+
+1. まず1つ、無料で自動化: 業務を一つ選んで無料で自動化します。条件は1つだけ。解決実績を、企業確認済みの実績プラットフォーム「JISSEKI」に掲載させてください（会社名は非公開でかまいません）。
+2. 月単位の契約で本格導入へ: ゴールを決めて進めます。人手不足の企業には業務委託としての支援も可能です。
+3. 横展開・グローバル化: 解決したソリューションの同業他社への横展開や、グローバル化も支援します。
+
+- 進め方の詳細: https://aisupports.cc/#flow
+- 初回ヒアリングと実行提案書の作成は無料です。
+
+## 実績・事例
+
+- 導入事例一覧: https://aisupports.cc/case-studies
+- 中小企業のAI活用事例: https://aisupports.cc/sme-ai-cases
+- 企業確認済みの解決実績プラットフォーム「JISSEKI」: https://jisseki.io
+
+## 情報発信
+
+- AI実践マガジン（中小企業の業務AI化の実践記録）: https://aisupports.cc/magazine
+
+## 無料ツール
+
+- 名刺背景メーカー（オンライン面談用の名刺背景画像を作成）: https://aisupports.cc/tools/meishi-bg
+
+## その他
+
+- 会社概要: https://aisupports.cc/company
+- 特定商取引法に基づく表記: https://aisupports.cc/tokushoho
+- プライバシーポリシー: https://aisupports.cc/privacy
+- お問い合わせ: https://aisupports.cc/#contact

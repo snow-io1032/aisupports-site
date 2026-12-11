@@ -435,7 +435,7 @@ export default function HomePage() {
               <p>AISupports／MDS Group 正規代理店として、ドバイ銀行口座開設に関する無料面談の予約受付・取り次ぎを行っています。海外口座にご関心のある経営者の方は、まず無料のオンライン相談で条件や進め方をご確認ください。</p>
               <p className="svc-note">当社は銀行・金融機関ではなく、預金の受入れ、投資助言・勧誘、税務・法律に関するご相談は行いません。</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 20 }}>
-                <a className="btn btn-ink" href="https://ze-xa.io/zoom/schedule/id/100000562" target="_blank" rel="noopener noreferrer">無料のオンライン相談を予約する</a>
+                <a className="btn btn-ink" href="https://timerex.net/s/ichikawa_9fa0_0088/e4b8d7d7/?referrer_id=100000562" target="_blank" rel="noopener noreferrer">無料のオンライン相談を予約する</a>
                 <a className="btn btn-line" href="https://dubai.aisupports.cc" target="_blank" rel="noopener noreferrer">詳しく見る ↗</a>
               </div>
             </div>

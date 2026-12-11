@@ -375,7 +375,7 @@ export default function HomePage() {
                 {r.caseHref && <Link className="tlink" href={r.caseHref}>{r.caseLabel} <span aria-hidden="true">→</span></Link>}
                 {r.jissekiUrl && (
                   <a className="tlink" href={r.jissekiUrl} target="_blank" rel="noopener noreferrer">
-                    JISSEKI（企業確認済み）で実績を見る <span aria-hidden="true">→</span>
+                    企業確認済みの実績を見る <span aria-hidden="true">→</span>
                   </a>
                 )}
               </article>
@@ -463,7 +463,7 @@ export default function HomePage() {
             <div className="ps" data-r>
               <span className="n">01</span>
               <h3>まず1つ、無料で自動化</h3>
-              <p>業務を一つ選んで、無料で自動化します。条件は1つだけ。解決実績を、企業確認済みの実績プラットフォーム「JISSEKI」に掲載させてください（会社名は非公開でかまいません）。小さく始めて、効果を数字で確かめてから、次を決められます。</p>
+              <p>業務を一つ選んで、無料で自動化します。条件は1つだけ。解決実績を、会社名を出さずに事例として掲載させてください。小さく始めて、効果を数字で確かめてから、次を決められます。</p>
               <p style={{ marginTop: 12 }}><a className="tlink" href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer">人材不足の課題は「リモきた」で掲載できます <span aria-hidden="true">→</span></a></p>
             </div>
             <div className="ps" data-r>

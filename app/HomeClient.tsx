@@ -211,9 +211,9 @@ const steps = [
 ];
 
 const stats = [
-  { to: 80, suffix: "h+/月", label: "業務時間削減実績" },
-  { to: 10, suffix: "社+", label: "DX支援実績" },
-  { to: 6, suffix: "業種+", label: "対応業種数" },
+  { to: 160, suffix: "h+/月", label: "業務時間削減実績" },
+  { to: 15, suffix: "社+", label: "DX支援実績" },
+  { to: 8, suffix: "業種+", label: "対応業種数" },
   { to: 5, suffix: "施策", label: "単一企業内最大導入数" },
 ];
 

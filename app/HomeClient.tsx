@@ -464,7 +464,7 @@ export default function HomePage() {
               <span className="n">01</span>
               <h3>まず1つ、無料で自動化</h3>
               <p>業務を一つ選んで、無料で自動化します。条件は1つだけ。解決実績を、企業確認済みの実績プラットフォーム「JISSEKI」に掲載させてください（会社名は非公開でかまいません）。小さく始めて、効果を数字で確かめてから、次を決められます。</p>
-              <p style={{ marginTop: 12 }}><a className="tlink" href="https://jisseki.io" target="_blank" rel="noopener noreferrer">JISSEKI（jisseki.io）を見る <span aria-hidden="true">→</span></a></p>
+              <p style={{ marginTop: 12 }}><a className="tlink" href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer">人材不足の課題は「リモきた」で掲載できます <span aria-hidden="true">→</span></a></p>
             </div>
             <div className="ps" data-r>
               <span className="n">02</span>

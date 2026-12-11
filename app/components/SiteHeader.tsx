@@ -78,6 +78,7 @@ export default function SiteHeader() {
         realEstateShort: "For Real Estate",
         subsidyShort: "Subsidy Application AI Support",
         dubaiShort: "Dubai Bank Account Support",
+        remokitaShort: "Remokita — Remote Hiring for Hokkaido",
         meishiShort: "Business Card Background Maker",
         aiAgent: "AI Agents & Business Automation",
         aiAgentSub: "Automating inquiries and estimates",
@@ -120,6 +121,7 @@ export default function SiteHeader() {
         realEstateShort: "不動産向け提案",
         subsidyShort: "補助金申請AIサポート",
         dubaiShort: "ドバイ銀行口座開設サポート",
+        remokitaShort: "リモきた（人材不足・リモート採用）",
         meishiShort: "名刺背景メーカー",
         aiAgent: "AIエージェント・業務自動化",
         aiAgentSub: "問い合わせ・見積もりの自動化",
@@ -188,6 +190,7 @@ export default function SiteHeader() {
                     <Link href="/real-estate" onClick={() => setDdOpen(false)}>{t.realEstateShort}</Link>
                     <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">{t.subsidyShort} ↗</a>
                     <a href="https://dubai.aisupports.cc" target="_blank" rel="noopener noreferrer">{t.dubaiShort} ↗</a>
+                    <a href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer">{t.remokitaShort} ↗</a>
                   </div>
                 </div>
                 <div className={`catrow${catOpen === "ft" ? " open" : ""}`}>
@@ -250,6 +253,7 @@ export default function SiteHeader() {
             <Link href="/real-estate" onClick={close}>{t.realEstateShort}</Link>
             <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>{t.subsidyShort} ↗</a>
             <a href="https://dubai.aisupports.cc" target="_blank" rel="noopener noreferrer" onClick={close}>{t.dubaiShort} ↗</a>
+            <a href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer" onClick={close}>{t.remokitaShort} ↗</a>
           </div>
         </div>
         <div className={`catrow${catOpen === "ft" ? " open" : ""}`}>

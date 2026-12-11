@@ -8,6 +8,11 @@ export const metadata: Metadata = {
     "AISupports is an AI services studio in Sapporo, Japan. We build AI agents and business automation, websites designed to be cited by AI search — and for global teams, Japanese localization and native checks for pages, emails, courses and subtitles.",
   alternates: {
     canonical: "/en",
+    languages: {
+      ja: "/",
+      en: "/en",
+      "x-default": "/",
+    },
   },
   openGraph: {
     type: "website",

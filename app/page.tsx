@@ -6,6 +6,11 @@ import { homeFaqs } from "./data/faqs";
 export const metadata: Metadata = {
   alternates: {
     canonical: "/",
+    languages: {
+      ja: "/",
+      en: "/en",
+      "x-default": "/",
+    },
   },
 };
 

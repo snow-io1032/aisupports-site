@@ -77,6 +77,7 @@ export default function SiteHeader() {
         plShort: "Sales, Gross Profit & PL Analytics",
         realEstateShort: "For Real Estate",
         subsidyShort: "Subsidy Application AI Support",
+        dubaiShort: "Dubai Bank Account Support",
         meishiShort: "Business Card Background Maker",
         aiAgent: "AI Agents & Business Automation",
         aiAgentSub: "Automating inquiries and estimates",
@@ -118,6 +119,7 @@ export default function SiteHeader() {
         plShort: "売上・粗利・PL分析",
         realEstateShort: "不動産向け提案",
         subsidyShort: "補助金申請AIサポート",
+        dubaiShort: "ドバイ銀行口座開設サポート",
         meishiShort: "名刺背景メーカー",
         aiAgent: "AIエージェント・業務自動化",
         aiAgentSub: "問い合わせ・見積もりの自動化",
@@ -185,6 +187,7 @@ export default function SiteHeader() {
                     <Link href="/retail-profit-analytics" onClick={() => setDdOpen(false)}>{t.plShort}</Link>
                     <Link href="/real-estate" onClick={() => setDdOpen(false)}>{t.realEstateShort}</Link>
                     <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">{t.subsidyShort} ↗</a>
+                    <a href="https://dubai.aisupports.cc" target="_blank" rel="noopener noreferrer">{t.dubaiShort} ↗</a>
                   </div>
                 </div>
                 <div className={`catrow${catOpen === "ft" ? " open" : ""}`}>
@@ -246,6 +249,7 @@ export default function SiteHeader() {
             <Link href="/retail-profit-analytics" onClick={close}>{t.plShort}</Link>
             <Link href="/real-estate" onClick={close}>{t.realEstateShort}</Link>
             <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>{t.subsidyShort} ↗</a>
+            <a href="https://dubai.aisupports.cc" target="_blank" rel="noopener noreferrer" onClick={close}>{t.dubaiShort} ↗</a>
           </div>
         </div>
         <div className={`catrow${catOpen === "ft" ? " open" : ""}`}>

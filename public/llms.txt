@@ -35,6 +35,7 @@
 - 不動産向け提案: https://aisupports.cc/real-estate
 - 建設業向けExcel業務DX: https://aisupports.cc/construction-excel-dx
 - 補助金申請AIサポート: https://www.hojyokins.jp/
+- ドバイ銀行口座開設サポート（MDS Group正規代理店として無料面談の予約受付・取り次ぎ）: https://dubai.aisupports.cc
 
 ## 小さく始める進め方（3ステップ）
 
@@ -49,9 +50,16 @@
 
 ## 実績・事例
 
+- DX支援実績: 15社以上／対応業種: 8業種以上／業務時間削減実績: 月160時間以上
+- 不動産・建設会社: LINE連携アプリで概算見積もりを自動返信し、事務スタッフ1名分相当の経費を削減
+- 建設会社: 不動産販売戦略の設計支援（SNS活用の比較検討、3D内見ツールの選定・導入支援、電子パンフレット制作）
+- 牛肉の飼育・卸会社: 電話・メール・LINEの注文と請求を一元管理するWebシステムを設計・開発（段階導入中）
+- システム会社: 複数SNSを統合した発信の仕組みづくりとSNS運用代行。アカウントを0から立ち上げてフォロワー1,000人超を獲得
+- 工場: 人時生産性（1人1時間あたりの生産量）を日々把握できる管理システムを構築
 - 導入事例一覧: https://aisupports.cc/case-studies
 - 中小企業のAI活用事例: https://aisupports.cc/sme-ai-cases
-- 企業確認済みの解決実績プラットフォーム「JISSEKI」: https://jisseki.io
+- 企業確認済みの解決実績プラットフォーム「JISSEKI」（課題掲載は無料。会社名は公開されず、掲載した課題はSNSと数万人の副業希望メンバーへ発信される）: https://jisseki.io
+- リモきた（北海道の人材不足を、リモートの小さな仕事から解決する入口サイト。課題の掲載はJISSEKIで行う）: https://remote.aisupports.cc
 
 ## 情報発信
 

@@ -9,9 +9,9 @@ import Motion from "./components/Motion";
 // 各ページの metadata で alternates.canonical を個別に設定する。
 export const metadata: Metadata = {
   metadataBase: new URL("https://aisupports.cc"),
-  title: "AISupports | AI・DXで現場業務を動く仕組みに変える",
+  title: "札幌・北海道の中小企業向けAI導入支援｜AIエージェント・業務自動化 - AISupports",
   description:
-    "中小企業・地域企業向けに、業務整理、AI活用、ノーコード自動化、現場定着まで一気通貫で支援します。北海道全域対応。金融・建設・医療・製造など業種を問わず実績多数。",
+    "札幌を拠点に、北海道の中小企業・地域企業へAI導入を支援。LINE・Gmail・Excelなど今のツールのまま、問い合わせ対応や見積もり作成をAIエージェントで自動化します。まず1つの業務を無料で自動化し、効果を数字で確かめてから進められます。",
   keywords: [
     "AI導入", "業務自動化", "DX支援", "AIエージェント", "北海道",
     "中小企業DX", "ノーコード", "Dify", "LINE API", "業務効率化",
@@ -21,17 +21,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://aisupports.cc",
-    title: "AISupports | AI・DXで現場業務を動く仕組みに変える",
+    title: "札幌・北海道の中小企業向けAI導入支援｜AIエージェント・業務自動化 - AISupports",
     description:
-      "中小企業・地域企業向けに、業務整理、AI活用、ノーコード自動化、現場定着まで一気通貫で支援します。北海道全域対応。",
+      "札幌を拠点に、北海道の中小企業・地域企業へAI導入を支援。まず1つの業務を無料で自動化し、効果を数字で確かめてから進められます。",
     siteName: "AISupports",
     locale: "ja_JP",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AISupports | AI・DXで現場業務を動く仕組みに変える",
+    title: "札幌・北海道の中小企業向けAI導入支援｜AIエージェント・業務自動化 - AISupports",
     description:
-      "中小企業・地域企業向けに、業務整理、AI活用、ノーコード自動化、現場定着まで一気通貫で支援します。北海道全域対応。",
+      "札幌を拠点に、北海道の中小企業・地域企業へAI導入を支援。まず1つの業務を無料で自動化し、効果を数字で確かめてから進められます。",
   },
   icons: {
     icon: "/favicon.svg",

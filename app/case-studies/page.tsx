@@ -41,6 +41,9 @@ export default function CaseStudiesPage() {
             AISupportsが中小企業の現場で実装したAI・DX・業務自動化の事例です。
             それぞれの事例で、どんな課題があり、何を実装し、どれだけ業務が減ったのかを紹介しています。
           </p>
+          <p data-head style={{ marginTop: 20 }}>
+            <Link className="tlink" href="/sme-ai-cases">国内外の中小企業AI事例17件も見る <span aria-hidden="true">→</span></Link>
+          </p>
         </header>
 
         <ul className="rows" data-list>

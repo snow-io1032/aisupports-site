@@ -381,7 +381,10 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-          <div data-r style={{ marginTop: 36 }}><Link className="tlink" href="/case-studies">導入事例をすべて見る <span aria-hidden="true">→</span></Link></div>
+          <div data-r style={{ marginTop: 36, display: "flex", flexWrap: "wrap", gap: "16px 32px" }}>
+            <Link className="tlink" href="/case-studies">導入事例をすべて見る <span aria-hidden="true">→</span></Link>
+            <Link className="tlink" href="/sme-ai-cases">国内外の中小企業AI事例17件を見る <span aria-hidden="true">→</span></Link>
+          </div>
         </div>
       </section>
 

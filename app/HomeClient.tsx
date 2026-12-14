@@ -470,7 +470,7 @@ export default function HomePage() {
               <span className="n">01</span>
               <h3>まず1つ、無料で自動化</h3>
               <p>業務を一つ選んで、無料で自動化します。条件は1つだけ。解決実績を、会社名を出さずに事例として掲載させてください。小さく始めて、効果を数字で確かめてから、次を決められます。</p>
-              <p style={{ marginTop: 12 }}><a className="tlink" href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer">人材不足の課題は「リモきた」で掲載できます <span aria-hidden="true">→</span></a></p>
+              <p style={{ marginTop: 12 }}><a className="tlink" href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer">人手不足の課題は「リモきた」で掲載できます <span aria-hidden="true">→</span></a></p>
             </div>
             <div className="ps" data-r>
               <span className="n">02</span>
@@ -484,6 +484,23 @@ export default function HomePage() {
             </div>
           </div>
           <div data-r style={{ marginTop: 36 }}><a className="tlink" href="#contact">ステップ1の無料自動化を相談する <span aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+
+      {/* ── リモきた 課題自動生成 ── */}
+      <section className="sec" id="remokita" aria-labelledby="remokita-h" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <div data-r style={{ background: "#f6f2e8", border: "1px solid #e7e2d6", borderRadius: 20, padding: "clamp(24px,4vw,38px)" }}>
+            <p className="kicker">Remokita</p>
+            <h2 className="h2" id="remokita-h" style={{ fontSize: "clamp(22px,3vw,32px)" }}>自社URLを入れるだけ。課題の掲載まで、ここで完結します。</h2>
+            <p className="p-lead" style={{ marginTop: 12 }}>会社のWebサイトのURLを入れると、AIが事業内容から「AIで解決できる課題」の下書きを推測して作ります。内容を確認・修正して、そのまま掲載できます。会社名やURLが公開されることはなく、確認なしに掲載されることもありません。</p>
+            <form action="https://remote.aisupports.cc/" method="get" style={{ display: "flex", gap: 12, marginTop: 20, flexWrap: "wrap" }}>
+              <input type="url" name="url" required placeholder="https://example.co.jp" aria-label="会社のWebサイトURL" style={{ flex: "1 1 320px", minHeight: 52, border: "1px solid #e7e2d6", borderRadius: 999, padding: "14px 24px", fontSize: 15, background: "#fff", color: "#16181d" }} />
+              <button type="submit" className="btn btn-ink">下書きを作る <span aria-hidden="true">→</span></button>
+            </form>
+            <p style={{ marginTop: 14, fontSize: 13.5, color: "#5b5f6a" }}>掲載は無料です。下書きは推測のため、実態と違うところはその場で修正できます。URLがなくても、<a href="https://remote.aisupports.cc/?manual=1#post" style={{ color: "#b7791f", fontWeight: 700 }}>課題を直接入力して掲載</a>できます。</p>
+          </div>
         </div>
       </section>
 

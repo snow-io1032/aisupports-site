@@ -9,7 +9,6 @@
 - 所在地: 〒060-0001 北海道札幌市中央区北1条西5丁目1番4 アーバンネット札幌 リンクタワー
 - 対応エリア: 北海道全域（全国対応可）
 - 対象: 中小企業・地域企業（小売、建設、食品、畜産、不動産、金融機関 等）
-- 連絡先: ウェブサイトの問い合わせフォーム、またはメール hello@aisupports.cc（電話番号は公開していません）
 - 公式サイト: https://aisupports.cc
 
 ## 主なサービス
@@ -73,4 +72,4 @@
 - 会社概要: https://aisupports.cc/company
 - 特定商取引法に基づく表記: https://aisupports.cc/tokushoho
 - プライバシーポリシー: https://aisupports.cc/privacy
-- お問い合わせ: https://aisupports.cc/#contact
+- お問い合わせ: https://aisupports.cc/guide#contact

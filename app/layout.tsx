@@ -62,7 +62,7 @@ const jsonLdOrg = {
   "alternateName": "MLMAgency",
   "url": "https://aisupports.cc",
   "description": "中小企業・地域企業向けAI・DX支援。AIエージェント・業務自動化と、AI検索・集客サイト構築の2つに絞って提供。北海道全域対応。",
-  "email": "hello@aisupports.cc",
+
   "address": postalAddress,
   "areaServed": "北海道",
   "serviceType": ["AIエージェント開発", "業務自動化", "AI検索・集客サイト構築", "ECサイト構築"],
@@ -74,7 +74,7 @@ const jsonLdLocal = {
   "name": "AISupports",
   "url": "https://aisupports.cc",
   "description": "札幌を拠点に、中小企業・地域企業へAIエージェント・業務自動化とAI検索・集客サイト構築を提供。",
-  "email": "hello@aisupports.cc",
+
   "address": postalAddress,
   "areaServed": ["北海道", "札幌市"],
 };

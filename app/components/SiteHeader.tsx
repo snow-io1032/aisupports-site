@@ -4,8 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+/** ブランドマーク（従来のロゴをそのまま使用） */
 export function BrandMark() {
-  return <span aria-hidden="true" style={{display:"inline-block",flexShrink:0,width:34,height:34,background:"url(/ais-brand.png) center 62% / 56px auto no-repeat"}} />;
+  return (
+    <svg width="30" height="30" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style={{ flexShrink: 0 }}>
+      <rect width="32" height="32" rx="9" fill="#3B9EE8" />
+      <polygon points="16,5 7,27 12,27 16,16 20,27 25,27" fill="#FFF8E7" />
+      <rect x="13" y="19" width="6" height="2.5" rx="1" fill="#F5C842" />
+    </svg>
+  );
 }
 
 export default function SiteHeader() {
@@ -137,26 +144,13 @@ export default function SiteHeader() {
         bookConsult: "無料で相談する",
         openMenu: "メニューを開く",
         closeMenu: "メニューを閉じる",
-        hrefAiAgent: "/guide#ai-agent",
-        hrefServices: "/guide#services",
-        hrefResults: "/guide#results",
-        hrefProcess: "/guide#process",
-        hrefContact: "/guide#contact",
+        hrefAiAgent: "/#ai-agent",
+        hrefServices: "/#services",
+        hrefResults: "/#results",
+        hrefProcess: "/#process",
+        hrefContact: "/#contact",
       };
 
-  useEffect(() => {document.documentElement.lang = isEn ? 'en' : 'ja'},[isEn])
-  useEffect(()=>{
-    if(pathname!=="/")return;
-    const redirect=()=>{if(/^#(ai-agent|services|results|flow|faq|process|contact)$/.test(location.hash))location.replace("/guide"+location.hash)}
-    redirect();window.addEventListener("hashchange",redirect);return ()=>window.removeEventListener("hashchange",redirect)
-  },[pathname])
-  if(isEn) return <>
-    <header className="hdr solid"><div className="hdr-in">
-      <Link className="brand" href="/en"><BrandMark/><span className="brand-name">AISupports</span></Link>
-      <nav className="gnav" aria-label="Main menu"><a href="#services">Services</a><a href="#examples">Examples</a><a href="#demo">Request a review</a></nav>
-      <div style={{display:"flex",alignItems:"center",gap:14,fontSize:13}}><Link href="/">JA</Link><b>EN</b><a href="#contact">Contact</a></div>
-    </div></header><div className="hdr-spacer" aria-hidden="true" />
-    </>
   return (
     <>
       <header className={`hdr${solid || menuOpen ? " solid" : ""}`}>

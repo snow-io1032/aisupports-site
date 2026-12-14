@@ -31,9 +31,9 @@ const rows = [
   {
     label: "電話番号",
     value:
-      "電話番号については、ご請求があった場合は遅滞なく開示いたします。お問い合わせはメール（hello@aisupports.cc）にてお願いいたします。",
+      "電話番号については、ご請求があった場合は遅滞なく開示いたします。",
   },
-  { label: "メールアドレス", value: "hello@aisupports.cc" },
+  { label: "お問い合わせ", value: "お問い合わせフォーム" },
   { label: "ホームページURL", value: "https://aisupports.cc" },
   {
     label: "販売価格",
@@ -66,7 +66,7 @@ const rows = [
  {
     label: "解約方法・解約期限",
     value:
-      "次回更新日の前日までに、メール（hello@aisupports.cc）にてご連絡ください。件名に「解約希望」とご記入いただければ、営業日2日以内に受付完了のご返信をいたします。期限を過ぎた場合は次回更新分の料金が発生します。",
+      "次回更新日の前日までに、メール（宛先はお問い合わせフォームからご確認ください）にてご連絡ください。件名に「解約希望」とご記入いただければ、営業日2日以内に受付完了のご返信をいたします。期限を過ぎた場合は次回更新分の料金が発生します。",
   },
    {
     label: "解約後の取扱い",
@@ -101,7 +101,7 @@ export default function TokushohoPage() {
         {rows.map((row, i) => (
           <div className="r" key={i}>
             <div className="k">{row.label}</div>
-            <div className="val">{row.value}</div>
+            <div className="val">{row.label === "お問い合わせ" ? <Link className="tlink" href="/guide#contact">お問い合わせフォーム</Link> : row.value}</div>
           </div>
         ))}
       </div>

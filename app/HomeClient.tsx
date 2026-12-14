@@ -226,7 +226,7 @@ export default function HomePage() {
   return (
     <main id="top">
       <h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>AIの進化を、働く人の力に。札幌・北海道のAI導入支援</h1>
-      <iframe id="post" title="AI活用例と企業URLによる課題診断・業種別体験デモ" src="/ais-experience-v8.html" style={{display:"block",width:"100%",height:"100svh",border:0}} />
+      <iframe id="post" title="AI活用例と企業URLによる課題診断・業種別体験デモ" src="/ais-experience-v8" style={{display:"block",width:"100%",height:"100svh",border:0}} />
       <section className="inds" aria-label="対応業種">
         <div className="wrap">
           <p data-r>金融から小売・製造まで、現場の業務に導入しています</p>

@@ -172,7 +172,7 @@ form.onsubmit=async e=>{
  send.disabled=true;send.textContent='生成中…';q('.lab').classList.add('busy')
  q('#error').hidden=q('#out').hidden=true;msg.textContent='企業ページをもとに業務改善案を作成しています…'
  try{
- const res=await fetch('/draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})})
+ const res=await fetch('/api/ais-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})})
  if(!res.ok)throw Error()
  const d=await res.json()
  fields.replaceChildren()

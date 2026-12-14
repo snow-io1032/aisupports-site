@@ -34,8 +34,8 @@ export const metadata: Metadata = {
       "札幌を拠点に、北海道の中小企業・地域企業へAI導入を支援。まず1つの業務を無料で自動化し、効果を数字で確かめてから進められます。",
   },
   icons: {
-    icon: "/favicon.svg",
-    apple: "/favicon.svg",
+    icon: "/ais-brand.png",
+    apple: "/ais-brand.png",
   },
 };
 

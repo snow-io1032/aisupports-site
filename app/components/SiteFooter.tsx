@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrandMark } from "./SiteHeader";
+
 
 export default function SiteFooter() {
   const [showFloat, setShowFloat] = useState(false);
@@ -66,11 +66,8 @@ export default function SiteFooter() {
     <>
       <footer className="site-footer">
         <div className="wrap">
+          <style>{`.site-footer .fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px}.site-footer .fgrid nav a{display:block;margin-bottom:14px}.site-footer .fgrid h2{margin-bottom:24px}@media(max-width:720px){.site-footer .fgrid{grid-template-columns:1fr 1fr;gap:26px}.site-footer .fgrid nav:first-child{grid-column:1/-1}}`}</style>
           <div className="fgrid">
-            <div>
-              <Link href="/" className="brand"><BrandMark /><span className="brand-name">AISupports</span></Link>
-              <p style={{ margin: "10px 0 0", fontSize: 13, color: "var(--mute)" }}>{t.tagline}</p>
-            </div>
             <nav aria-labelledby="ft-services">
               <h2 id="ft-services">{t.services}</h2>
               <Link href="/#ai-agent">{t.aiAgent}</Link>

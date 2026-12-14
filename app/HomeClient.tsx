@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import ProblemDraftForm from "./ProblemDraftForm";
+
 import { useLayoutEffect, useRef, useState, FormEvent } from "react";
 import { homeFaqs } from "./data/faqs";
 import { magazineIssues } from "./data/magazineIssues";
@@ -225,48 +225,8 @@ export default function HomePage() {
   const latest = magazineIssues[0];
   return (
     <main id="top">
-      {/* ── Hero ── */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="wrap">
-          <p className="kicker" data-head>AI Agents for Business</p>
-          <h1 id="hero-title" data-head>
-            <span className="ln">業務のムダを、</span>
-            <span className="ln">AIが動く仕組みに。</span>
-          </h1>
-          <p className="p-lead" data-head>
-            御社の業務に合わせてAIエージェントを設計・構築。<br />
-            いまのLINE・Gmail・Excel・CRMのまま、問い合わせ対応や見積もり作成を自動で回します。
-          </p>
-          <div className="ctas" data-head>
-            <a className="btn btn-ink" href="#contact">無料で相談する</a>
-            <a className="tlink" href="#results">実績を見る <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <div className="panel-wrap" data-head>
-          <div className="panel" role="img" aria-label="AIエージェントが問い合わせを処理する画面のイメージ">
-            <div className="panel-top" aria-hidden="true"><i /><i /><i /><b>AI Agent — 問い合わせ対応</b><span className="live">稼働中</span></div>
-            <div className="panel-body" aria-hidden="true">
-              <div className="inbox">
-                <h3>Inbox</h3>
-                <div className="item act"><span className="src">LINE</span><div><p>外壁塗装の見積もりをお願いしたいです（約120㎡）</p><small>たった今</small></div></div>
-                <div className="item"><span className="src">Gmail</span><div><p>来週の定例レポートを共有してください</p><small>12分前</small></div></div>
-                <div className="item"><span className="src">Form</span><div><p>在庫切れ商品の入荷予定を知りたい</p><small>28分前</small></div></div>
-              </div>
-              <div className="alog">
-                <h3>Agent</h3>
-                <div className="astep done"><span className="ic" /><div>問い合わせ内容を読み取り<code>種別: 外壁塗装 / 面積: 120㎡</code></div></div>
-                <div className="astep done"><span className="ic" /><div>単価表から概算見積もりを作成<code>estimate.pdf</code></div></div>
-                <div className="astep done"><span className="ic" /><div>お客さまへLINEで返信</div></div>
-                <div className="astep"><span className="ic" /><div>担当者へSlackで通知</div></div>
-              </div>
-            </div>
-          </div>
-          <p className="note">※ 画面はイメージです</p>
-        </div>
-      </section>
-
-      <ProblemDraftForm />
-
+      <h1 style={{position:"absolute",width:1,height:1,overflow:"hidden",clipPath:"inset(50%)"}}>AIの進化を、働く人の力に。札幌・北海道のAI導入支援</h1>
+      <iframe id="post" title="AI活用例と企業URLによる課題診断・業種別体験デモ" src="/ais-experience-v8.html" style={{display:"block",width:"100%",height:"100svh",border:0}} />
       <section className="inds" aria-label="対応業種">
         <div className="wrap">
           <p data-r>金融から小売・製造まで、現場の業務に導入しています</p>

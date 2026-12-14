@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ProblemDraftForm from "./ProblemDraftForm";
 import { useLayoutEffect, useRef, useState, FormEvent } from "react";
 import { homeFaqs } from "./data/faqs";
 import { magazineIssues } from "./data/magazineIssues";
@@ -263,6 +264,8 @@ export default function HomePage() {
           <p className="note">※ 画面はイメージです</p>
         </div>
       </section>
+
+      <ProblemDraftForm />
 
       <section className="inds" aria-label="対応業種">
         <div className="wrap">

@@ -52,7 +52,7 @@ export default function SiteFooter() {
         terms: "利用規約",
         tokushoho: "特定商取引法に基づく表記",
         freeConsult: "無料相談",
-        hrefContact: "/#contact",
+        hrefContact: "/guide#contact",
       };
 
   useEffect(() => {
@@ -62,6 +62,12 @@ export default function SiteFooter() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  if(isEn) return <footer className="site-footer" lang="en"><div className="wrap">
+    <div style={{display:"flex",flexWrap:"wrap",gap:36,justifyContent:"space-between"}}>
+    <div><b>Services</b><p><a href="#services">Japanese localization</a></p><p><a href="#services">Native Japanese review</a></p><p><a href="#services">Social media in Japan</a></p></div>
+    <div><b>AISupports</b><p><a href="#examples">Examples</a></p><p><a href="#demo">Request a review</a></p><p><Link href="/">Japanese site</Link></p></div>
+    <div id="contact"><b>Contact</b><p><a href="mailto:hello@aisupports.cc">hello@aisupports.cc</a></p><p><Link href="/privacy">Privacy policy (Japanese)</Link></p><p><Link href="/terms">Terms (Japanese)</Link></p></div>
+    </div><p className="copy">© 2026 AISupports</p></div></footer>
   return (
     <>
       <footer className="site-footer">
@@ -70,8 +76,8 @@ export default function SiteFooter() {
           <div className="fgrid">
             <nav aria-labelledby="ft-services">
               <h2 id="ft-services">{t.services}</h2>
-              <Link href="/#ai-agent">{t.aiAgent}</Link>
-              <Link href="/#services">{t.aiSearch}</Link>
+              <Link href="/guide#ai-agent">{t.aiAgent}</Link>
+              <Link href="/guide#services">{t.aiSearch}</Link>
               <a href="https://aisupports.cc/meo">MEO</a>
               <Link href="/retail-profit-analytics">{t.pl}</Link>
               <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">{t.subsidy}</a>
@@ -80,10 +86,10 @@ export default function SiteFooter() {
             <nav aria-labelledby="ft-company">
               <h2 id="ft-company">AISupports</h2>
               <Link href="/case-studies">{t.cases}</Link>
-              <Link href="/#process">{t.process}</Link>
-              <Link href="/#flow">{t.flow}</Link>
+              <Link href="/guide#process">{t.process}</Link>
+              <Link href="/guide#flow">{t.flow}</Link>
               <Link href="/magazine">{t.magazine}</Link>
-              <Link href="/#contact">{t.contact}</Link>
+              <Link href="/guide#contact">{t.contact}</Link>
             </nav>
             <nav aria-labelledby="ft-legal">
               <h2 id="ft-legal">{t.legal}</h2>

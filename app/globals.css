@@ -258,8 +258,15 @@ body.menu-open{overflow:hidden}
   .capgrid,.cgrid{grid-template-columns:1fr 1fr}
   .conslist{grid-template-columns:1fr}
   .pgrid{grid-template-columns:1fr 1fr;row-gap:36px}
-  .svc{grid-template-columns:48px 1fr}
-  .svc p{grid-column:2}
+  .svc{grid-template-columns:48px minmax(0,1fr);gap:16px 20px}
+  .svc > *{min-width:0;overflow-wrap:anywhere}
+  .svc > :nth-child(n+3){grid-column:1 / -1}
+  .svc h3{line-height:1.35}
+  .svc h3 small{line-height:1.6}
+  @media (max-width:640px){
+    .svc{grid-template-columns:auto minmax(0,1fr);gap:14px;padding:24px 0}
+    .svc h3{font-size:clamp(17px,4.8vw,22px)}
+  }
 }
 @media (max-width:640px){
   .vgrid,.cgrid,.capgrid,.pgrid,.frow{grid-template-columns:1fr}

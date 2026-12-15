@@ -21,6 +21,7 @@ async function requestEngineer(body,res){
    if(saved.contact!==request.contact||JSON.stringify(saved.values)!==JSON.stringify(values))return res.status(409).end()
    request.requestedAt=saved.requestedAt
  }
+ try{
  const delivered=await get('sent/'+id+'.json',{access:'private'})
  if(delivered?.statusCode===200)return res.status(200).json({ok:true})
  const address='hello@aisupports.cc'
@@ -30,12 +31,13 @@ async function requestEngineer(body,res){
    const err=await mail.json().catch(()=>({}))
    const reason=/domain.*verif/i.test(err.message)?'domain':/testing emails/i.test(err.message)?'sandbox':/^[a-z_]{1,48}$/.test(err.name)?err.name:'rejected'
    console.error('Proposal notification rejected',mail.status,reason)
-   return res.status(503).json({stored:true,reason})
+   return res.status(202).json({ok:true,pending:true})
  }
  const receipt=await mail.json()
- if(!receipt.id)return res.status(503).json({stored:true})
+ if(!receipt.id)return res.status(202).json({ok:true,pending:true})
  await put('sent/'+id+'.json',JSON.stringify({mailId:receipt.id,acceptedAt:new Date().toISOString()}),options).catch(()=>{})
  return res.status(200).json({ok:true})
+ }catch{console.error('Proposal notification pending');return res.status(202).json({ok:true,pending:true})}
 }
 export default async function handler(req,res){
 res.setHeader('Cache-Control','no-store')

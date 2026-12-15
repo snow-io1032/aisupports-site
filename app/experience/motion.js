@@ -119,11 +119,12 @@ ask.onclick=async()=>{
  const response=await fetch('/api/ais-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request',id:proposalId,contact:contact.value.trim(),values})})
  const result=await response.json().catch(()=>({}))
  if(!response.ok||!result.ok){
- status.textContent=result.stored?'依頼は保存済みですが、通知が未完了です。同じ内容で再試行してください。':response.status===409?'この提案は別の内容で受付済みです。':'送信を確認できませんでした。同じ内容で再試行してください。'
+ status.textContent=response.status===409?'この提案は別の内容で受付済みです。':'送信を確認できませんでした。同じ内容で再試行してください。'
  ask.disabled=false;return
  }
  ask.textContent='依頼済み'
  status.textContent='依頼を受け付けました。受付番号 '+proposalId.slice(0,8)+(contact.value.trim()?'':'（連絡先未入力のため返信はありません）')
+ if(result.pending)status.textContent+=' 担当者へのメール通知は保留中です。再送は不要です。'
  track('engineer_request')
  }catch{status.textContent='通信状況をご確認のうえ再試行してください。';ask.disabled=false}
  finally{send.disabled=false;if(!ask.disabled){contact.disabled=false;items.forEach(el=>el.readOnly=false)}}

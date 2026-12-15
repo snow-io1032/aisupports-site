@@ -41,6 +41,7 @@ export default async function MagazineIssuePage({ params }: Props) {
   const { date } = await params;
   const issue = getMagazineIssue(date);
   if (!issue) notFound();
+  const world = issue.world;
   return (
     <>
       <div className="issue-bar">
@@ -49,7 +50,34 @@ export default async function MagazineIssuePage({ params }: Props) {
           <span>{issue.date.replaceAll("-", "/")} 号</span>
         </nav>
       </div>
-      {date === "2026-12-10" ? (
+      {world ? (
+        <main className="magx">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({
+            "@context":"https://schema.org","@type":"Article",headline:issue.title,
+            description:issue.description,inLanguage:"ja",datePublished:issue.date,dateModified:issue.verifiedAt,
+            author:{"@type":"Organization",name:"AISupports",url:"https://aisupports.cc/"},
+            mainEntityOfPage:"https://aisupports.cc/magazine/"+issue.date,
+            citation:world.sources.map(s=>s.url)
+          }).replace(/</g,"\\u003c")}} />
+          <article className="magx-inner" style={{overflowWrap:"anywhere"}}>
+            <header className="magx-masthead">
+              <p className="magx-kicker">世界の中小企業AI導入事例　／　{world.region}・{world.country}</p>
+              <h1 className="magx-title">{issue.title}</h1>
+              <p className="magx-standfirst">{world.lead}</p>
+              <p>資料確認日　<time dateTime={issue.verifiedAt}>{issue.verifiedAt}</time>　｜　AISupports</p>
+            </header>
+            {world.sections.map(section=><section key={section.heading} style={{marginBlock:"2rem"}}>
+              <h2 style={{fontSize:"clamp(21px,3vw,30px)",lineHeight:1.5}}>{section.heading}</h2>
+              {section.paragraphs.map((p,i)=><p key={i} style={{marginTop:"1em",lineHeight:1.95}}>{p}</p>)}
+            </section>)}
+            <aside className="magx-policy"><h2>出典</h2>
+              {world.sources.map(s=><p key={s.url}><a style={{textDecoration:"underline"}} href={s.url}>{s.label}</a></p>)}
+            </aside>
+            <p style={{marginBlock:"2rem"}}>関連記事　<Link className="tlink" href={world.related.url}>{world.related.label}</Link></p>
+            <Link className="tlink" href="/#demo">自社のURLからAI活用案を試す →</Link>
+          </article>
+        </main>
+      ) : date === "2026-12-10" ? (
         <Magazine20261210 />
       ) : date === "2026-11-28" ? (
         <Magazine20261128 />

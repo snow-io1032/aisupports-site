@@ -137,7 +137,7 @@ export default function SiteHeader() {
         bookConsult: "無料で相談する",
         openMenu: "メニューを開く",
         closeMenu: "メニューを閉じる",
-        hrefAiAgent: "/guide#ai-agent",
+        hrefAiAgent: "/ai-agent",
         hrefServices: "/guide#services",
         hrefResults: "/guide#results",
         hrefProcess: "/guide#process",
@@ -153,7 +153,7 @@ export default function SiteHeader() {
   if(isEn) return <>
     <header className="hdr solid"><div className="hdr-in">
       <Link className="brand" href="/en"><BrandMark/><span className="brand-name">AISupports</span></Link>
-      <nav className="gnav" aria-label="Main menu"><a href="#services">Services</a><a href="#examples">Examples</a></nav>
+      <nav className="gnav" aria-label="Main menu"><a href="#work">Services</a><a href="#samples">Examples</a></nav>
       <div style={{display:"flex",alignItems:"center",gap:14,fontSize:13}}><Link href="/">JA</Link><b>EN</b><a href="#demo">Contact</a></div>
     </div></header><div className="hdr-spacer" aria-hidden="true" />
     </>
@@ -180,7 +180,7 @@ export default function SiteHeader() {
                     {t.core}<span className="car-r" aria-hidden="true" />
                   </button>
                   <div className="sub">
-                    <Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</Link>
+                    <Link href="/hokkaido-ai" onClick={() => setDdOpen(false)}>北海道のAI導入支援</Link><Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</Link>
                     <Link href={t.hrefServices} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</Link>
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export default function SiteHeader() {
             {t.core}<span className="car-r" aria-hidden="true" />
           </button>
           <div className="sub">
-            <Link href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</Link>
+            <Link href="/hokkaido-ai" onClick={close}>北海道のAI導入支援</Link><Link href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</Link>
             <Link href={t.hrefServices} onClick={close}>{t.aiSearchShort}</Link>
           </div>
         </div>

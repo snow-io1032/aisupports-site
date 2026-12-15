@@ -64,8 +64,8 @@ export default function SiteFooter() {
 
   if(isEn) return <footer className="site-footer" lang="en"><div className="wrap">
     <div style={{display:"flex",flexWrap:"wrap",gap:36,justifyContent:"space-between"}}>
-    <div><b>Services</b><p><a href="#services">Japanese localization</a></p><p><a href="#services">Native Japanese review</a></p><p><a href="#services">Social media in Japan</a></p></div>
-    <div><b>AISupports</b><p><a href="#examples">Examples</a></p><p><a href="#demo">Request a review</a></p><p><Link href="/">Japanese site</Link></p></div>
+    <div><b>Services</b><p><a href="#work">Japanese localization</a></p><p><a href="#work">Native Japanese review</a></p><p><a href="#work">Social media in Japan</a></p></div>
+    <div><b>AISupports</b><p><a href="#samples">Examples</a></p><p><a href="#demo">Request a review</a></p><p><Link href="/">Japanese site</Link></p></div>
     <div id="contact"><b>Contact</b><p><a href="#demo">Open the contact form</a></p><p><Link href="/privacy">Privacy policy (Japanese)</Link></p><p><Link href="/terms">Terms (Japanese)</Link></p></div>
     </div><p className="copy">© 2026 AISupports</p></div></footer>
   return (
@@ -76,7 +76,7 @@ export default function SiteFooter() {
           <div className="fgrid">
             <nav aria-labelledby="ft-services">
               <h2 id="ft-services">{t.services}</h2>
-              <Link href="/guide#ai-agent">{t.aiAgent}</Link>
+              <Link href="/hokkaido-ai">北海道のAI導入支援</Link><Link href="/ai-agent">{t.aiAgent}</Link>
               <Link href="/guide#services">{t.aiSearch}</Link>
               <a href="https://aisupports.cc/meo">MEO</a>
               <Link href="/retail-profit-analytics">{t.pl}</Link>

@@ -13,6 +13,14 @@ type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 // 新しい固定ページ（サービスページなど）を追加したら、ここに1行追加すると sitemap.xml に載る。
 // 導入事例は app/data/caseStudies.ts に追加すれば自動で載る。
 const pages: { path: string; priority: number; changeFrequency: Freq }[] = [
+  { path: "/guide", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/hokkaido-ai", priority: 0.95, changeFrequency: "monthly" },
+  { path: "/ai-consulting", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/ai-cost", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/ai-agent", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/retail-ai", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/manufacturing-ai", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/ai-faq", priority: 0.8, changeFrequency: "monthly" },
   { path: "/",             priority: 1.0, changeFrequency: "weekly" },
   { path: "/case-studies", priority: 0.9, changeFrequency: "weekly" },
   { path: "/sme-ai-cases", priority: 0.9, changeFrequency: "monthly" },

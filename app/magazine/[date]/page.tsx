@@ -88,6 +88,10 @@ export default async function MagazineIssuePage({ params }: Props) {
       ) : (
         <MagazineEdition />
       )}
+      <aside className="wrap" style={{paddingBlock:32}}>
+        <Link className="tlink" href="/hokkaido-ai">北海道の中小企業向けAI導入支援 →</Link>　
+        {/小売|スーパー|惣菜|売場/.test(issue.title+issue.description) ? <Link className="tlink" href="/retail-ai">小売のAI活用</Link> : /製造|工場|検査/.test(issue.title+issue.description) ? <Link className="tlink" href="/manufacturing-ai">製造業のAI活用</Link> : <Link className="tlink" href="/ai-consulting">自社での導入手順</Link>}
+      </aside>
       <div className="issue-end">
         <nav className="issue-nav" aria-label="バックナンバーへの移動">
           <Link href="/magazine">最新号・バックナンバーを見る →</Link>

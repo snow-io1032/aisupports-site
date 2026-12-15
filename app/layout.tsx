@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 };
 
 // Organization は事業者情報なので全ページ共通で出力する。
-// FAQPage はトップページ（app/page.tsx）だけで出力する。
+// FAQPage は質問を表示するページで出力する。
 // 住所は公開住所（リンクタワー）で統一する。電話番号は公開しない方針のため入れない。
 const postalAddress = {
   "@type": "PostalAddress",
@@ -58,6 +58,7 @@ const postalAddress = {
 const jsonLdOrg = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id":"https://aisupports.cc/#organization",
   "name": "AISupports",
   "alternateName": "MLMAgency",
   "url": "https://aisupports.cc",

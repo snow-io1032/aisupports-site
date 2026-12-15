@@ -11,6 +11,11 @@
       gtag('event', e.detail === 'url_diagnosis' ? 'diagnosis_complete' : 'generate_lead', {form_name:e.detail,send_to:'G-XWH859PWN6'});
     }
   });
+  try {
+    var source=new URL(location.href).searchParams.get('utm_source') || (document.referrer && new URL(document.referrer).hostname);
+    if(source && /^(chatgpt\.com|chat\.openai\.com|gemini\.google\.com|(?:www\.)?perplexity\.ai|copilot\.microsoft\.com|claude\.ai)$/i.test(source))
+      gtag('event','ai_referral',{source_platform:source.toLowerCase()});
+  } catch {}
   var script=document.createElement('script');
   script.async=true;
   script.src='https://www.googletagmanager.com/gtag/js?id=G-XWH859PWN6';

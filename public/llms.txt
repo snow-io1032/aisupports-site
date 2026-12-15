@@ -11,6 +11,16 @@
 - 対象: 中小企業・地域企業（小売、建設、食品、畜産、不動産、金融機関 等）
 - 公式サイト: https://aisupports.cc
 
+## AI導入ガイド
+
+- [北海道・札幌の中小企業向けAI導入支援](https://aisupports.cc/hokkaido-ai)
+- [中小企業のAI導入は何から始める？](https://aisupports.cc/ai-consulting)
+- [AI導入の費用はいくら？ 初期費用と月額の見方](https://aisupports.cc/ai-cost)
+- [AIエージェントで問い合わせと見積もりを自動化](https://aisupports.cc/ai-agent)
+- [食品スーパーのAI活用と売上・粗利分析](https://aisupports.cc/retail-ai)
+- [製造業でAIを導入するには？ 検査記録と日報の活用](https://aisupports.cc/manufacturing-ai)
+- [中小企業のAI導入でよくある質問](https://aisupports.cc/ai-faq)
+
 ## 主なサービス
 
 ### AIエージェント・業務自動化

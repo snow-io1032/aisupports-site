@@ -61,6 +61,7 @@ function ContactForm() {
       });
       if (res.ok) {
         setStatus("success");
+        window.dispatchEvent(new CustomEvent("ais:success", { detail: "ja_contact" }));
         formRef.current?.reset();
         setAgreed(false);
         setSubmitAttempted(false);

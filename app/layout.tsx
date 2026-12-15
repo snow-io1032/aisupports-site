@@ -89,6 +89,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <head>
+        <script async src="/ais-ga4.js" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrg) }}

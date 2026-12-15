@@ -187,6 +187,7 @@ try{
  const res=await fetch('https://formspree.io/f/mqegppnz',{method:'POST',headers:{Accept:'application/json'},body})
  if(!res.ok)throw Error()
  f.reset()
+ if(window.parent===window || window.frameElement) window.parent.dispatchEvent(new CustomEvent('ais:success',{detail:'en_contact'}));
  status.textContent='Thank you. Your inquiry has been submitted.'
 }catch{status.textContent='Unable to send your inquiry. Please try again.'}
 finally{btn.disabled=false}

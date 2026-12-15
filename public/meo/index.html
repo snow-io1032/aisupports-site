@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <script async src="/ais-ga4.js"></script>
   <meta charset="utf-8">
   <title>MEOローカル集客｜地図検索を、売上に変える。</title>
   <style>
@@ -411,6 +412,7 @@
       });
 
       if (res.ok) {
+        window.dispatchEvent(new CustomEvent('ais:success',{detail:'meo_contact'}));
         showThanks(form);
       } else {
         var msg = '送信に失敗しました。時間をおいて再度お試しください。';

@@ -195,6 +195,7 @@ form.onsubmit=async e=>{
  for(const [key,name,rows] of [['targetWorkflow','提案テーマ',2],['rawProblem','想定される課題',4],['currentProcess','現在の業務フロー（推定）',4],['desiredOutcome','改善の方向性',4]]){
  let l=document.createElement('label'),t=document.createElement('textarea')
  l.textContent=name;t.value=d[key]||'';t.rows=rows;l.append(t);fields.append(l)}
+ if(window.parent===window || window.frameElement) window.parent.dispatchEvent(new CustomEvent('ais:success',{detail:'url_diagnosis'}));
  msg.textContent='提案の下書きができました。';q('#out').hidden=false;q('#copyDraft').textContent='提案をコピー';msg.scrollIntoView({block:'start'})
  }catch{msg.textContent='生成できませんでした。公開URLを確認して再度お試しください。';q('#error').hidden=false}
  finally{send.disabled=false;send.textContent='提案を作る　→';q('.lab').classList.remove('busy')}

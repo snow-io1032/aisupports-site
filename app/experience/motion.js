@@ -82,6 +82,9 @@ finally{btn.disabled=false}
 
 }else{
 const form=q('#draftForm'),send=form.querySelector('button'),msg=q('#msg'),fields=q('#fields')
+const contact=q('#proposalContact'),ask=q('#requestEngineer'),status=q('#requestResult')
+let proposalId=''
+const track=name=>window.dispatchEvent(new CustomEvent('ais:proposal',{detail:name}))
 form.onsubmit=async e=>{
  e.preventDefault()
  if(send.disabled)return
@@ -90,9 +93,11 @@ form.onsubmit=async e=>{
  send.disabled=true;send.textContent='生成中…';q('.lab').classList.add('busy')
  q('#error').hidden=q('#out').hidden=true;msg.textContent='企業ページをもとに業務改善案を作成しています…'
  try{
- const res=await fetch('/api/ais-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})})
+ const res=await fetch('/api/ais-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href,saveDraft:true})})
  if(!res.ok)throw Error()
  const d=await res.json()
+ proposalId=d.id
+ contact.value='';contact.disabled=false;ask.disabled=false;ask.textContent='AIエンジニアに依頼する';status.textContent=''
  fields.replaceChildren()
  for(const [key,name,rows] of [['targetWorkflow','提案テーマ',2],['rawProblem','想定される課題',4],['currentProcess','現在の業務フロー（推定）',4],['desiredOutcome','改善の方向性',4]]){
  let l=document.createElement('label'),t=document.createElement('textarea')
@@ -102,7 +107,28 @@ form.onsubmit=async e=>{
  }catch{msg.textContent='生成できませんでした。公開URLを確認して再度お試しください。';q('#error').hidden=false}
  finally{send.disabled=false;send.textContent='提案を作る　→';q('.lab').classList.remove('busy')}
 }
-q('#copyDraft').onclick=async function(){try{await navigator.clipboard.writeText([...fields.children].map(l=>l.firstChild.data+'\n'+l.lastChild.value).join('\n\n'));this.textContent='コピーしました'}catch{this.textContent='各欄から手動でコピーしてください'}}
+ask.onclick=async()=>{
+ if(!proposalId||ask.disabled||send.disabled)return
+ const items=[...fields.querySelectorAll('textarea')]
+ const values=items.map(el=>el.value.trim())
+ if(!values.some(Boolean)||values.some(v=>v.length>8000)){status.textContent='提案内容を入力し、各欄を8,000文字以内にしてください。';return}
+ ask.disabled=send.disabled=contact.disabled=true
+ items.forEach(el=>el.readOnly=true)
+ status.textContent='依頼を送信中です…'
+ try{
+ const response=await fetch('/api/ais-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request',id:proposalId,contact:contact.value.trim(),values})})
+ const result=await response.json().catch(()=>({}))
+ if(!response.ok||!result.ok){
+ status.textContent=result.stored?'依頼は保存済みですが、通知が未完了です。同じ内容で再試行してください。':response.status===409?'この提案は別の内容で受付済みです。':'送信を確認できませんでした。同じ内容で再試行してください。'
+ ask.disabled=false;return
+ }
+ ask.textContent='依頼済み'
+ status.textContent='依頼を受け付けました。受付番号 '+proposalId.slice(0,8)+(contact.value.trim()?'':'（連絡先未入力のため返信はありません）')
+ track('engineer_request')
+ }catch{status.textContent='通信状況をご確認のうえ再試行してください。';ask.disabled=false}
+ finally{send.disabled=false;if(!ask.disabled){contact.disabled=false;items.forEach(el=>el.readOnly=false)}}
+}
+q('#copyDraft').onclick=async function(){track('proposal_copy_click');try{await navigator.clipboard.writeText([...fields.children].map(l=>l.firstChild.data+'\n'+l.lastChild.value).join('\n\n'));this.textContent='コピーしました';track('proposal_copy_success')}catch{this.textContent='各欄から手動でコピーしてください'}}
 
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}}))

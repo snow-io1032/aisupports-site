@@ -97,3 +97,10 @@
 #experience [id]{scroll-margin-top:6px}#experience .intro p{line-height:1.8}#experience .actionPill{font-weight:bold}
 
 @media(prefers-reduced-motion:reduce){#experience .photo.active{transform:none}#experience .photo{transition:none}}
+
+#experience #proposalContact{display:block;margin-top:10px;background:white;font-size:16px}
+#experience .proposalActions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#experience #copyDraft{background:transparent;color:white;border:1px solid #a9c9fb;white-space:normal}
+#experience #requestEngineer{white-space:normal}
+#experience #requestResult:not(:empty){margin-top:16px;line-height:1.6}
+@media(max-width:600px){#experience .proposalActions button{width:100%;min-height:48px}}

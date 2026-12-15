@@ -24,14 +24,14 @@ const sections = [
 ・担当者名
 ・メールアドレス
 ・お問い合わせ内容
-・添付ファイル（任意）`,
+・添付ファイル（任意）\nAI活用案の生成時は公開URLをリモきた（jisseki.io）に送信し、URLと生成結果を当社の非公開ストレージに保存します。依頼時は編集後の内容と任意の連絡先も保存し、メール配信サービス（Resend）を通じて当社に通知します。`,
   },
   {
     title: "3. 個人情報の利用目的",
     content: `お預かりした個人情報は、以下の目的にのみ使用します。
 ・お問い合わせへの回答・ご提案書の送付
 ・サービスに関するご連絡
-・契約履行に必要な連絡
+・契約履行に必要な連絡\n・提案内容の分析、サービスの改善、エンジニアへの依頼受付とご連絡
 上記以外の目的で利用することはありません。`,
   },
   {
@@ -48,7 +48,7 @@ const sections = [
     title: "6. Cookieの使用について",
     content: `当サイトはGoogle Analytics（アクセス解析）を使用しており、
 Cookieを通じて匿名のアクセス情報を収集する場合があります。
-個人を特定する情報は収集しません。
+提案の生成・コピー・依頼の操作を集計します。連絡先や提案本文を解析イベントに含めません。
 ブラウザの設定でCookieを無効にすることが可能です。`,
   },
   {
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
       <header className="pg-head">
         <p className="kicker" data-head>PRIVACY POLICY</p>
         <h1 data-head>プライバシーポリシー</h1>
-        <p className="upd" data-head>制定日：2024年　最終更新：2026年3月</p>
+        <p className="upd" data-head>制定日：2024年　最終更新：2026年12月</p>
       </header>
 
       <p className="intro" data-r>

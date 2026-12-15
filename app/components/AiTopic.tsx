@@ -18,6 +18,11 @@ export default function AiTopic({slug}:{slug:Topic}){
  <header><Link href="/">AISupports</Link>　／　北海道の中小企業向け
  <h1>{title}</h1><p>{lead}</p></header>
  {sections.map(([h,p])=><section key={h}><h2>{h}</h2><p>{p}</p></section>)}
+ {slug==="ai-consulting" && <section><h2>業種別に見る、AIに任せる作業と人の判断</h2>
+ <p><Link href="/retail-ai">食品スーパー</Link>では、売上や粗利の集計結果から、前週と差が大きい部門をAIが文章で報告します。店長は特売や欠品の有無を確認して、翌日の発注量を決めます。</p>
+ <p><Link href="/manufacturing-ai">製造業</Link>では、検査記録からAIが不具合の種類と発生箇所を抜き出します。担当者は元の記録と照合し、出荷の可否を判断します。</p>
+ <h2>費用に見合うかを計算するには？</h2><p>例えば、月300件の処理が確認込みで1件10分から6分になれば、月20時間の短縮です。人件費を1時間2,000円と仮定すると月4万円分の作業時間に相当します。ここから利用料や保守費を引き、初期費用を回収できるかを検討します。これは試算例です。</p>
+ <p><Link href="/ai-cost">初期費用と月額料金の内訳</Link>　<Link href="/case-studies">実際の導入事例</Link></p></section>}
  <Link href={href}>{label} →</Link>
  <aside><h2>どの業務から始めるか、相談しませんか？</h2>
  <p>札幌のAISupportsが、作業の頻度と確認の手間を伺い、最初に試す範囲を一緒に決めます。</p>

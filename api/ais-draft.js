@@ -25,8 +25,13 @@ async function requestEngineer(body,res){
  if(delivered?.statusCode===200)return res.status(200).json({ok:true})
  const address='hello@aisupports.cc'
  const text=['AIエンジニアへの依頼','受付番号 '+id,request.requestedAt,'企業URL '+draft.url,'連絡先 '+(request.contact||'未入力'),...labels.map((name,i)=>name+'\n'+values[i])].join('\n\n')
- const mail=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY,'Content-Type':'application/json','Idempotency-Key':'engineer-'+id},body:JSON.stringify({from:'AISupports <'+address+'>',to:[address],subject:'【AISupports】AIエンジニアへの依頼 '+id.slice(0,8),text}),signal:AbortSignal.timeout(11000)})
- if(!mail.ok)return res.status(503).json({stored:true})
+ const mail=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY.trim(),'Content-Type':'application/json','Idempotency-Key':'engineer-'+id},body:JSON.stringify({from:'AISupports <'+address+'>',to:[address],subject:'【AISupports】AIエンジニアへの依頼 '+id.slice(0,8),text}),signal:AbortSignal.timeout(11000)})
+ if(!mail.ok){
+   const err=await mail.json().catch(()=>({}))
+   const reason=/domain.*verif/i.test(err.message)?'domain':/testing emails/i.test(err.message)?'sandbox':/^[a-z_]{1,48}$/.test(err.name)?err.name:'rejected'
+   console.error('Proposal notification rejected',mail.status,reason)
+   return res.status(503).json({stored:true,reason})
+ }
  const receipt=await mail.json()
  if(!receipt.id)return res.status(503).json({stored:true})
  await put('sent/'+id+'.json',JSON.stringify({mailId:receipt.id,acceptedAt:new Date().toISOString()}),options).catch(()=>{})

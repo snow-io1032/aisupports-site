@@ -182,6 +182,7 @@ export default function SiteHeader() {
                   <div className="sub">
                     <Link href="/hokkaido-ai" onClick={() => setDdOpen(false)}>北海道のAI導入支援</Link><Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</Link>
                     <Link href={t.hrefServices} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</Link>
+                    <Link href="/fdm" onClick={() => setDdOpen(false)}>FDM（マーケティング部門のAI化）</Link>
                   </div>
                 </div>
                 <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>
@@ -246,6 +247,7 @@ export default function SiteHeader() {
           <div className="sub">
             <Link href="/hokkaido-ai" onClick={close}>北海道のAI導入支援</Link><Link href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</Link>
             <Link href={t.hrefServices} onClick={close}>{t.aiSearchShort}</Link>
+            <Link href="/fdm" onClick={close}>FDM（マーケティング部門のAI化）</Link>
           </div>
         </div>
         <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>

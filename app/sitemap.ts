@@ -14,6 +14,7 @@ type Freq = MetadataRoute.Sitemap[number]["changeFrequency"];
 // 導入事例は app/data/caseStudies.ts に追加すれば自動で載る。
 const pages: { path: string; priority: number; changeFrequency: Freq }[] = [
   { path: "/guide", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/fdm", priority: 0.9, changeFrequency: "monthly" },
   { path: "/hokkaido-ai", priority: 0.95, changeFrequency: "monthly" },
   { path: "/ai-consulting", priority: 0.8, changeFrequency: "monthly" },
   { path: "/ai-cost", priority: 0.8, changeFrequency: "monthly" },

@@ -3,9 +3,11 @@ const EN=root.lang==='en'
 const disposers=[]
 const watch=(observer,el)=>{observer.observe(el);disposers.push(()=>observer.disconnect())}
 const cases=(EN ? [["UI", "A button label", "“Get started” on the first screen of a scheduling tool.", "無料で始める", "If the first step is free, say so. Otherwise, use はじめる to avoid promising a free plan."], ["Website", "A landing page headline", "“Supercharge your workflow” for a tool that automates weekly reports.", "週次レポートを自動で作成", "Name the task a Japanese buyer can automate, so the benefit is clear at a glance."], ["Support", "A help article", "“Please reach out to us if you encounter any issues.”", "お困りの際はお問い合わせください。", "A short, polite invitation works well beside a support link."], ["Review", "A native language check", "A translated save button reads 保存することを実行します.", "保存", "Use a familiar two-character command. Check the same term in menus and confirmation messages."], ["Social", "A post for X", "A browser extension turns open tabs into a list of links.", "開きすぎたタブ、まとめて共有しませんか？", "Open with a familiar frustration, then show the feature in a short Japanese demo."], ["Launch", "A video introduction", "A meeting assistant creates a task list after each call.", "会議が終わると、担当者別のタスク一覧が完成。", "Start the Japanese video with the result, then show how to review the list."]] : [["建設", "外壁塗装の概算見積もり", "LINEで「120㎡だといくら？」と受信。仮の単価は1㎡あたり3,000円。", "概算 36万円（税別）", "返信案「120㎡なら概算で36万円です。現地確認後に正式なお見積もりをお送りします。」"], ["小売", "売上と粗利を見比べる", "売上は青果120万円、精肉85万円、惣菜45万円。粗利は順に24万、17万、18万円。", "惣菜の粗利率は40%", "青果・精肉は各20%。売上が最も小さい惣菜が、粗利額では精肉を1万円上回ります。"], ["製造", "不良の多い工程を探す", "検査記録では切削500件中5件、研磨400件中16件、組立300件中6件が不良。", "優先確認は研磨工程", "不良率は研磨4%、組立2%、切削1%。まず研磨の記録を設備別に確認しましょう。"], ["宿泊", "海外のお客様に返信する", "「Is there a shuttle from the station?」駅発の送迎は15時と17時の予約制。", "英語の返信案", "Our shuttle leaves the station at 3 pm and 5 pm. Which time would you like to reserve?"], ["物流", "出荷前に数量を照合", "注文数と準備数は、商品Aが12点と12点、Bが24点と20点、Cが16点と16点。", "商品Bが4点不足", "商品A・Cは一致。商品Bを4点追加してから、梱包前に再確認してください。"], ["農業", "音声メモを日誌にする", "「北の畑で朝7時から9時までじゃがいもを18箱収穫。明日は東の畑の草取り」", "収穫 18箱 ／ 作業 2時間", "今日　北の畑・じゃがいも収穫<br>明日　東の畑・除草"]])
-const slider=root.querySelector('#samples'),panel=slider.querySelector('.demo'),dots=slider.querySelector('.picks'),toggle=slider.querySelector('#toggle')
+const slider=root.querySelector('#samples'),panel=slider?.querySelector('.demo'),dots=slider?.querySelector('.picks'),toggle=slider?.querySelector('#toggle')
+let tick
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-let current=0,auto=!reduce,visible=false,tick,touch
+let current=0,auto=!reduce,visible=false,touch
+if(slider){
 dots.replaceChildren(...cases.map(([label],i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>manual(i);return b}))
 slider.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>manual(current+Number(b.dataset.move)))
 function schedule(){
@@ -33,6 +35,7 @@ panel.ontouchend=e=>{if(!touch)return;const dx=touch.clientX-e.changedTouches[0]
 watch(new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule()},{threshold:.25}),panel)
 document.addEventListener('visibilitychange',schedule)
 show(0)
+}
 const scenes=(EN ? [
 ['01 / LOCALIZATION','An app that feels<br>made for Japan.','We translate menus, onboarding and error messages from your language into Japanese, checking each line in context.'],
 ['02 / COMMERCE','Make buying<br>feel familiar.','We adapt product descriptions, checkout instructions and support copy to the way customers in Japan shop.'],
@@ -48,6 +51,7 @@ const scenes=(EN ? [
 ['06:00　AGRICULTURE','畑で話すだけで、<br>作業日誌に。','AIが音声メモを畑ごとに整理し、作業日誌を作成。<br>帰ってからの転記を減らし、翌日の準備に移れます。']])
 const q=x=>root.querySelector(x),tabs=[...root.querySelectorAll('.tabs button')],photos=root.querySelectorAll('.photo')
 let index=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
+if(tabs.length&&photos.length&&q('#worktitle')){
 function render(i){
 index=i;root.classList.toggle("paused",!playing)
 photos.forEach((p,j)=>{p.classList.toggle('active',i===j);tabs[j].setAttribute('aria-pressed',i===j)})
@@ -61,6 +65,7 @@ if(playing)timer=setTimeout(()=>render((index+1)%scenes.length),5800)}
 tabs.forEach((b,i)=>b.onclick=()=>render(i))
 q('#pause').onclick=()=>{playing=!playing;render(index)}
 render(0)
+}
 if(EN){
 q('#brief').onsubmit=async e=>{
 e.preventDefault()

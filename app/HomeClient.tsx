@@ -368,6 +368,47 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── Field scenes & samples (moved from top) ── */}
+      <section className="sec" id="field" aria-labelledby="field-h" style={{ paddingTop: 0 }}>
+        <div className="wrap">
+          <p className="kicker" data-r>Field</p>
+          <h2 className="h2" id="field-h" data-lines><span className="ln">現場に入って、</span><span className="ln">仕組みまで作る。</span></h2>
+          <p className="p-lead" data-r>無料点検で見えた課題を起点に、業務フローを現場に合わせて構築します。</p>
+          <div className="vgrid">
+            <div className="v" data-r><span className="n">01</span><h3>オフィス</h3><p>現場に入って、仕組みまで作る。無料点検で見えた課題を起点に、業務フローを現場に合わせて構築します。</p></div>
+            <div className="v" data-r><span className="n">02</span><h3>売場</h3><p>集計を任せて、売場に立つ。AIが昨日の売上と粗利の変化を整理。店長は、今日の売場づくりに集中できます。</p></div>
+            <div className="v" data-r><span className="n">03</span><h3>建設現場</h3><p>現場にいても、見積もりは進む。AIが依頼内容を読み取り、概算を下書き。担当者は現場で確認し、お客様に返答できます。</p></div>
+            <div className="v" data-r><span className="n">04</span><h3>会議</h3><p>記録はAIに。対話は、人に。会議の内容から、決定事項と次の担当をAIが整理。顔を上げて、仲間のアイデアに耳を傾けられます。</p></div>
+            <div className="v" data-r><span className="n">05</span><h3>製造</h3><p>検査記録から、不良の傾向を。AIが工程別に不良の種類と件数を集計。品質担当者は、増加した工程から原因を調べられます。</p></div>
+            <div className="v" data-r><span className="n">06</span><h3>宿泊</h3><p>言葉の壁を越えて、お迎えを。AIが海外からの問い合わせを翻訳し、返信を下書き。スタッフは送迎時刻や予約内容を確認して送信できます。</p></div>
+            <div className="v" data-r><span className="n">07</span><h3>物流</h3><p>出荷の前に、差異を見つける。AIが注文書と出荷リストを照合。品番や数量が合わない行から、優先して確認できます。</p></div>
+            <div className="v" data-r><span className="n">08</span><h3>農業</h3><p>畑で話すだけで、作業日誌に。AIが音声メモを畑ごとに整理し、作業日誌を作成。帰ってからの転記を減らし、翌日の準備に移れます。</p></div>
+          </div>
+          <h3 data-r style={{ marginTop: 56 }}>業種別の体験デモ（SAMPLE DATA）</h3>
+          <div className="capgrid">
+            <div className="cap" data-r><span className="n">建設</span><h3>外壁塗装の概算見積もり</h3><p>LINEで「120㎡だといくら？」と受信。仮の単価は1㎡あたり3,000円。概算 36万円（税別）。返信案「120㎡なら概算で36万円です。現地確認後に正式なお見積もりをお送りします。」</p></div>
+            <div className="cap" data-r><span className="n">小売</span><h3>売上と粗利を見比べる</h3><p>売上は青果120万円、精肉85万円、惣菜45万円。粗利は順に24万、17万、18万円。惣菜の粗利率は40%。青果・精肉は各20%。売上が最も小さい惣菜が、粗利額では精肉を1万円上回ります。</p></div>
+            <div className="cap" data-r><span className="n">製造</span><h3>不良の多い工程を探す</h3><p>検査記録では切削500件中5件、研磨400件中16件、組立300件中6件が不良。優先確認は研磨工程。不良率は研磨4%、組立2%、切削1%。まず研磨の記録を設備別に確認しましょう。</p></div>
+            <div className="cap" data-r><span className="n">宿泊</span><h3>海外のお客様に返信する</h3><p>「Is there a shuttle from the station?」駅発の送迎は15時と17時の予約制。英語の返信案：Our shuttle leaves the station at 3 pm and 5 pm. Which time would you like to reserve?</p></div>
+            <div className="cap" data-r><span className="n">物流</span><h3>出荷前に数量を照合</h3><p>注文数と準備数は、商品Aが12点と12点、Bが24点と20点、Cが16点と16点。商品Bが4点不足。商品A・Cは一致。商品Bを4点追加してから、梱包前に再確認してください。</p></div>
+            <div className="cap" data-r><span className="n">農業</span><h3>音声メモを日誌にする</h3><p>「北の畑で朝7時から9時までじゃがいもを18箱収穫。明日は東の畑の草取り」収穫 18箱 ／ 作業 2時間。今日　北の畑・じゃがいも収穫、明日　東の畑・除草。</p></div>
+          </div>
+          <nav aria-label="AI導入ガイド" data-r style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: "12px 28px" }}>
+            <Link className="tlink" href="/#profit-watch">無料点検</Link>
+            <Link className="tlink" href="/ai-cost">費用</Link>
+            <Link className="tlink" href="/ai-agent">AIエージェント</Link>
+            <Link className="tlink" href="/retail-ai">小売・スーパー</Link>
+            <Link className="tlink" href="/manufacturing-ai">製造業</Link>
+            <Link className="tlink" href="/ai-faq">よくある質問</Link>
+          </nav>
+          <div data-r style={{ marginTop: 28 }}><Link className="tlink" href="/ai-consulting">無料点検のあとは、月額支援で業務フローごと構築します　導入手順・費用 <span aria-hidden="true">→</span></Link></div>
+          <div data-r style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: "12px 28px" }}>
+            <a className="tlink" href="#contact">無料で相談する <span aria-hidden="true">→</span></a>
+            <Link className="tlink" href="/#profit-watch">無料点検から始める <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── Services ── */}
       <section className="sec" id="services" aria-labelledby="s-h" style={{ paddingTop: 0 }}>
         <div className="wrap">

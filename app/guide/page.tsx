@@ -22,19 +22,17 @@ const jsonLdFaq = {
   })),
 };
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ type?: string }>;
-}) {
-  const { type } = await searchParams;
+// output: "export"（静的出力）のため、searchParamsはサーバーで読まない。
+// ?type=profit-watch の判定はHomeClient（クライアント側）が
+// window.location.search から行う。
+export default function Page() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
       />
-      <HomeClient initialProfitWatch={type === "profit-watch"} />
+      <HomeClient />
     </>
   );
 }

@@ -9,29 +9,29 @@ import Motion from "./components/Motion";
 // 各ページの metadata で alternates.canonical を個別に設定する。
 export const metadata: Metadata = {
   metadataBase: new URL("https://aisupports.cc"),
-  title: "札幌・北海道の中小企業向けAI導入支援｜AIエージェント・業務自動化 - AISupports",
+  title: "過払い・未収金チェック（Profit Watch）｜小売の利益漏れを無料点検 - AISupports",
   description:
-    "札幌を拠点に、北海道の中小企業・地域企業へAI導入を支援。LINE・Gmail・Excelなど今のツールのまま、問い合わせ対応や見積もり作成をAIエージェントで自動化します。まず1つの業務を無料で自動化し、効果を数字で確かめてから進められます。",
+    "知らないうちに失っている利益を、見つけます。仕入単価の相違や二重請求の疑いを、請求明細と合意単価表から無料で点検。見つからなければ費用なし、回収できた分だけ成功報酬10〜20%。現場に入って仕組みまで作る支援も行います。",
   keywords: [
-    "AI導入", "業務自動化", "DX支援", "AIエージェント", "北海道",
-    "中小企業DX", "ノーコード", "Dify", "LINE API", "業務効率化",
+    "過払い", "未収金", "仕入単価照合", "二重請求", "小売DX", "利益漏れ",
+    "AI導入", "業務自動化", "AIエージェント", "北海道", "中小企業DX",
   ],
   authors: [{ name: "AISupports" }],
   robots: "index, follow",
   openGraph: {
     type: "website",
     url: "https://aisupports.cc",
-    title: "札幌・北海道の中小企業向けAI導入支援｜AIエージェント・業務自動化 - AISupports",
+    title: "過払い・未収金チェック（Profit Watch）｜小売の利益漏れを無料点検 - AISupports",
     description:
-      "札幌を拠点に、北海道の中小企業・地域企業へAI導入を支援。まず1つの業務を無料で自動化し、効果を数字で確かめてから進められます。",
+      "知らないうちに失っている利益を、見つけます。仕入単価の相違や二重請求の疑いを無料で点検。見つからなければ費用なし、回収できた分だけ成功報酬10〜20%。",
     siteName: "AISupports",
     locale: "ja_JP",
   },
   twitter: {
     card: "summary_large_image",
-    title: "札幌・北海道の中小企業向けAI導入支援｜AIエージェント・業務自動化 - AISupports",
+    title: "過払い・未収金チェック（Profit Watch）｜小売の利益漏れを無料点検 - AISupports",
     description:
-      "札幌を拠点に、北海道の中小企業・地域企業へAI導入を支援。まず1つの業務を無料で自動化し、効果を数字で確かめてから進められます。",
+      "知らないうちに失っている利益を、見つけます。仕入単価の相違や二重請求の疑いを無料で点検。見つからなければ費用なし、回収できた分だけ成功報酬10〜20%。",
   },
   icons: {
     icon: "/ais-brand.png",
@@ -62,11 +62,11 @@ const jsonLdOrg = {
   "name": "AISupports",
   "alternateName": "MLMAgency",
   "url": "https://aisupports.cc",
-  "description": "中小企業・地域企業向けAI・DX支援。AIエージェント・業務自動化と、AI検索・集客サイト構築の2つに絞って提供。北海道全域対応。",
+  "description": "過払い・未収金チェックと、現場の業務フロー構築・AIエージェント業務自動化。中小企業・地域企業向けに北海道全域で提供。",
 
   "address": postalAddress,
   "areaServed": "北海道",
-  "serviceType": ["AIエージェント開発", "業務自動化", "AI検索・集客サイト構築", "ECサイト構築"],
+  "serviceType": ["過払い・未収金チェック", "仕入単価照合", "業務フロー構築", "AIエージェント開発", "業務自動化"],
 };
 
 const jsonLdLocal = {
@@ -74,7 +74,7 @@ const jsonLdLocal = {
   "@type": "ProfessionalService",
   "name": "AISupports",
   "url": "https://aisupports.cc",
-  "description": "札幌を拠点に、中小企業・地域企業へAIエージェント・業務自動化とAI検索・集客サイト構築を提供。",
+  "description": "札幌を拠点に、小売・地域企業へ過払い・未収金チェックと、現場の業務フロー構築・AIエージェント業務自動化を提供。",
 
   "address": postalAddress,
   "areaServed": ["北海道", "札幌市"],

@@ -28,7 +28,7 @@ export default function DemoVideo() {
     }
     setState("loading");
     try {
-      const res = await fetch("/profit-watch-demo-v2.mp4.b64");
+      const res = await fetch("/profit-watch-demo-v6.mp4.b64");
       if (!res.ok) throw new Error(String(res.status));
       const b64 = (await res.text()).replace(/\s/g, "");
       const bin = atob(b64);
@@ -65,7 +65,7 @@ export default function DemoVideo() {
         <h2 className="h2">ファイルを置くだけで、<span className="ln">払い過ぎが見える。</span></h2>
         <p className="p-lead">
           請求明細と合意単価を照合し、単価の相違と二重請求の疑いを金額と根拠つきで出します。
-          実際の操作を69秒の動画でご覧ください。
+          実際の操作を62秒の動画でご覧ください。
         </p>
         <div style={{ position: "relative", marginTop: 36, borderRadius: 24, overflow: "hidden", background: "#081c3c", aspectRatio: "16 / 9" }}>
           <video
@@ -94,7 +94,7 @@ export default function DemoVideo() {
                 display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, paddingLeft: 6,
                 boxShadow: "0 10px 34px rgba(8,28,60,0.45)", textShadow: "none",
               }}>▶</span>
-              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "実演動画を見る（69秒）"}
+              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "実演動画を見る（62秒）"}
             </button>
           )}
         </div>

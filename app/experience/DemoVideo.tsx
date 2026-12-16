@@ -82,7 +82,8 @@ export default function DemoVideo() {
               onClick={loadAndPlay}
               style={{
                 position: "absolute", inset: 0, width: "100%", height: "100%",
-                background: "linear-gradient(125deg,#081c3c,#103596)", color: "#fff",
+                background: "linear-gradient(rgba(8,28,60,0.18),rgba(8,28,60,0.42)), url(/profit-watch-demo-poster.svg) center / cover no-repeat", color: "#fff",
+                textShadow: "0 2px 14px rgba(8,28,60,0.85)",
                 border: 0, cursor: "pointer", font: "inherit", fontWeight: 700,
                 fontSize: "clamp(18px,2.4vw,28px)", display: "flex",
                 flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 14,
@@ -91,6 +92,7 @@ export default function DemoVideo() {
               <span aria-hidden="true" style={{
                 width: 76, height: 76, borderRadius: "50%", background: "#fff", color: "#103596",
                 display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, paddingLeft: 6,
+                boxShadow: "0 10px 34px rgba(8,28,60,0.45)", textShadow: "none",
               }}>▶</span>
               {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "実演動画を見る（69秒）"}
             </button>

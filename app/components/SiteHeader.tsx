@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export function BrandMark() {
@@ -152,19 +151,19 @@ export default function SiteHeader() {
   },[pathname])
   if(isEn) return <>
     <header className="hdr solid"><div className="hdr-in">
-      <Link className="brand" href="/en"><BrandMark/><span className="brand-name">AISupports</span></Link>
+      <a className="brand" href="/en"><BrandMark/><span className="brand-name">AISupports</span></a>
       <nav className="gnav" aria-label="Main menu"><a href="#work">Services</a><a href="#samples">Examples</a></nav>
-      <div style={{display:"flex",alignItems:"center",gap:14,fontSize:13}}><Link href="/">JA</Link><b>EN</b><a href="#demo">Contact</a></div>
+      <div style={{display:"flex",alignItems:"center",gap:14,fontSize:13}}><a href="/">JA</a><b>EN</b><a href="#demo">Contact</a></div>
     </div></header><div className="hdr-spacer" aria-hidden="true" />
     </>
   return (
     <>
       <header className={`hdr${solid || menuOpen ? " solid" : ""}`}>
         <div className="hdr-in">
-          <Link href="/" className="brand" aria-label={t.brandAria}>
+          <a href="/" className="brand" aria-label={t.brandAria}>
             <BrandMark />
             <span className="brand-name">AISupports</span>
-          </Link>
+          </a>
 
           <nav className="gnav" aria-label={t.navAria}>
             <div className="dd" ref={ddRef}>
@@ -180,9 +179,9 @@ export default function SiteHeader() {
                     {t.core}<span className="car-r" aria-hidden="true" />
                   </button>
                   <div className="sub">
-                    <Link href="/hokkaido-ai" onClick={() => setDdOpen(false)}>北海道のAI導入支援</Link><Link href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</Link>
-                    <Link href={t.hrefServices} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</Link>
-                    <Link href="/fdm" onClick={() => setDdOpen(false)}>FDM（マーケティング部門のAI化）</Link>
+                    <a href="/hokkaido-ai" onClick={() => setDdOpen(false)}>北海道のAI導入支援</a><a href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</a>
+                    <a href={t.hrefServices} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</a>
+                    <a href="/fdm" onClick={() => setDdOpen(false)}>FDM（マーケティング部門のAI化）</a>
                   </div>
                 </div>
                 <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>
@@ -193,8 +192,8 @@ export default function SiteHeader() {
                   </button>
                   <div className="sub">
                     <a href="https://aisupports.cc/meo">{t.meoShort}</a>
-                    <Link href="/retail-profit-analytics" onClick={() => setDdOpen(false)}>{t.plShort}</Link>
-                    <Link href="/real-estate" onClick={() => setDdOpen(false)}>{t.realEstateShort}</Link>
+                    <a href="/retail-profit-analytics" onClick={() => setDdOpen(false)}>{t.plShort}</a>
+                    <a href="/real-estate" onClick={() => setDdOpen(false)}>{t.realEstateShort}</a>
                     <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">{t.subsidyShort} ↗</a>
                     <a href="https://dubai.aisupports.cc" target="_blank" rel="noopener noreferrer">{t.dubaiShort} ↗</a>
                     <a href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer">{t.remokitaShort} ↗</a>
@@ -212,22 +211,22 @@ export default function SiteHeader() {
                 </div>
               </div>
             </div>
-            <Link href={t.hrefResults}>{t.results}</Link>
-            <Link href={t.hrefProcess}>{t.process}</Link>
-            <Link href="/magazine">{t.magazine}</Link>
-            <Link href={t.hrefContact}>{t.contact}</Link>
+            <a href={t.hrefResults}>{t.results}</a>
+            <a href={t.hrefProcess}>{t.process}</a>
+            <a href="/magazine">{t.magazine}</a>
+            <a href={t.hrefContact}>{t.contact}</a>
           </nav>
 
           <div className="lang-sw" role="group" aria-label="Language / 言語">
-            <Link href="/" className={isEn ? undefined : "on"} aria-current={!isEn ? "true" : undefined}>
+            <a href="/" className={isEn ? undefined : "on"} aria-current={!isEn ? "true" : undefined}>
               JA
-            </Link>
-            <Link href="/en" className={isEn ? "on" : undefined} aria-current={isEn ? "true" : undefined}>
+            </a>
+            <a href="/en" className={isEn ? "on" : undefined} aria-current={isEn ? "true" : undefined}>
               EN
-            </Link>
+            </a>
           </div>
 
-          <Link className="btn btn-ink" href={t.hrefContact}>{t.freeConsult}</Link>
+          <a className="btn btn-ink" href={t.hrefContact}>{t.freeConsult}</a>
           <button ref={menuBtnRef} className="menu-btn" type="button"
             aria-label={menuOpen ? t.closeMenu : t.openMenu}
             aria-controls="site-mobile-menu" aria-expanded={menuOpen}
@@ -238,16 +237,16 @@ export default function SiteHeader() {
       </header>
 
       <div id="site-mobile-menu" className="menu-panel" hidden={!menuOpen}>
-        <Link href={t.hrefServices} onClick={close}>{t.services}</Link>
+        <a href={t.hrefServices} onClick={close}>{t.services}</a>
         <div className={`catrow${catOpen === "ai" ? " open" : ""}`}>
           <button type="button" className="catbtn" aria-expanded={catOpen === "ai"}
             onClick={() => setCatOpen(catOpen === "ai" ? null : "ai")}>
             {t.core}<span className="car-r" aria-hidden="true" />
           </button>
           <div className="sub">
-            <Link href="/hokkaido-ai" onClick={close}>北海道のAI導入支援</Link><Link href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</Link>
-            <Link href={t.hrefServices} onClick={close}>{t.aiSearchShort}</Link>
-            <Link href="/fdm" onClick={close}>FDM（マーケティング部門のAI化）</Link>
+            <a href="/hokkaido-ai" onClick={close}>北海道のAI導入支援</a><a href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</a>
+            <a href={t.hrefServices} onClick={close}>{t.aiSearchShort}</a>
+            <a href="/fdm" onClick={close}>FDM（マーケティング部門のAI化）</a>
           </div>
         </div>
         <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>
@@ -257,8 +256,8 @@ export default function SiteHeader() {
           </button>
           <div className="sub">
             <a href="https://aisupports.cc/meo" onClick={close}>{t.meoShort}</a>
-            <Link href="/retail-profit-analytics" onClick={close}>{t.plShort}</Link>
-            <Link href="/real-estate" onClick={close}>{t.realEstateShort}</Link>
+            <a href="/retail-profit-analytics" onClick={close}>{t.plShort}</a>
+            <a href="/real-estate" onClick={close}>{t.realEstateShort}</a>
             <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer" onClick={close}>{t.subsidyShort} ↗</a>
             <a href="https://dubai.aisupports.cc" target="_blank" rel="noopener noreferrer" onClick={close}>{t.dubaiShort} ↗</a>
             <a href="https://remote.aisupports.cc" target="_blank" rel="noopener noreferrer" onClick={close}>{t.remokitaShort} ↗</a>
@@ -273,11 +272,11 @@ export default function SiteHeader() {
             <a href="/tools/meishi-bg" onClick={close}>{t.meishiShort}</a>
           </div>
         </div>
-        <Link href={t.hrefResults} onClick={close}>{t.results}</Link>
-        <Link href={t.hrefProcess} onClick={close}>{t.process}</Link>
-        <Link href="/magazine" onClick={close}>{t.magazine}</Link>
-        <Link href={t.hrefContact} onClick={close}>{t.contact}</Link>
-        <Link className="btn btn-ink" href={t.hrefContact} onClick={close}>{t.bookConsult}</Link>
+        <a href={t.hrefResults} onClick={close}>{t.results}</a>
+        <a href={t.hrefProcess} onClick={close}>{t.process}</a>
+        <a href="/magazine" onClick={close}>{t.magazine}</a>
+        <a href={t.hrefContact} onClick={close}>{t.contact}</a>
+        <a className="btn btn-ink" href={t.hrefContact} onClick={close}>{t.bookConsult}</a>
       </div>
       <div className="hdr-spacer" aria-hidden="true" />
     </>

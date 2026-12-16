@@ -46,7 +46,7 @@ function ensureLibs() {
       if (!w.gsap || !w.ScrollTrigger) throw new Error("gsap missing");
       w.gsap.registerPlugin(w.ScrollTrigger);
       if (w.Lenis && !w.__lenis) {
-        const lenis = new w.Lenis({ lerp: 0.09, anchors: true });
+        const lenis = new w.Lenis({ lerp: 0.09, anchors: false });
         w.__lenis = lenis;
         lenis.on("scroll", () => w.ScrollTrigger!.update());
         w.gsap.ticker.add((t) => lenis.raf(t * 1000));

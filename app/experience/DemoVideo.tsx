@@ -5,15 +5,15 @@ import { useRef, useState } from "react";
 const cards = [
   {
     title: "いくらかかるのか",
-    body: "まずは無料点検から。仕入先1社分・1ヶ月分を点検し、要確認金額と根拠を報告します。費用が発生する段階へ進む場合は、事前に金額と範囲をご相談のうえで決めます。",
+    body: "無料点検は仕入先1社分・1ヶ月分まで。見つからなければ費用はかかりません。実際に回収・相殺できた金額が出た場合のみ、その10〜20%を成功報酬とします。点検の範囲と成功報酬の割合は、ファイルを預かる前に決めます。",
   },
   {
     title: "用意するファイルは2つ",
-    body: "請求明細と、合意単価が分かるものの2つだけです。今あるExcel・CSVをそのまま使えます。会社名・仕入先名は匿名化でき、個人名・電話番号・口座情報は不要です。",
+    body: "①仕入先1社分・1ヶ月分の請求明細（Excel・CSV、そのままの形で可）②合意単価が分かるもの（単価表、なければ発注書・見積書・単価改定通知の写し）。会社名・仕入先名は匿名化でき、個人名・電話番号・口座情報は不要です。整える作業はこちらで行います。",
   },
   {
     title: "セキュリティ",
-    body: "お預かりしたデータは点検目的以外に使わず、学習にも使いません。照合はブラウザ内処理で行い、ファイルを外部へ送信しません。",
+    body: "預かったデータは点検目的以外に使わず、学習にも使いません。報告後は削除できます。まずは匿名化した1社分・1ヶ月分だけで始められます。",
   },
 ];
 
@@ -38,8 +38,21 @@ export default function DemoVideo() {
       const v = videoRef.current;
       if (!v) return;
       v.src = url;
+      v.load();
+      // 再生可能になるまで待ってから再生する。自動再生が止められた場合も、
+      // 標準コントロールを出したままにして、利用者がその場で再生できるようにする。
+      await new Promise<void>((resolve) => {
+        const done = () => resolve();
+        v.addEventListener("canplay", done, { once: true });
+        v.addEventListener("loadedmetadata", done, { once: true });
+        window.setTimeout(done, 10000);
+      });
       setState("ready");
-      await v.play();
+      try {
+        await v.play();
+      } catch {
+        // コントロール表示済みのため、ここではエラー画面に戻さない。
+      }
     } catch {
       setState("error");
     }

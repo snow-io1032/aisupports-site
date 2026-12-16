@@ -40,7 +40,7 @@ function Counter({ to }: { to: number }) {
    ══════════════════════════════════════════════════════════════ */
 type FormStatus = "idle" | "sending" | "success" | "error";
 
-function ContactForm() {
+function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState<string>("送信に失敗しました。時間をおいて再度お試しください。");
   const [agreed, setAgreed] = useState(false);
@@ -85,21 +85,31 @@ function ContactForm() {
       <div className="done" role="status">
         <div className="ic" aria-hidden="true">✓</div>
         <h3>送信しました</h3>
-        <p>内容を確認次第、見積もりと実行提案書をお送りします。<br />通常1〜2営業日以内にご連絡いたします。</p>
+        {profitWatch ? (
+          <p>点検できる形かどうかを確認し、データの渡し方を含めて通常1〜2営業日以内にご連絡します。<br />請求明細は、ご案内するまでは送らないでください。</p>
+        ) : (
+          <p>内容を確認次第、見積もりと実行提案書をお送りします。<br />通常1〜2営業日以内にご連絡いたします。</p>
+        )}
       </div>
     );
   }
 
   return (
     <form onSubmit={handleSubmit} ref={formRef} noValidate={false}>
+      {profitWatch && <input type="hidden" name="type" value="profit-watch" />}
+      {profitWatch && <input type="hidden" name="_subject" value="無料点検の相談（Profit Watch）" />}
       <div className="frow">
         <div className="field">
-          <label htmlFor="f-company">企業名<span className="req">必須</span></label>
-          <input id="f-company" name="company" type="text" placeholder="株式会社〇〇" autoComplete="organization" required />
+          <label htmlFor="f-company">企業名{profitWatch
+            ? <span className="req" style={{ color: "var(--mute)" }}>任意・匿名可</span>
+            : <span className="req">必須</span>}</label>
+          <input id="f-company" name="company" type="text" placeholder={profitWatch ? "匿名でも構いません" : "株式会社〇〇"} autoComplete="organization" required={!profitWatch} />
         </div>
         <div className="field">
-          <label htmlFor="f-name">担当者名<span className="req">必須</span></label>
-          <input id="f-name" name="name" type="text" placeholder="山田 太郎" autoComplete="name" required />
+          <label htmlFor="f-name">担当者名{profitWatch
+            ? <span className="req" style={{ color: "var(--mute)" }}>任意</span>
+            : <span className="req">必須</span>}</label>
+          <input id="f-name" name="name" type="text" placeholder="山田 太郎" autoComplete="name" required={!profitWatch} />
         </div>
       </div>
       <div className="field">
@@ -107,14 +117,18 @@ function ContactForm() {
         <input id="f-email" name="email" type="email" placeholder="yamada@company.co.jp" autoComplete="email" required />
       </div>
       <div className="field">
-        <label htmlFor="f-message">お問い合わせ内容<span className="req">必須</span></label>
-        <textarea id="f-message" name="message" rows={5} placeholder="現在の課題や自動化したい業務、ご要望などをご記入ください。" required />
+        <label htmlFor="f-message">{profitWatch ? "相談内容" : "お問い合わせ内容"}<span className="req">必須</span></label>
+        <textarea id="f-message" name="message" rows={5} required
+          placeholder="現在の課題や自動化したい業務、ご要望などをご記入ください。"
+          defaultValue={profitWatch ? "無料点検を相談したいです。\n・業種／店舗数：\n・請求明細の形式（Excel／CSV／紙・PDFなど）：\n・合意単価が分かるもの（単価表／発注書／見積書／単価改定通知など）：" : undefined} />
       </div>
+      {!profitWatch && (
       <div className="field">
         <label htmlFor="f-file">ファイル共有URL<span className="req" style={{ color: "var(--mute)" }}>任意 — Google DriveやDropboxのリンク</span></label>
         <input id="f-file" name="fileUrl" type="url" placeholder="https://drive.google.com/..." />
         <p className="field-note">※ Google Driveの場合は「リンクを知っている全員が閲覧可能」に設定してからURLを貼り付けてください。</p>
       </div>
+      )}
       <div className="agree">
         <input type="checkbox" id="privacy-agree" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
         <label htmlFor="privacy-agree">
@@ -124,9 +138,11 @@ function ContactForm() {
       {submitAttempted && !agreed && <p className="agree-err" role="alert">プライバシーポリシーへの同意が必要です</p>}
       {status === "error" && <div className="form-error" role="alert">{errorMsg}</div>}
       <button type="submit" className={`btn btn-ink submit${!agreed ? " off" : ""}`} disabled={status === "sending"}>
-        {status === "sending" ? <><span className="spinner" aria-hidden="true" />送信中…</> : "相談・見積もり依頼を送る"}
+        {status === "sending" ? <><span className="spinner" aria-hidden="true" />送信中…</> : profitWatch ? "無料点検の相談を送る" : "相談・見積もり依頼を送る"}
       </button>
-      <p className="form-note">課題のデータをGoogle Driveで共有いただければ、現状分析と改善提案書を無料でお送りします。</p>
+      <p className="form-note">{profitWatch
+        ? "最初の相談では、請求明細は送らないでください。データの渡し方は、こちらから安全な方法をご案内します。"
+        : "課題のデータをGoogle Driveで共有いただければ、現状分析と改善提案書を無料でお送りします。"}</p>
     </form>
   );
 }
@@ -224,6 +240,12 @@ const stats = [
    ══════════════════════════════════════════════════════════════ */
 export default function HomePage() {
   const latest = magazineIssues[0];
+  const [profitWatch, setProfitWatch] = useState(false);
+  useLayoutEffect(() => {
+    if (new URLSearchParams(window.location.search).get("type") === "profit-watch") {
+      setProfitWatch(true);
+    }
+  }, []);
   return (
     <main id="top">
       <h1 style={{padding:"60px 6% 16px",textAlign:"center",fontSize:"clamp(28px,4vw,52px)"}}>AI導入の実績と進め方</h1>
@@ -507,13 +529,25 @@ export default function HomePage() {
       <section className="sec contact" id="contact" aria-labelledby="c-h">
         <div className="wrap">
           <p className="kicker" data-r>Contact</p>
-          <h2 className="h2" id="c-h" data-lines><span className="ln">まずは、</span><span className="ln">現場の話を聞かせてください。</span></h2>
-          <p className="p-lead" data-r>「どこから手をつければいいか分からない」という段階から相談できます。課題のExcelやデータを送っていただければ、現状分析と具体的な実行提案書を無料でお送りします。</p>
-          <ul className="cpts" data-r>
-            <li>無料ヒアリング・提案書対応</li><li>北海道全域対応可能</li><li>ファイル送付で即見積もり</li><li>実績ベースの具体的提案</li>
-          </ul>
+          {profitWatch ? (
+            <>
+              <h2 className="h2" id="c-h" data-lines><span className="ln">無料点検の相談</span></h2>
+              <p className="p-lead" data-r>最初の相談では、請求明細は送らないでください。点検できる形かどうかを先に確認し、データの渡し方はこちらから安全な方法をご案内します。会社名・仕入先名は匿名化できます。</p>
+              <ul className="cpts" data-r>
+                <li>見つからなければ費用なし</li><li>会社名・仕入先名は匿名化可</li><li>個人名・電話番号・口座情報は不要</li><li>回収できた分だけ成功報酬</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <h2 className="h2" id="c-h" data-lines><span className="ln">まずは、</span><span className="ln">現場の話を聞かせてください。</span></h2>
+              <p className="p-lead" data-r>「どこから手をつければいいか分からない」という段階から相談できます。課題のExcelやデータを送っていただければ、現状分析と具体的な実行提案書を無料でお送りします。</p>
+              <ul className="cpts" data-r>
+                <li>無料ヒアリング・提案書対応</li><li>北海道全域対応可能</li><li>ファイル送付で即見積もり</li><li>実績ベースの具体的提案</li>
+              </ul>
+            </>
+          )}
           <div className="cbox" data-r>
-            <ContactForm />
+            <ContactForm profitWatch={profitWatch} />
           </div>
         </div>
       </section>

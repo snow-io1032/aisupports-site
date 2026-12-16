@@ -38,7 +38,7 @@ const scenes=(EN ? [
 ['02 / COMMERCE','Make buying<br>feel familiar.','We adapt product descriptions, checkout instructions and support copy to the way customers in Japan shop.'],
 ['03 / NATIVE REVIEW','Clear instructions.<br>Even on the go.','A native Japanese reviewer checks technical terms, tone and button labels against your product screens.'],
 ['04 / SOCIAL MEDIA','Meet your first<br>Japanese users.','We write and share Japanese social posts that show your product in action, with examples that fit local audiences.']] : [
-['08:30　OFFICE','AIで、働き方を<br>変えよう。','朝のメール整理はAIに。<br>一日の始まりを、お客様への提案に。'],
+['08:30　OFFICE','現場に入って、<br>仕組みまで作る。','無料点検で見えた課題を起点に、<br>業務フローを現場に合わせて構築します。'],
 ['10:00　RETAIL','集計を任せて、<br>売場に立つ。','AIが昨日の売上と粗利の変化を整理。<br>店長は、今日の売場づくりに集中できます。'],
 ['13:30　CONSTRUCTION','現場にいても、<br>見積もりは進む。','AIが依頼内容を読み取り、概算を下書き。<br>担当者は現場で確認し、お客様に返答できます。'],
 ['16:00　TEAM','記録はAIに。<br>対話は、人に。','会議の内容から、決定事項と次の担当をAIが整理。<br>顔を上げて、仲間のアイデアに耳を傾けられます。'],
@@ -80,7 +80,7 @@ try{
 finally{btn.disabled=false}
 }
 
-}else{
+}else if(q('#draftForm')){
 const form=q('#draftForm'),send=form.querySelector('button'),msg=q('#msg'),fields=q('#fields')
 const contact=q('#proposalContact'),ask=q('#requestEngineer'),status=q('#requestResult')
 let proposalId=''

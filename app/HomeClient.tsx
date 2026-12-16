@@ -238,9 +238,9 @@ const stats = [
 /* ══════════════════════════════════════════════════════════════
    Page
    ══════════════════════════════════════════════════════════════ */
-export default function HomePage() {
+export default function HomePage({ initialProfitWatch = false }: { initialProfitWatch?: boolean }) {
   const latest = magazineIssues[0];
-  const [profitWatch, setProfitWatch] = useState(false);
+  const [profitWatch, setProfitWatch] = useState(initialProfitWatch);
   useLayoutEffect(() => {
     if (new URLSearchParams(window.location.search).get("type") === "profit-watch") {
       setProfitWatch(true);

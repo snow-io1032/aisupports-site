@@ -22,14 +22,19 @@ const jsonLdFaq = {
   })),
 };
 
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ type?: string }>;
+}) {
+  const { type } = await searchParams;
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
       />
-      <HomeClient />
+      <HomeClient initialProfitWatch={type === "profit-watch"} />
     </>
   );
 }

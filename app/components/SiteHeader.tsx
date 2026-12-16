@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export function BrandMark() {
-  return <span aria-hidden="true" style={{display:"inline-block",flexShrink:0,width:34,height:34,background:"url(/ais-brand.png) center 62% / 56px auto no-repeat"}} />;
+  return <span aria-hidden="true" style={{display:"inline-block",flexShrink:0,width:34,height:34,background:"url(/ais-brand.svg) center 62% / 56px auto no-repeat"}} />;
 }
 
 export default function SiteHeader() {

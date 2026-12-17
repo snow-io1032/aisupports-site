@@ -3,14 +3,14 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "FDM（マーケティング部門のAIエージェント化）｜札幌企業向け - AISupports",
   description:
-    "FDMは、会社のマーケティング部門に入り込み、AIエージェントで仕事の仕組みそのものを作り替えるマーケターです。広告・LP・SNS・CRM・レポートの定型業務を分解し、その会社が使うAIを駆使して仕組みを作り、社内の人が回せる形にして渡します。札幌企業向け。1業務の仕組み構築55,000円から、月額支援49,800円から。",
+    "FDMは、会社のマーケティング部門に入り込み、AIエージェントで仕事の仕組みそのものを作り替えるマーケターです。広告・LP・SNS・CRM・レポートの定型業務を分解し、その会社が使うAIを駆使して仕組みを作り、社内の人が回せる形にして渡します。札幌企業向け。1業務の仕組み構築50,000円から、月額支援49,800円から。",
   alternates: { canonical: "/fdm" },
   openGraph: {
     type: "website",
     url: "https://aisupports.cc/fdm",
     title: "FDM（マーケティング部門のAIエージェント化）｜札幌企業向け - AISupports",
     description:
-      "広告・LP・SNS・CRM・レポートの定型業務をAIエージェント化し、社内で回る仕組みにして渡します。1業務55,000円から、月額支援49,800円から。",
+      "広告・LP・SNS・CRM・レポートの定型業務をAIエージェント化し、社内で回る仕組みにして渡します。1業務50,000円から、月額支援49,800円から。",
     siteName: "AISupports",
     locale: "ja_JP",
   },
@@ -98,7 +98,7 @@ export default function Page() {
               <span className="n">01</span>
               <h3>1業務の仕組み構築<small>入口</small></h3>
               <div>
-                <p><strong>55,000円から</strong>（税別）</p>
+                <p><strong>50,000円から</strong>（税別）</p>
                 <ul className="svc-points">
                   <li>対象は1業務。範囲を先に決めてから作ります</li>
                   <li>その会社が使うAIで構築します</li>

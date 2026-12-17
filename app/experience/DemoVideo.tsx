@@ -4,16 +4,16 @@ import { useRef, useState } from "react";
 // 動画ファイルはテキスト形式で配信し、ブラウザ内で復元して再生する。
 const cards = [
   {
-    title: "いくらかかるのか",
-    body: "無料点検は仕入先1社分・1ヶ月分まで。見つからなければ費用はかかりません。実際に回収・相殺できた場合の条件は、個別にご相談のうえ、契約書で定めます。※3ヶ月分の照合をご希望の場合は、有料プランをご案内します。",
+    title: "入口は1業務から",
+    body: "公式SNSを統一し投稿の仕組みを作ります。基本50,000円・お届け14日。アカウント棚卸し、統一プロフィール、投稿の型、AI運用設計まで納品します。",
   },
   {
-    title: "用意するファイルは2つ",
-    body: "①仕入先1社分・1ヶ月分の請求明細（Excel・CSV、そのままの形で可）②合意単価が分かるもの（単価表、なければ発注書・見積書・単価改定通知の写し）。会社名・仕入先名は匿名化でき、個人名・電話番号・口座情報は不要です。整える作業はこちらで行います。",
+    title: "現場に入って作り直す",
+    body: "戦略立案からAIエージェント実装、業務の組み直し、社内定着まで一貫して担います。ツールを渡して終わりにはしません。",
   },
   {
-    title: "セキュリティ",
-    body: "預かったデータは点検目的以外に使わず、学習にも使いません。点検終了後30日以内に削除します。まずは匿名化した1社分・1ヶ月分だけで始められます。",
+    title: "数字の切り口も",
+    body: "過払い・未収金チェック（Profit Watch）はサービスの一つです。入った先で、まず数字を見て、効果を確かめてから広げます。",
   },
 ];
 
@@ -28,7 +28,7 @@ export default function DemoVideo() {
     }
     setState("loading");
     try {
-      const res = await fetch("/profit-watch-demo-v6.mp4.b64");
+      const res = await fetch("/fdm-explainer.mp4.b64");
       if (!res.ok) throw new Error(String(res.status));
       const b64 = (await res.text()).replace(/\s/g, "");
       const bin = atob(b64);
@@ -59,13 +59,12 @@ export default function DemoVideo() {
   }
 
   return (
-    <section className="sec" id="demo-video" aria-label="Profit Watch 実演動画">
+    <section className="sec" id="demo-video" aria-label="FDM 説明動画">
       <div className="wrap">
-        <p className="kicker">PROFIT WATCH 実演</p>
-        <h2 className="h2">ファイルを置くだけで、<span className="ln">払い過ぎが見える。</span></h2>
+        <p className="kicker">FDM 説明動画</p>
+        <h2 className="h2">現場に入って、<span className="ln">マーケティングを作り直す。</span></h2>
         <p className="p-lead">
-          請求明細と合意単価を照合し、単価の相違と二重請求の疑いを金額と根拠つきで出します。
-          実際の操作を62秒の動画でご覧ください。
+          FDMが何をする人なのか、45秒の動画でご覧ください。
         </p>
         <div style={{ position: "relative", marginTop: 36, borderRadius: 24, overflow: "hidden", background: "#081c3c", aspectRatio: "16 / 9" }}>
           <video
@@ -74,7 +73,7 @@ export default function DemoVideo() {
             playsInline
             preload="none"
             style={{ width: "100%", height: "100%", display: "block" }}
-            aria-label="過払い・未収金チェック（Profit Watch）実演動画"
+            aria-label="FDM 説明動画"
           />
           {state !== "ready" && (
             <button
@@ -94,7 +93,7 @@ export default function DemoVideo() {
                 display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, paddingLeft: 6,
                 boxShadow: "0 10px 34px rgba(8,28,60,0.45)", textShadow: "none",
               }}>▶</span>
-              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "実演動画を見る（62秒）"}
+              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "説明動画を見る（45秒）"}
             </button>
           )}
         </div>

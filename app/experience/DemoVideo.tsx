@@ -12,8 +12,8 @@ const cards = [
     body: "戦略立案からAIエージェント実装、業務の組み直し、社内定着まで一貫して担います。ツールを渡して終わりにはしません。",
   },
   {
-    title: "数字の切り口も",
-    body: "過払い・未収金チェック（Profit Watch）はサービスの一つです。入った先で、まず数字を見て、効果を確かめてから広げます。",
+    title: "小さく始めて広げる",
+    body: "まず1つの業務で効果を確かめ、数字で見てから広げます。札幌・北海道は現地で、道外はオンラインで伴走します。",
   },
 ];
 
@@ -64,7 +64,7 @@ export default function DemoVideo() {
         <p className="kicker">FDM 説明動画</p>
         <h2 className="h2">現場に入って、<span className="ln">マーケティングを作り直す。</span></h2>
         <p className="p-lead">
-          FDMが何をする人なのか、45秒の動画でご覧ください。
+          FDMが何をする人なのか、40秒の動画でご覧ください。
         </p>
         <div style={{ position: "relative", marginTop: 36, borderRadius: 24, overflow: "hidden", background: "#081c3c", aspectRatio: "16 / 9" }}>
           <video
@@ -93,7 +93,7 @@ export default function DemoVideo() {
                 display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, paddingLeft: 6,
                 boxShadow: "0 10px 34px rgba(8,28,60,0.45)", textShadow: "none",
               }}>▶</span>
-              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "説明動画を見る（45秒）"}
+              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "説明動画を見る（40秒）"}
             </button>
           )}
         </div>

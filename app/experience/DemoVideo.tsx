@@ -64,7 +64,7 @@ export default function DemoVideo() {
         <p className="kicker">FDM 説明動画</p>
         <h2 className="h2">現場に入って、<span className="ln">マーケティングを作り直す。</span></h2>
         <p className="p-lead">
-          FDMが何をする人なのか、40秒の動画でご覧ください。
+          FDMが何をする人なのか、26秒の動画でご覧ください。
         </p>
         <div style={{ position: "relative", marginTop: 36, borderRadius: 24, overflow: "hidden", background: "#081c3c", aspectRatio: "16 / 9" }}>
           <video
@@ -93,7 +93,7 @@ export default function DemoVideo() {
                 display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, paddingLeft: 6,
                 boxShadow: "0 10px 34px rgba(8,28,60,0.45)", textShadow: "none",
               }}>▶</span>
-              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "説明動画を見る（40秒）"}
+              {state === "loading" ? "読み込んでいます…" : state === "error" ? "読み込めませんでした。もう一度お試しください" : "説明動画を見る（26秒）"}
             </button>
           )}
         </div>

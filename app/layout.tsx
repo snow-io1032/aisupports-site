@@ -9,7 +9,7 @@ import Motion from "./components/Motion";
 // 各ページの metadata で alternates.canonical を個別に設定する。
 export const metadata: Metadata = {
   metadataBase: new URL("https://aisupports.cc"),
-  title: "過払い・未収金チェック（Profit Watch）｜小売の利益漏れを無料点検 - AISupports",
+  title: "札幌・北海道の中小企業向けFDM｜マーケティング部門のAI化 - AISupports",
   description:
     "知らないうちに失っている利益を、見つけます。仕入単価の相違や二重請求の疑いを、請求明細と合意単価表から無料で点検。見つからなければ費用なし、回収できた分だけ成功報酬10〜20%。現場に入って仕組みまで作る支援も行います。",
   keywords: [
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://aisupports.cc",
-    title: "過払い・未収金チェック（Profit Watch）｜小売の利益漏れを無料点検 - AISupports",
+    title: "札幌・北海道の中小企業向けFDM｜マーケティング部門のAI化 - AISupports",
     description:
       "知らないうちに失っている利益を、見つけます。仕入単価の相違や二重請求の疑いを無料で点検。見つからなければ費用なし、回収できた分だけ成功報酬10〜20%。",
     siteName: "AISupports",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "過払い・未収金チェック（Profit Watch）｜小売の利益漏れを無料点検 - AISupports",
+    title: "札幌・北海道の中小企業向けFDM｜マーケティング部門のAI化 - AISupports",
     description:
       "知らないうちに失っている利益を、見つけます。仕入単価の相違や二重請求の疑いを無料で点検。見つからなければ費用なし、回収できた分だけ成功報酬10〜20%。",
   },
@@ -62,7 +62,7 @@ const jsonLdOrg = {
   "name": "AISupports",
   "alternateName": "MLMAgency",
   "url": "https://aisupports.cc",
-  "description": "過払い・未収金チェックと、現場の業務フロー構築・AIエージェント業務自動化。中小企業・地域企業向けに北海道全域で提供。",
+  "description": "札幌・北海道の中小企業向けFDM。戦略立案からAIエージェント実装・業務の組み直し・社内定着まで現場に入って担います。",
 
   "address": postalAddress,
   "areaServed": "北海道",
@@ -74,7 +74,7 @@ const jsonLdLocal = {
   "@type": "ProfessionalService",
   "name": "AISupports",
   "url": "https://aisupports.cc",
-  "description": "札幌を拠点に、小売・地域企業へ過払い・未収金チェックと、現場の業務フロー構築・AIエージェント業務自動化を提供。",
+  "description": "札幌を拠点に、中小企業のマーケティング現場へ入り込み、戦略立案から実装・定着までを担うFDMを提供。",
 
   "address": postalAddress,
   "areaServed": ["北海道", "札幌市"],

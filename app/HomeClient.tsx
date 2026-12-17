@@ -416,7 +416,7 @@ export default function HomePage({ initialProfitWatch = false }: { initialProfit
             <div className="cap" data-r><span className="n">農業</span><h3>音声メモを日誌にする</h3><p>「北の畑で朝7時から9時までじゃがいもを18箱収穫。明日は東の畑の草取り」収穫 18箱 ／ 作業 2時間。今日　北の畑・じゃがいも収穫、明日　東の畑・除草。</p></div>
           </div>
           <nav aria-label="AI導入ガイド" data-r style={{ marginTop: 40, display: "flex", flexWrap: "wrap", gap: "12px 28px" }}>
-            <Link className="tlink" href="/#profit-watch">無料点検</Link>
+            <Link className="tlink" href="/guide?type=profit-watch#contact">無料点検</Link>
             <Link className="tlink" href="/ai-cost">費用</Link>
             <Link className="tlink" href="/ai-agent">AIエージェント</Link>
             <Link className="tlink" href="/retail-ai">小売・スーパー</Link>
@@ -426,7 +426,7 @@ export default function HomePage({ initialProfitWatch = false }: { initialProfit
           <div data-r style={{ marginTop: 28 }}><Link className="tlink" href="/ai-consulting">無料点検のあとは、月額支援で業務フローごと構築します　導入手順・費用 <span aria-hidden="true">→</span></Link></div>
           <div data-r style={{ marginTop: 16, display: "flex", flexWrap: "wrap", gap: "12px 28px" }}>
             <a className="tlink" href="#contact">無料で相談する <span aria-hidden="true">→</span></a>
-            <Link className="tlink" href="/#profit-watch">無料点検から始める <span aria-hidden="true">→</span></Link>
+            <Link className="tlink" href="/guide?type=profit-watch#contact">無料点検から始める <span aria-hidden="true">→</span></Link>
           </div>
         </div>
       </section>

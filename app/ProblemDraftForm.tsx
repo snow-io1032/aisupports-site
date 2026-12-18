@@ -11,7 +11,7 @@ export default function ProblemDraftForm() {
             自社URLを入れるだけ。課題の掲載まで、ここで完結します。
           </h2>
           <p style={{ color: "var(--sub, #5b6069)", maxWidth: 860, lineHeight: 1.9 }}>
-            会社のWebサイトのURLを入れると、AIが事業内容から「AIで解決できる課題」の下書きを推測して作ります。内容を確認・修正して、そのままこの画面で掲載できます。別のサイトへ移動する必要はありません。会社名やURLが公開されることはなく、確認なしに掲載されることもありません。
+            会社のWebサイトのURLを入れると、AIが事業内容から「AIで解決できる課題」の下書きを推測して作ります。内容を確認・修正して、そのままこの画面で掲載できます。入力したURLを引き継いで、掲載ページで下書きが自動で作られます。再入力は不要です。会社名やURLが公開されることはなく、確認なしに掲載されることもありません。
           </p>
           <form action="https://remote.aisupports.cc/" method="get" style={{ display: "flex", gap: 12, marginTop: 26, flexWrap: "wrap" }}>
             <input

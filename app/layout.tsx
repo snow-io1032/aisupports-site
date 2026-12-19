@@ -65,7 +65,8 @@ const jsonLdOrg = {
   "description": "札幌・北海道の中小企業向けFDM。戦略立案からAIエージェント実装・業務の組み直し・社内定着まで現場に入って担います。",
 
   "address": postalAddress,
-  "areaServed": "北海道",
+  "areaServed": ["札幌市", "北海道", "日本全国（リモート）"],
+  "contactPoint": { "@type": "ContactPoint", "contactType": "customer support", "url": "https://aisupports.cc/guide#contact", "availableLanguage": ["ja", "en"] },
   "serviceType": ["過払い・未収金チェック", "仕入単価照合", "業務フロー構築", "AIエージェント開発", "業務自動化"],
 };
 
@@ -78,6 +79,45 @@ const jsonLdLocal = {
 
   "address": postalAddress,
   "areaServed": ["北海道", "札幌市"],
+};
+
+
+const jsonLdServices = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://aisupports.cc/fdm#service",
+      "name": "FDM（マーケティング部門のAI化）",
+      "description": "顧客や自社のマーケティング現場に入り込み、戦略立案からAIエージェント等を用いた実装・業務組み直し、社内定着までを一貫して担う実践型マーケター。入口は公式SNSの統一。サブスクリプションではなく、社内で自立して回るようになれば終了します。",
+      "provider": { "@id": "https://aisupports.cc/#organization" },
+      "areaServed": ["札幌市", "北海道", "日本全国（リモート）"],
+      "url": "https://aisupports.cc/fdm",
+      "offers": {
+        "@type": "Offer",
+        "name": "入口：公式SNS統一",
+        "price": "50000",
+        "priceCurrency": "JPY",
+        "description": "基本50,000円・お届け14日。事前にアカウントのパスワードが分かっていることが条件です。ログイン情報はお預かりしません。",
+        "url": "https://aisupports.cc/fdm"
+      }
+    },
+    {
+      "@type": "Service",
+      "name": "AIに選ばれる会社になる設定（AEO）",
+      "description": "AI検索やAIエージェントが会社を正しく理解し、候補に入れやすくするための設定を整えます。AI向け説明文、FAQ原稿、llms.txt、構造化データJSON-LD、確認レポート、設置手順書。AI検索で必ず上位に出ることや必ず選ばれることは保証しません。",
+      "provider": { "@id": "https://aisupports.cc/#organization" },
+      "areaServed": ["札幌市", "北海道", "日本全国（リモート）"],
+      "url": "https://aisupports.cc/guide#contact",
+      "offers": {
+        "@type": "Offer",
+        "price": "30000",
+        "priceCurrency": "JPY",
+        "description": "30,000円・お届け7日。ログイン情報はお預かりしません。",
+        "url": "https://aisupports.cc/guide#contact"
+      }
+    }
+  ]
 };
 
 const motionBoot = `(function(){try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=document.documentElement;r.classList.add('motion');setTimeout(function(){if(!window.__motionOn)r.classList.remove('motion')},3500)}catch(e){}})();`;
@@ -98,6 +138,10 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdLocal) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdServices) }}
         />
         {/* 動きを有効にする人だけ、表示前の要素を隠す。JSが読み込めない場合は数秒後に全部表示 */}
         <script dangerouslySetInnerHTML={{ __html: motionBoot }} />

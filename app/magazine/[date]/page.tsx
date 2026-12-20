@@ -74,7 +74,7 @@ export default async function MagazineIssuePage({ params }: Props) {
               {world.sources.map(s=><p key={s.url}><a style={{textDecoration:"underline"}} href={s.url}>{s.label}</a></p>)}
             </aside>
             <p style={{marginBlock:"2rem"}}>関連記事　<Link className="tlink" href={world.related.url}>{world.related.label}</Link></p>
-            <Link className="tlink" href="/#demo">自社のURLからAI活用案を試す →</Link>
+            <Link className="tlink" href="/guide#contact">自社でのAI活用を相談する →</Link>
           </article>
         </main>
       ) : date === "2026-12-10" ? (

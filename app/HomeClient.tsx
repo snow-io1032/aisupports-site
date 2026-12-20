@@ -126,7 +126,7 @@ function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
       <div className="field">
         <label htmlFor="f-file">ファイル共有URL<span className="req" style={{ color: "var(--mute)" }}>任意 — Google DriveやDropboxのリンク</span></label>
         <input id="f-file" name="fileUrl" type="url" placeholder="https://drive.google.com/..." />
-        <p className="field-note">※ Google Driveの場合は「リンクを知っている全員が閲覧可能」に設定してからURLを貼り付けてください。</p>
+        <p className="field-note">初回はご相談内容だけで大丈夫です。機密資料や個人情報は添付せず、資料の共有方法は必要に応じて個別にご案内します。</p>
       </div>
       )}
       <div className="agree">

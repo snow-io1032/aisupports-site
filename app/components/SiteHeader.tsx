@@ -184,7 +184,7 @@ export default function SiteHeader() {
                     <a href="/fdm" onClick={() => setDdOpen(false)}>FDM（マーケティング部門のAI化）</a>
                   </div>
                 </div>
-                <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>
+                {/* 2026-12-21 非表示（専門サービス）: 戻す場合はこの style を外す */}<div className={`catrow${catOpen === "sp" ? " open" : ""}`} style={{display:"none"}} aria-hidden="true">
                   <button type="button" className="catbtn" aria-expanded={catOpen === "sp"}
                     onMouseEnter={() => setCatOpen("sp")}
                     onClick={() => setCatOpen(catOpen === "sp" ? null : "sp")}>
@@ -249,7 +249,7 @@ export default function SiteHeader() {
             <a href="/fdm" onClick={close}>FDM（マーケティング部門のAI化）</a>
           </div>
         </div>
-        <div className={`catrow${catOpen === "sp" ? " open" : ""}`}>
+        {/* 2026-12-21 非表示（専門サービス）: 戻す場合はこの style を外す */}<div className={`catrow${catOpen === "sp" ? " open" : ""}`} style={{display:"none"}} aria-hidden="true">
           <button type="button" className="catbtn" aria-expanded={catOpen === "sp"}
             onClick={() => setCatOpen(catOpen === "sp" ? null : "sp")}>
             {t.specialist}<span className="car-r" aria-hidden="true" />

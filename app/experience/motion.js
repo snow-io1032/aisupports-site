@@ -41,14 +41,14 @@ const scenes=(EN ? [
 ['02 / COMMERCE','Make buying<br>feel familiar.','We adapt product descriptions, checkout instructions and support copy to the way customers in Japan shop.'],
 ['03 / NATIVE REVIEW','Clear instructions.<br>Even on the go.','A native Japanese reviewer checks technical terms, tone and button labels against your product screens.'],
 ['04 / SOCIAL MEDIA','Meet your first<br>Japanese users.','We write and share Japanese social posts that show your product in action, with examples that fit local audiences.']] : [
-['08:30　OFFICE','現場に入って、<br>仕組みまで作る。','無料点検で見えた課題を起点に、<br>業務フローを現場に合わせて構築します。'],
-['10:00　RETAIL','集計を任せて、<br>売場に立つ。','AIが昨日の売上と粗利の変化を整理。<br>店長は、今日の売場づくりに集中できます。'],
-['13:30　CONSTRUCTION','現場にいても、<br>見積もりは進む。','AIが依頼内容を読み取り、概算を下書き。<br>担当者は現場で確認し、お客様に返答できます。'],
-['16:00　TEAM','記録はAIに。<br>対話は、人に。','会議の内容から、決定事項と次の担当をAIが整理。<br>顔を上げて、仲間のアイデアに耳を傾けられます。'],
-['09:00　MANUFACTURING','検査記録から、<br>不良の傾向を。','AIが工程別に不良の種類と件数を集計。<br>品質担当者は、増加した工程から原因を調べられます。'],
-['15:00　HOSPITALITY','言葉の壁を越えて、<br>お迎えを。','AIが海外からの問い合わせを翻訳し、返信を下書き。<br>スタッフは送迎時刻や予約内容を確認して送信できます。'],
-['11:00　LOGISTICS','出荷の前に、<br>差異を見つける。','AIが注文書と出荷リストを照合。<br>品番や数量が合わない行から、優先して確認できます。'],
-['06:00　AGRICULTURE','畑で話すだけで、<br>作業日誌に。','AIが音声メモを畑ごとに整理し、作業日誌を作成。<br>帰ってからの転記を減らし、翌日の準備に移れます。']])
+['オフィス','ブランドの伝え方を揃え、<br>発信から問い合わせまでを整えます。','課題：SNSの名前も投稿もバラバラで、発信が続かない。<br>解決：自律型AIエージェントで投稿案づくりと集計の負担を抑え、経営陣にも分かる週次レポートで次の一手を決められるようにします。'],
+['小売','集計を任せて、<br>売場に立つ。','課題：売上と粗利の集計に追われ、売場づくりの時間が取れない。<br>解決：AIが昨日の売上と粗利の変化を整理。店長は、今日の売場づくりに集中できます。'],
+['建設','現場にいても、<br>見積もりは進む。','課題：見積もり依頼への返答が、事務所に戻るまで止まる。<br>解決：AIが依頼内容を読み取り、概算を下書き。担当者は現場で確認し、お客様に返答できます。'],
+['チーム','記録はAIに。<br>対話は、人に。','課題：会議の決定事項と担当が、記録されずに流れてしまう。<br>解決：会議の内容から、決定事項と次の担当をAIが整理。顔を上げて、仲間のアイデアに耳を傾けられます。'],
+['製造','検査記録から、<br>不良の傾向を。','課題：検査記録は溜まるが、不良の傾向が見えない。<br>解決：AIが工程別に不良の種類と件数を集計。品質担当者は、増加した工程から原因を調べられます。'],
+['宿泊','言葉の壁を越えて、<br>お迎えを。','課題：海外からの問い合わせへの返信に時間がかかる。<br>解決：AIが問い合わせを翻訳し、返信を下書き。スタッフは送迎時刻や予約内容を確認して送信できます。'],
+['物流','出荷の前に、<br>差異を見つける。','課題：注文書と出荷リストの照合が目視で、見落としが怖い。<br>解決：AIが注文書と出荷リストを照合。品番や数量が合わない行から、優先して確認できます。'],
+['農業','畑で話すだけで、<br>作業日誌に。','課題：作業日誌の転記が、帰宅後の負担になっている。<br>解決：AIが音声メモを畑ごとに整理し、作業日誌を作成。帰ってからの転記を減らし、翌日の準備に移れます。']])
 const q=x=>root.querySelector(x),tabs=[...root.querySelectorAll('.tabs button')],photos=root.querySelectorAll('.photo')
 let index=0,timer,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches
 if(tabs.length&&photos.length&&q('#worktitle')){
@@ -56,7 +56,7 @@ function render(i){
 index=i;root.classList.toggle("paused",!playing)
 photos.forEach((p,j)=>{p.classList.toggle('active',i===j);tabs[j].setAttribute('aria-pressed',i===j)})
 let [label,title,copy]=scenes[i]
-q('#clock').textContent=(EN?'':'AI活用例　/　')+label;q('#worktitle').innerHTML=title;q('#copy').innerHTML=copy
+q('#clock').textContent=(EN?'':'— FDMという働き方　/　')+label;q('#worktitle').innerHTML=title;q('#copy').innerHTML=copy
 if(playing)q('.story').animate([{opacity:.25,transform:'translateY(12px)'},{opacity:1,transform:'none'}],600)
 clearTimeout(timer)
 q('#pause').textContent=playing?'Ⅱ':'▶'
@@ -87,54 +87,28 @@ finally{btn.disabled=false}
 
 }else if(q('#draftForm')){
 const form=q('#draftForm'),send=form.querySelector('button'),msg=q('#msg'),fields=q('#fields')
-const contact=q('#proposalContact'),ask=q('#requestEngineer'),status=q('#requestResult')
-let proposalId=''
-const track=name=>window.dispatchEvent(new CustomEvent('ais:proposal',{detail:name}))
 form.onsubmit=async e=>{
  e.preventDefault()
  if(send.disabled)return
- const url=new URL(form.querySelector('input').value)
+ let url
+ try{url=new URL(form.querySelector('input').value)}catch{msg.textContent='公開サイトのURLを入力してください。';return}
  if(!/^https?:$/.test(url.protocol)||url.username||url.password){msg.textContent='公開サイトのURLを入力してください。';return}
  send.disabled=true;send.textContent='生成中…';q('.lab').classList.add('busy')
- q('#error').hidden=q('#out').hidden=true;msg.textContent='企業ページをもとに業務改善案を作成しています…'
+ q('#error').hidden=q('#out').hidden=true;msg.textContent='会社ページをもとに、課題と解決の方向性を作成しています…'
  try{
- const res=await fetch('/api/ais-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href,saveDraft:true})})
+ const res=await fetch('/api/url-diagnosis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href})})
  if(!res.ok)throw Error()
  const d=await res.json()
- proposalId=d.id
- contact.value='';contact.disabled=false;ask.disabled=false;ask.textContent='AIエンジニアに依頼する';status.textContent=''
  fields.replaceChildren()
- for(const [key,name,rows] of [['targetWorkflow','提案テーマ',2],['rawProblem','想定される課題',4],['currentProcess','現在の業務フロー（推定）',4],['desiredOutcome','改善の方向性',4]]){
+ for(const [key,name] of [['targetWorkflow','提案テーマ'],['rawProblem','想定される課題'],['currentProcess','現在の業務フロー（推定）'],['desiredOutcome','解決の方向性']]){
+ if(!d[key])continue
  let l=document.createElement('label'),t=document.createElement('textarea')
- l.textContent=name;t.value=d[key]||'';t.rows=rows;l.append(t);fields.append(l)}
- window.dispatchEvent(new CustomEvent('ais:success',{detail:'url_diagnosis'}));
- msg.textContent='提案の下書きができました。';q('#out').hidden=false;q('#copyDraft').textContent='提案をコピー';msg.scrollIntoView({block:'start'})
+ l.textContent=name;t.value=d[key];t.rows=3;t.readOnly=true;l.append(t);fields.append(l)}
+ window.dispatchEvent(new CustomEvent('ais:success',{detail:'url_diagnosis'}))
+ msg.textContent='課題と解決の方向性の下書きができました。';q('#out').hidden=false;q('#out').scrollIntoView({block:'nearest'})
  }catch{msg.textContent='生成できませんでした。公開URLを確認して再度お試しください。';q('#error').hidden=false}
- finally{send.disabled=false;send.textContent='提案を作る　→';q('.lab').classList.remove('busy')}
+ finally{send.disabled=false;send.textContent='課題と解決法を見る　→';q('.lab').classList.remove('busy')}
 }
-ask.onclick=async()=>{
- if(!proposalId||ask.disabled||send.disabled)return
- const items=[...fields.querySelectorAll('textarea')]
- const values=items.map(el=>el.value.trim())
- if(!values.some(Boolean)||values.some(v=>v.length>8000)){status.textContent='提案内容を入力し、各欄を8,000文字以内にしてください。';return}
- ask.disabled=send.disabled=contact.disabled=true
- items.forEach(el=>el.readOnly=true)
- status.textContent='依頼を送信中です…'
- try{
- const response=await fetch('/api/ais-draft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request',id:proposalId,contact:contact.value.trim(),values})})
- const result=await response.json().catch(()=>({}))
- if(!response.ok||!result.ok){
- status.textContent=response.status===409?'この提案は別の内容で受付済みです。':'送信を確認できませんでした。同じ内容で再試行してください。'
- ask.disabled=false;return
- }
- ask.textContent='依頼済み'
- status.textContent='依頼を受け付けました。受付番号 '+proposalId.slice(0,8)+(contact.value.trim()?'':'（連絡先未入力のため返信はありません）')
- if(result.pending)status.textContent+=' 担当者へのメール通知は保留中です。再送は不要です。'
- track('engineer_request')
- }catch{status.textContent='通信状況をご確認のうえ再試行してください。';ask.disabled=false}
- finally{send.disabled=false;if(!ask.disabled){contact.disabled=false;items.forEach(el=>el.readOnly=false)}}
-}
-q('#copyDraft').onclick=async function(){track('proposal_copy_click');try{await navigator.clipboard.writeText([...fields.children].map(l=>l.firstChild.data+'\n'+l.lastChild.value).join('\n\n'));this.textContent='コピーしました';track('proposal_copy_success')}catch{this.textContent='各欄から手動でコピーしてください'}}
 
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal');observer.unobserve(e.target)}}))

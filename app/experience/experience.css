@@ -104,3 +104,4 @@
 #experience #requestEngineer{white-space:normal}
 #experience #requestResult:not(:empty){margin-top:16px;line-height:1.6}
 @media(max-width:600px){#experience .proposalActions button{width:100%;min-height:48px}}
+@media(max-width:850px){#experience #work .story{max-width:100%!important}#experience #work small{flex-wrap:wrap}}

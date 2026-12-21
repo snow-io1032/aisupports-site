@@ -179,8 +179,8 @@ export default function SiteHeader() {
                     {t.core}<span className="car-r" aria-hidden="true" />
                   </button>
                   <div className="sub">
-                    <a href="/hokkaido-ai" onClick={() => setDdOpen(false)}>北海道のAI導入支援</a><a href={t.hrefAiAgent} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</a>
-                    <a href={t.hrefServices} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</a>
+                    {/* 2026-12-21 非表示（FDM以外）: 戻す場合はこの style を外す */}<a href="/hokkaido-ai" style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={() => setDdOpen(false)}>北海道のAI導入支援</a><a href={t.hrefAiAgent} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</a>
+                    <a href={t.hrefServices} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</a>
                     <a href="/fdm" onClick={() => setDdOpen(false)}>FDM（マーケティング部門のAI化）</a>
                   </div>
                 </div>
@@ -244,8 +244,8 @@ export default function SiteHeader() {
             {t.core}<span className="car-r" aria-hidden="true" />
           </button>
           <div className="sub">
-            <a href="/hokkaido-ai" onClick={close}>北海道のAI導入支援</a><a href={t.hrefAiAgent} onClick={close}>{t.aiAgentShort}</a>
-            <a href={t.hrefServices} onClick={close}>{t.aiSearchShort}</a>
+            {/* 2026-12-21 非表示（FDM以外） */}<a href="/hokkaido-ai" style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={close}>北海道のAI導入支援</a><a href={t.hrefAiAgent} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={close}>{t.aiAgentShort}</a>
+            <a href={t.hrefServices} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={close}>{t.aiSearchShort}</a>
             <a href="/fdm" onClick={close}>FDM（マーケティング部門のAI化）</a>
           </div>
         </div>

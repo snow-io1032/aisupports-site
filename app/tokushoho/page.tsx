@@ -122,6 +122,42 @@ export default function TokushohoPage() {
         表示価格はすべて消費税を含む総額です。料金は毎月自動的に課金されます。
       </p>
 
+      {/* ── FDMサービス（月額自動更新型とは別） ── */}
+      <h2 className="sub" data-r>FDMサービス</h2>
+
+      <p className="small" data-r>
+        FDMサービスは、上記の月額自動更新型サービスとは別の役務です。契約期間・自動更新・解約に関する上記の記載は、FDMサービスには適用されません。
+      </p>
+
+      <div className="dlist" data-list style={{ marginBottom: 0 }}>
+        <div className="r">
+          <div className="k">役務の内容</div>
+          <div className="val">
+            FDM入口：公式SNSを統一し、投稿の仕組みを作ります。納品物は6点です（アカウント棚卸し表、媒体別統一プロフィール文、投稿の型、AIエージェント運用設計、月次レポートの型、運用ルール1枚）。
+          </div>
+        </div>
+        <div className="r">
+          <div className="k">販売価格</div>
+          <div className="val strong">基本 50,000円（税込）</div>
+        </div>
+        <div className="r">
+          <div className="k">役務の提供時期</div>
+          <div className="val">お届け14日を目安とします。</div>
+        </div>
+        <div className="r">
+          <div className="k">ご利用の条件</div>
+          <div className="val">
+            事前にアカウントのパスワードが分かっていることが条件です。ログイン情報はお預かりしません。
+          </div>
+        </div>
+        <div className="r">
+          <div className="k">契約の形</div>
+          <div className="val">
+            FDMはサブスクリプションではありません。マーケティングが自立して回り次第、終了します。自動更新や毎月の自動課金はありません。
+          </div>
+        </div>
+      </div>
+
       {/* ── 注意事項 ── */}
       <div className="boxed" data-r>
         <h2>ご契約にあたっての確認事項</h2>
@@ -145,3 +181,4 @@ export default function TokushohoPage() {
     </main>
   );
 }
+

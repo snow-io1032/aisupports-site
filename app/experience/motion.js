@@ -87,7 +87,13 @@ finally{btn.disabled=false}
 
 }else if(q('#draftForm')){
 const consult=q('#toConsult'),developers=q('#toDevelopers')
-let handoff=null
+let handoff=null,diagnosisId=''
+// どちらのボタンに進んだかだけを記録する。画面の移動は待たせない。
+function logAction(action){
+ if(!diagnosisId)return
+ fetch('/api/url-diagnosis',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:diagnosisId,action})}).catch(()=>{})
+}
+developers.addEventListener('click',()=>logAction('developers'))
 function setHandoff(d,href){
  const text=k=>typeof d[k]==='string'?d[k].slice(0,2000):''
  handoff={url:href,industry:text('industry'),targetWorkflow:text('targetWorkflow'),rawProblem:text('rawProblem'),currentProcess:text('currentProcess'),desiredOutcome:text('desiredOutcome')}
@@ -99,6 +105,7 @@ function setHandoff(d,href){
 }
 consult.addEventListener('click',()=>{
  if(!handoff)return
+ logAction('consult')
  try{sessionStorage.setItem('ais:diagnosis',JSON.stringify(handoff))}catch{}
 })
 const form=q('#draftForm'),send=form.querySelector('button'),msg=q('#msg'),fields=q('#fields')
@@ -120,6 +127,7 @@ form.onsubmit=async e=>{
  let l=document.createElement('label'),t=document.createElement('textarea')
  l.textContent=name;t.value=d[key];t.rows=3;t.readOnly=true;l.append(t);fields.append(l)}
  setHandoff(d,url.href)
+ diagnosisId=typeof d.id==='string'?d.id:''
  window.dispatchEvent(new CustomEvent('ais:success',{detail:'url_diagnosis'}))
  msg.textContent='課題と解決の方向性の下書きができました。';q('#out').hidden=false;q('#out').scrollIntoView({block:'nearest'})
  }catch{msg.textContent='生成できませんでした。公開URLを確認して再度お試しください。';q('#error').hidden=false}

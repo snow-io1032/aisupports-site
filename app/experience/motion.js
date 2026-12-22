@@ -86,6 +86,21 @@ finally{btn.disabled=false}
 }
 
 }else if(q('#draftForm')){
+const consult=q('#toConsult'),developers=q('#toDevelopers')
+let handoff=null
+function setHandoff(d,href){
+ const text=k=>typeof d[k]==='string'?d[k].slice(0,2000):''
+ handoff={url:href,industry:text('industry'),targetWorkflow:text('targetWorkflow'),rawProblem:text('rawProblem'),currentProcess:text('currentProcess'),desiredOutcome:text('desiredOutcome')}
+ // リモきたには会社URLを渡さない。#以降はサーバーに送信されない。
+ const post={...handoff}
+ delete post.url
+ for(const k of ['employeeRange','businessArea','targetDepartment'])post[k]=text(k)
+ developers.href='https://remote.aisupports.cc/#draft='+encodeURIComponent(JSON.stringify(post))
+}
+consult.addEventListener('click',()=>{
+ if(!handoff)return
+ try{sessionStorage.setItem('ais:diagnosis',JSON.stringify(handoff))}catch{}
+})
 const form=q('#draftForm'),send=form.querySelector('button'),msg=q('#msg'),fields=q('#fields')
 form.onsubmit=async e=>{
  e.preventDefault()
@@ -104,6 +119,7 @@ form.onsubmit=async e=>{
  if(!d[key])continue
  let l=document.createElement('label'),t=document.createElement('textarea')
  l.textContent=name;t.value=d[key];t.rows=3;t.readOnly=true;l.append(t);fields.append(l)}
+ setHandoff(d,url.href)
  window.dispatchEvent(new CustomEvent('ais:success',{detail:'url_diagnosis'}))
  msg.textContent='課題と解決の方向性の下書きができました。';q('#out').hidden=false;q('#out').scrollIntoView({block:'nearest'})
  }catch{msg.textContent='生成できませんでした。公開URLを確認して再度お試しください。';q('#error').hidden=false}

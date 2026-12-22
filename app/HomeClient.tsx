@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { useLayoutEffect, useRef, useState, FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, FormEvent } from "react";
 import { homeFaqs } from "./data/faqs";
 import { magazineIssues } from "./data/magazineIssues";
 
@@ -38,6 +38,26 @@ function Counter({ to }: { to: number }) {
 /* ══════════════════════════════════════════════════════════════
    Contact Form（送信処理は従来どおり Formspree）
    ══════════════════════════════════════════════════════════════ */
+// トップページのURL診断の内容を、お問い合わせ内容の文章に直す。
+function readDiagnosis(): string {
+  try {
+    const raw = sessionStorage.getItem("ais:diagnosis");
+    if (!raw) return "";
+    const d = JSON.parse(raw) as Record<string, unknown>;
+    const rows: [string, string][] = [
+      ["会社URL", "url"], ["業種（AIの推定）", "industry"], ["提案テーマ", "targetWorkflow"],
+      ["想定される課題", "rawProblem"], ["現在の業務フロー（推定）", "currentProcess"], ["解決の方向性", "desiredOutcome"],
+    ];
+    const lines = rows.flatMap(([label, key]) => {
+      const v = d[key];
+      return typeof v === "string" && v.trim() ? [`【${label}】\n${v.trim()}`] : [];
+    });
+    return lines.length ? `URL診断の内容について相談したいです。\n\n${lines.join("\n\n")}` : "";
+  } catch {
+    return "";
+  }
+}
+
 type FormStatus = "idle" | "sending" | "success" | "error";
 
 function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
@@ -46,6 +66,20 @@ function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
   const [agreed, setAgreed] = useState(false);
   const [submitAttempted, setSubmitAttempted] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const messageRef = useRef<HTMLTextAreaElement>(null);
+  const noticeRef = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    const el = messageRef.current;
+    // 無料点検（?type=profit-watch）のフォームには診断内容を入れない。
+    const isProfitWatch = new URLSearchParams(window.location.search).get("type") === "profit-watch";
+    if (profitWatch || isProfitWatch || !el || el.value.trim()) return;
+    const text = readDiagnosis();
+    if (!text) return;
+    el.value = text;
+    el.rows = 14;
+    if (noticeRef.current) noticeRef.current.hidden = false;
+  }, [profitWatch]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -61,6 +95,7 @@ function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
       });
       if (res.ok) {
         setStatus("success");
+        try { sessionStorage.removeItem("ais:diagnosis"); } catch { /* ignore */ }
         window.dispatchEvent(new CustomEvent("ais:success", { detail: "ja_contact" }));
         formRef.current?.reset();
         setAgreed(false);
@@ -118,9 +153,10 @@ function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
       </div>
       <div className="field">
         <label htmlFor="f-message">{profitWatch ? "相談内容" : "お問い合わせ内容"}<span className="req">必須</span></label>
-        <textarea id="f-message" name="message" rows={5} required
+        <textarea id="f-message" name="message" rows={5} required ref={messageRef}
           placeholder="現在の課題や自動化したい業務、ご要望などをご記入ください。"
           defaultValue={profitWatch ? "無料点検を相談したいです。\n・業種／店舗数：\n・請求明細の形式（Excel／CSV／紙・PDFなど）：\n・合意単価が分かるもの（単価表／発注書／見積書／単価改定通知など）：" : undefined} />
+        <p className="field-note" ref={noticeRef} hidden>URL診断の内容を入れました。AIの推定なので、違うところは自由に直してください。</p>
       </div>
       {!profitWatch && (
       <div className="field">

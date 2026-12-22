@@ -15,6 +15,9 @@ export default async function handler(req, res) {
     if (!d) return res.status(502).json({ error: 'upstream' })
     return res.status(200).json({
       industry: d.industry ?? null,
+      employeeRange: d.employeeRange ?? '',
+      businessArea: d.businessArea ?? '',
+      targetDepartment: d.targetDepartment ?? '',
       targetWorkflow: d.targetWorkflow ?? '',
       rawProblem: d.rawProblem ?? '',
       currentProcess: d.currentProcess ?? '',

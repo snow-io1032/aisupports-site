@@ -39,6 +39,9 @@ export async function POST(req: Request) {
   if (!d) return NextResponse.json({ error: "upstream" }, { status: 502 });
   return NextResponse.json({
     industry: d.industry ?? null,
+    employeeRange: d.employeeRange ?? "",
+    businessArea: d.businessArea ?? "",
+    targetDepartment: d.targetDepartment ?? "",
     targetWorkflow: d.targetWorkflow ?? "",
     rawProblem: d.rawProblem ?? "",
     currentProcess: d.currentProcess ?? "",

@@ -182,6 +182,7 @@ export default function SiteHeader() {
                     {/* 2026-12-21 非表示（FDM以外）: 戻す場合はこの style を外す */}<a href="/hokkaido-ai" style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={() => setDdOpen(false)}>北海道のAI導入支援</a><a href={t.hrefAiAgent} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={() => setDdOpen(false)}>{t.aiAgentShort}</a>
                     <a href={t.hrefServices} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={() => setDdOpen(false)}>{t.aiSearchShort}</a>
                     <a href="/fdm" onClick={() => setDdOpen(false)}>FDM（マーケティング部門のAI化）</a>
+                    <a href="https://genba.aisupports.cc/" target="_blank" rel="noopener noreferrer" onClick={() => setDdOpen(false)}>現場つなぎ（工務店向け・開発中） ↗</a>
                   </div>
                 </div>
                 {/* 2026-12-21 非表示（専門サービス）: 戻す場合はこの style を外す */}<div className={`catrow${catOpen === "sp" ? " open" : ""}`} style={{display:"none"}} aria-hidden="true">
@@ -247,6 +248,7 @@ export default function SiteHeader() {
             {/* 2026-12-21 非表示（FDM以外） */}<a href="/hokkaido-ai" style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={close}>北海道のAI導入支援</a><a href={t.hrefAiAgent} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={close}>{t.aiAgentShort}</a>
             <a href={t.hrefServices} style={{display:"none"}} aria-hidden="true" tabIndex={-1} onClick={close}>{t.aiSearchShort}</a>
             <a href="/fdm" onClick={close}>FDM（マーケティング部門のAI化）</a>
+            <a href="https://genba.aisupports.cc/" target="_blank" rel="noopener noreferrer" onClick={close}>現場つなぎ（工務店向け・開発中） ↗</a>
           </div>
         </div>
         {/* 2026-12-21 非表示（専門サービス）: 戻す場合はこの style を外す */}<div className={`catrow${catOpen === "sp" ? " open" : ""}`} style={{display:"none"}} aria-hidden="true">

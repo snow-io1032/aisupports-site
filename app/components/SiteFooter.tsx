@@ -78,6 +78,7 @@ export default function SiteFooter() {
               <h2 id="ft-services">{t.services}</h2>
               <Link href="/hokkaido-ai">北海道のAI導入支援</Link><Link href="/ai-agent">{t.aiAgent}</Link>
               <Link href="/guide#services">{t.aiSearch}</Link>
+              <a href="https://genba.aisupports.cc/" target="_blank" rel="noopener noreferrer">現場つなぎ（工務店向け・開発中）</a>
               <a href="https://aisupports.cc/meo">MEO</a>
               <Link href="/retail-profit-analytics">{t.pl}</Link>
               <a href="https://www.hojyokins.jp/" target="_blank" rel="noopener noreferrer">{t.subsidy}</a>

@@ -501,6 +501,17 @@ export default function HomePage({ initialProfitWatch = false }: { initialProfit
           </div>
           <div className="svc" data-r style={{ marginTop: 8 }}>
             <span className="n">＋</span>
+            <h3>現場つなぎ<small>工務店向け・開発中</small></h3>
+            <div>
+              <p>施工事例の発信から、問い合わせ・現地調査、見積・請求・入金管理までを、スマートフォンでつなぐ工務店向けのサービスです。</p>
+              <p className="svc-note">現在開発中。デモ公開・モニター募集中です。</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 20 }}>
+                <a className="btn btn-ink" href="https://genba.aisupports.cc/" target="_blank" rel="noopener noreferrer">現場つなぎのデモを見る ↗</a>
+              </div>
+            </div>
+          </div>
+          <div className="svc" data-r style={{ marginTop: 8 }}>
+            <span className="n">＋</span>
             <h3>Dubai Bank Account<small>ドバイ銀行口座開設サポート</small></h3>
             <div>
               <p>AISupports／MDS Group 正規代理店として、ドバイ銀行口座開設に関する無料面談の予約受付・取り次ぎを行っています。海外口座にご関心のある経営者の方は、まず無料のオンライン相談で条件や進め方をご確認ください。</p>

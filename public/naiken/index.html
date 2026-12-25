@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>限定公開の資料</title>
+<style>
+:root{--ink:#161a20;--paper:#f7f8f7;--red:#c92a1e;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;display:grid;align-content:center;padding:32px 24px;background:var(--paper);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",sans-serif;line-height:1.7}
+main{width:100%;max-width:400px;margin:auto}
+h1{font-size:26px;font-weight:600;line-height:1.4;font-feature-settings:"palt"}
+p{font-size:15px;margin-top:8px}
+form{margin-top:28px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+input{width:100%;height:54px;padding:0 14px;font:500 18px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:4px}
+button{width:100%;height:54px;margin-top:12px;font:600 16px/1 inherit;font-family:inherit;color:#fff;background:var(--ink);border:0;border-radius:4px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+input:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#msg{min-height:52px;font-size:14px;margin-top:12px}#msg.err{color:var(--red);font-weight:600}
+</style></head><body><main>
+<h1>限定公開の資料</h1><p>お伝えした合言葉を入力してください。</p>
+<form id="f"><label for="k">合言葉</label>
+<input id="k" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required aria-describedby="msg">
+<button id="b">開く</button><p id="msg" role="status" aria-live="polite"></p></form>
+</main><script>
+(function(){
+  var $=function(i){return document.getElementById(i)},N='naiken-k',data;
+  var norm=function(s){return s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'')};
+  function say(t,e){$('msg').textContent=t;$('msg').className=e?'err':''}
+  function load(){return data||(data=fetch('/naiken/tour.bin').then(function(r){if(!r.ok)throw Error('net');return r.arrayBuffer()}).catch(function(e){data=null;throw Error('net')}))}
+  async function open(k){
+    var buf=await load(),u=new Uint8Array(buf);
+    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(k),'PBKDF2',false,['deriveKey']);
+    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:u.slice(0,16),iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    var z;try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(16,28)},key,u.slice(28))}catch(e){throw Error('key')}
+    var h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    try{sessionStorage.setItem(N,k)}catch(e){}
+    document.open();document.write(h);document.close();
+  }
+  async function go(k){
+    $('b').disabled=true;say('開いています。数秒かかります。');
+    try{await open(k)}catch(e){$('b').disabled=false;try{sessionStorage.removeItem(N)}catch(_){}
+      say(e.message==='key'?'合言葉が違います。もう一度確認してください。':e.message==='net'?'読み込めませんでした。通信を確認して、もう一度押してください。':'表示できませんでした。最新のSafariまたはChromeで開いてください。',1)}
+  }
+  $('f').addEventListener('submit',function(e){e.preventDefault();var k=norm($('k').value);if(k)go(k)});
+  var s;try{s=sessionStorage.getItem(N)}catch(e){}
+  if(s)go(s);else load().catch(function(){});
+})();
+</script></body></html>

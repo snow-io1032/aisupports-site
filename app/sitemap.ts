@@ -25,6 +25,7 @@ const pages: { path: string; priority: number; changeFrequency: Freq }[] = [
   { path: "/",             priority: 1.0, changeFrequency: "weekly" },
   { path: "/case-studies", priority: 0.9, changeFrequency: "weekly" },
   { path: "/sme-ai-cases", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/ai-cases", priority: 0.9, changeFrequency: "monthly" },
   { path: "/magazine",     priority: 0.8, changeFrequency: "weekly" },
   { path: "/retail-profit-analytics", priority: 0.9, changeFrequency: "monthly" },
   { path: "/real-estate",  priority: 0.8, changeFrequency: "monthly" },

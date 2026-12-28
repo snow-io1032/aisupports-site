@@ -158,6 +158,20 @@ export default function TokushohoPage() {
         </div>
       </div>
 
+
+      {/* ── Japan AI Visibility Snapshot（1回限り） ── */}
+      <h2 className="sub" data-r>Japan AI Visibility Snapshot</h2>
+      <p className="small" data-r>
+        Japan AI Visibility Snapshot は、上記の月額自動更新型サービスとは別の役務です。契約期間・自動更新・解約に関する上記の記載は、本サービスには適用されません。1回限りの診断で、自動更新はありません。
+      </p>
+      <div className="dlist" data-list style={{ marginBottom: 0 }}>
+        <div className="r"><div className="k">Service / 役務の内容</div><div className="val">A written diagnosis of how your product appears in Japanese AI search and Japanese-language sources, with concrete fixes. / 日本語のAI検索と日本語情報源で貴社製品がどう見えるかの書面診断と、具体的な改善点の提示。</div></div>
+        <div className="r"><div className="k">Price / 販売価格</div><div className="val strong">USD 299（299米ドル）</div></div>
+        <div className="r"><div className="k">Payment / 支払方法・時期</div><div className="val">Credit card via Stripe, charged immediately on order. / クレジットカード決済（Stripe）、申込み時に即時決済。</div></div>
+        <div className="r"><div className="k">Delivery / 提供時期</div><div className="val">Delivered by email within 2 business days after payment. / 決済後2営業日以内にメールで納品。</div></div>
+        <div className="r"><div className="k">Refunds / 返金</div><div className="val">Full refund before work begins. No refund after delivery. Full refund if we cannot deliver for reasons attributable to us. / 作業開始前は全額返金。納品後は返金なし。当方の責により納品できない場合は全額返金。</div></div>
+      </div>
+
       {/* ── 注意事項 ── */}
       <div className="boxed" data-r>
         <h2>ご契約にあたっての確認事項</h2>

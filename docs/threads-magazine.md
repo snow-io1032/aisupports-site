@@ -6,13 +6,12 @@ repository Actions secret THREADS_ACCESS_TOKEN. Never paste credentials into
 source files, workflow inputs, logs, or issues.
 
 ## Initial check and activation
-1. The push of the workflow runs in dry-run mode by default. Review Actions →
-   AISupports magazine to Threads → run summary. Confirm production, account and text.
-2. To publish the first real post, use Run workflow on main and enable the publish
-   checkbox. Check the run summary for the actual Threads permalink.
-3. For ongoing automatic posting, set repository Actions **variable** (not secret)
-   THREADS_AUTO_PUBLISH to true once the initial post is verified. Without this
-   variable, non-manual runs only preview. Remove it to pause publishing.
+1. The initial dry run was completed and the account owner approved live publishing.
+   Push and scheduled runs now publish automatically by default.
+2. A manual Run workflow on main defaults to dry run; enable its publish checkbox
+   only for an intentional live run. Check the summary for the actual permalink.
+3. To pause automatic publishing, set repository Actions **variable** (not secret)
+   THREADS_AUTO_PUBLISH to false. Remove the variable or set it to true to resume.
 
 Magazine updates trigger the workflow; scheduled checks at 09:45, 12:15 and 18:15
 JST cover deployment delay or events that do not trigger Actions. Each run checks

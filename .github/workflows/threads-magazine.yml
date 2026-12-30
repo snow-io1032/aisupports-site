@@ -47,7 +47,7 @@ jobs:
         env:
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           GH_TOKEN: ${{ github.token }}
-          PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish == true) || (github.event_name != 'workflow_dispatch' && vars.THREADS_AUTO_PUBLISH == 'true') }}
+          PUBLISH: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish == true) || (github.event_name != 'workflow_dispatch' && vars.THREADS_AUTO_PUBLISH != 'false') }}
         run: node scripts/threads-magazine.mjs prepare
       - name: Save durable attempt marker before any publication
         if: steps.prepare.outputs.ready == 'true'

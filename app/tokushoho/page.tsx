@@ -172,6 +172,17 @@ export default function TokushohoPage() {
         <div className="r"><div className="k">Refunds / 返金</div><div className="val">Full refund before work begins. No refund after delivery. Full refund if we cannot deliver for reasons attributable to us. / 作業開始前は全額返金。納品後は返金なし。当方の責により納品できない場合は全額返金。</div></div>
       </div>
 
+
+      <h2 className="sub" data-r>Japan Localization QA Skills</h2>
+      <p className="small" data-r>1回限りのデジタル商品です。自動更新はありません。One-time digital product. No subscription.</p>
+      <div className="dlist" data-list style={{ marginBottom: 0 }}>
+        <div className="r"><div className="k">Service / 役務の内容</div><div className="val">Three installable skills for Claude &amp; ChatGPT: Japanese page QA, Japanese business email, and AI visibility prompts. / Claude・ChatGPT用スキル3点（日本語ページQA、日本語ビジネスメール、AI可視性チェック）。</div></div>
+        <div className="r"><div className="k">Price / 販売価格</div><div className="val strong">USD 49（49米ドル）</div></div>
+        <div className="r"><div className="k">Payment / 支払方法・時期</div><div className="val">Credit card via Stripe, charged immediately on order. / クレジットカード決済（Stripe）、申込み時に即時決済。</div></div>
+        <div className="r"><div className="k">Delivery / 提供時期</div><div className="val">Delivered by email after payment. / 決済後にメールで納品。</div></div>
+        <div className="r"><div className="k">Refunds / 返金</div><div className="val">Full refund before delivery. No refund after delivery. Full refund if we cannot deliver for reasons attributable to us. / 納品前は全額返金。納品後は返金なし。当方の責により納品できない場合は全額返金。</div></div>
+      </div>
+
       {/* ── 注意事項 ── */}
       <div className="boxed" data-r>
         <h2>ご契約にあたっての確認事項</h2>

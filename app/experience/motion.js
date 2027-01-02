@@ -1,3 +1,6 @@
+import { mountSelfCheck, openRemokita } from './selfCheckView.js'
+import { remokitaDraft } from './selfCheck.mjs'
+
 export function mountExperience(root) {
 const EN=root.lang==='en'
 const disposers=[]
@@ -87,13 +90,20 @@ finally{btn.disabled=false}
 
 }else if(q('#draftForm')){
 const consult=q('#toConsult'),developers=q('#toDevelopers')
-let handoff=null,diagnosisId=''
+let handoff=null,diagnosisId='',remokitaPost=null
+const check=mountSelfCheck(root)
+disposers.push(check.dispose)
 // どちらのボタンに進んだかだけを記録する。画面の移動は待たせない。
 function logAction(action){
  if(!diagnosisId)return
  fetch('/api/url-diagnosis',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({id:diagnosisId,action})}).catch(()=>{})
 }
-developers.addEventListener('click',()=>logAction('developers'))
+developers.addEventListener('click',e=>{
+ logAction('developers')
+ // 選択式診断も済んでいれば、その回答を下書きに添えて引き継ぐ。
+ const answers=check.answers()
+ if(answers&&remokitaPost){e.preventDefault();openRemokita(remokitaDraft(answers,remokitaPost))}
+})
 function setHandoff(d,href){
  const text=k=>typeof d[k]==='string'?d[k].slice(0,2000):''
  handoff={url:href,industry:text('industry'),targetWorkflow:text('targetWorkflow'),rawProblem:text('rawProblem'),currentProcess:text('currentProcess'),desiredOutcome:text('desiredOutcome')}
@@ -101,11 +111,13 @@ function setHandoff(d,href){
  const post={...handoff}
  delete post.url
  for(const k of ['employeeRange','businessArea','targetDepartment'])post[k]=text(k)
+ remokitaPost=post
  developers.href='https://remote.aisupports.cc/#draft='+encodeURIComponent(JSON.stringify(post))
 }
 consult.addEventListener('click',()=>{
  if(!handoff)return
  logAction('consult')
+ check.save()
  try{sessionStorage.setItem('ais:diagnosis',JSON.stringify(handoff))}catch{}
 })
 const form=q('#draftForm'),send=form.querySelector('button'),msg=q('#msg'),fields=q('#fields')

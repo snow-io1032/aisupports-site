@@ -72,6 +72,7 @@ export default function SiteHeader() {
         dubaiShort: "Dubai Bank Account Support",
         remokitaShort: "Remokita — Remote Hiring for Hokkaido",
         meishiShort: "Business Card Background Maker",
+        checkShort: "",
         aiAgent: "AI Agents & Business Automation",
         aiAgentSub: "Automating inquiries and estimates",
         aiSearch: "AI Search & Customer-Acquisition Websites",
@@ -115,6 +116,7 @@ export default function SiteHeader() {
         dubaiShort: "ドバイ銀行口座開設サポート",
         remokitaShort: "リモきた（人材不足・リモート採用）",
         meishiShort: "名刺背景メーカー",
+        checkShort: "AI活用見極め診断（無料・30秒）",
         aiAgent: "AIエージェント・業務自動化",
         aiAgentSub: "問い合わせ・見積もりの自動化",
         aiSearch: "AI検索・集客サイト構築",
@@ -207,6 +209,7 @@ export default function SiteHeader() {
                     {t.freeTools}<span className="car-r" aria-hidden="true" />
                   </button>
                   <div className="sub">
+                    {t.checkShort && <a href="/#check" onClick={() => setDdOpen(false)}>{t.checkShort}</a>}
                     <a href="/tools/meishi-bg">{t.meishiShort}</a>
                   </div>
                 </div>
@@ -271,6 +274,7 @@ export default function SiteHeader() {
             {t.freeTools}<span className="car-r" aria-hidden="true" />
           </button>
           <div className="sub">
+            {t.checkShort && <a href="/#check" onClick={close}>{t.checkShort}</a>}
             <a href="/tools/meishi-bg" onClick={close}>{t.meishiShort}</a>
           </div>
         </div>

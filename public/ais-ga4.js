@@ -5,7 +5,7 @@
   function gtag(){ window.dataLayer.push(arguments); }
   gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   gtag('js',new Date());
-  gtag('config','G-XWH859PWN6',{allow_google_signals:false,allow_ad_personalization_signals:false,allow_enhanced_conversions:false});
+  gtag('config','G-XWH859PWN6',{allow_google_signals:false,allow_ad_personalization_signals:false,allow_enhanced_conversions:false,...(location.hash.startsWith('#diag_')?{page_location:location.href.split('#')[0]}:{})});
   window.addEventListener('ais:success', function(e) {
     if (['ja_contact','en_contact','meo_contact','url_diagnosis'].includes(e.detail)) {
       gtag('event', e.detail === 'url_diagnosis' ? 'diagnosis_complete' : 'generate_lead', {form_name:e.detail,send_to:'G-XWH859PWN6'});
@@ -13,6 +13,11 @@
   });
   window.addEventListener('ais:proposal',function(e){
     if(['proposal_copy_click','proposal_copy_success','engineer_request'].includes(e.detail))
+      gtag('event',e.detail,{send_to:'G-XWH859PWN6'});
+  });
+  // 選択式診断は利用回数だけを数える。回答・判定結果は送らない。
+  window.addEventListener('ais:check',function(e){
+    if(['diag_start','diag_complete','diag_skip_to_url','diag_copy_summary','diag_copy_share_link','diag_to_url_section','diag_to_contact','diag_to_remokita','diag_to_service','diag_to_magazine'].includes(e.detail))
       gtag('event',e.detail,{send_to:'G-XWH859PWN6'});
   });
   try {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState, FormEvent } from "react";
 import { homeFaqs } from "./data/faqs";
 import { magazineIssues } from "./data/magazineIssues";
+import { contactText } from "./experience/selfCheck.mjs";
 
 /* ══════════════════════════════════════════════════════════════
    Counter — 静的HTMLには最終値を出力し、画面外ならスクロールで数え上げる
@@ -39,7 +40,7 @@ function Counter({ to }: { to: number }) {
    Contact Form（送信処理は従来どおり Formspree）
    ══════════════════════════════════════════════════════════════ */
 // トップページのURL診断の内容を、お問い合わせ内容の文章に直す。
-function readDiagnosis(): string {
+function readUrlDiagnosis(): string {
   try {
     const raw = sessionStorage.getItem("ais:diagnosis");
     if (!raw) return "";
@@ -53,6 +54,15 @@ function readDiagnosis(): string {
       return typeof v === "string" && v.trim() ? [`【${label}】\n${v.trim()}`] : [];
     });
     return lines.length ? `URL診断の内容について相談したいです。\n\n${lines.join("\n\n")}` : "";
+  } catch {
+    return "";
+  }
+}
+
+// トップページの選択式診断（回答の選択肢だけ。定義済みの値以外は捨てる）。
+function readSelfCheck(): string {
+  try {
+    return contactText(JSON.parse(sessionStorage.getItem("ais:check") ?? "null"));
   } catch {
     return "";
   }
@@ -74,11 +84,16 @@ function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
     // 無料点検（?type=profit-watch）のフォームには診断内容を入れない。
     const isProfitWatch = new URLSearchParams(window.location.search).get("type") === "profit-watch";
     if (profitWatch || isProfitWatch || !el || el.value.trim()) return;
-    const text = readDiagnosis();
-    if (!text) return;
+    const urlText = readUrlDiagnosis();
+    const checkText = readSelfCheck();
+    if (!urlText && !checkText) return;
+    const text = [urlText || "選択式診断の結果について相談したいです。", checkText].filter(Boolean).join("\n\n");
     el.value = text;
     el.rows = 14;
-    if (noticeRef.current) noticeRef.current.hidden = false;
+    if (noticeRef.current) {
+      if (!urlText) noticeRef.current.textContent = "選択式診断の結果を入れました。自由に書き足してください。";
+      noticeRef.current.hidden = false;
+    }
   }, [profitWatch]);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -95,7 +110,7 @@ function ContactForm({ profitWatch = false }: { profitWatch?: boolean }) {
       });
       if (res.ok) {
         setStatus("success");
-        try { sessionStorage.removeItem("ais:diagnosis"); } catch { /* ignore */ }
+        try { sessionStorage.removeItem("ais:diagnosis"); sessionStorage.removeItem("ais:check"); } catch { /* ignore */ }
         window.dispatchEvent(new CustomEvent("ais:success", { detail: "ja_contact" }));
         formRef.current?.reset();
         setAgreed(false);
